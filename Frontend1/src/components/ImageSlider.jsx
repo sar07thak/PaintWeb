@@ -3,9 +3,9 @@ import React, { useState, useEffect } from "react";
 // Sample image URLs (replace with your own)
 
 const images = [
-  "/images/b4.jpeg",
-  "/images/b2.jpeg",
-  "/images/b3.jpeg"
+  "/images/p1.jpeg",
+  "/images/p2.jpg",
+  "/images/p3.jpg"
 ];
 
 
@@ -23,17 +23,17 @@ const ImageSlider = () => {
   }, []);
 
   return (
-    <div className="w-full h-[500px] overflow-hidden relative ">
+    <div className="w-full max-w-full overflow-hidden relative aspect-video md:aspect-[3/1]">
       {/* Slider Images */}
       <div className="w-full h-full flex transition-all duration-700 ease-in-out"
         style={{ transform: `translateX(-${currentIndex * 100}%)` }}
       >
         {images.map((img, index) => (
-          <div key={index} className="min-w-full h-full">
+          <div key={index} className="min-w-full h-full flex-shrink-0">
             <img
               src={img}
               alt={`Slide ${index}`}
-              className="w-full h-full"
+              className="w-full h-full object-cover"
             />
           </div>
         ))}
@@ -47,7 +47,7 @@ const ImageSlider = () => {
             onClick={() => setCurrentIndex(index)}
             className={`w-3 h-3 rounded-full ${
               index === currentIndex ? "bg-white" : "bg-gray-400"
-            }`}
+            } md:w-4 md:h-4`}
           />
         ))}
       </div>
