@@ -15,7 +15,7 @@ const CreateProduct =() => {
     const [images, setImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
 
-    const categories =["SHIRT", "MOBILE", "TV", "RING", "SHOES", "WATCH", "BAG", "PANT", "T-SHIRT","Fruits"];
+    const categories =["PAINTS", "ENAMEL", "PUTTY", "WOOD POLISH", "PRIMER", "ROLLER", "STENCILS", "BRUSHES"];
     const { createsuccess, loading, error } = useSelector((state) => state.admin);
     const dispatch = useDispatch();
 
@@ -23,8 +23,29 @@ const CreateProduct =() => {
         // Handle file input change
     const handleImageChange = (e) => {
         const files = Array.from(e.target.files);
-        setImages(files); // store the File objects
-        setImagePreviews(files.map(file => URL.createObjectURL(file))); // preview URLs
+        // Add new files to existing ones instead of replacing
+        const newImages = [...images, ...files];
+        setImages(newImages);
+        
+        // Create new preview URLs for all images
+        const newPreviews = newImages.map(file => URL.createObjectURL(file));
+        setImagePreviews(newPreviews);
+    };
+
+    // Function to remove a specific image
+    const removeImage = (indexToRemove) => {
+        const newImages = images.filter((_, index) => index !== indexToRemove);
+        const newPreviews = imagePreviews.filter((_, index) => index !== indexToRemove);
+        
+        // Revoke object URLs to free memory
+        imagePreviews.forEach((preview, index) => {
+            if (index === indexToRemove) {
+                URL.revokeObjectURL(preview);
+            }
+        });
+        
+        setImages(newImages);
+        setImagePreviews(newPreviews);
     };
 
     const handleSubmit = (e) => {
@@ -43,6 +64,14 @@ const CreateProduct =() => {
         dispatch(createProducts(myForm));
     };
 
+    // Cleanup object URLs when component unmounts or when images are cleared
+    useEffect(() => {
+        return () => {
+            // Revoke all object URLs to prevent memory leaks
+            imagePreviews.forEach(preview => URL.revokeObjectURL(preview));
+        };
+    }, []);
+
     useEffect(() => {
         if (error) {
             toast.error(error, { autoClose: 1000 });
@@ -51,6 +80,8 @@ const CreateProduct =() => {
         if (createsuccess) {
             toast.success("Product created successfully", { autoClose: 1000 });
             dispatch(removeCreatesuccess());
+            // Revoke object URLs when form is reset after successful submission
+            imagePreviews.forEach(preview => URL.revokeObjectURL(preview));
             setProductName("");
             setPrice("");
             setDescription("");
@@ -59,7 +90,7 @@ const CreateProduct =() => {
             setImages([]);
             setImagePreviews([]);
         }
-    }, [error, dispatch,  createsuccess]);
+    }, [error, dispatch, createsuccess]);
 
     return (
         <>
@@ -168,33 +199,66 @@ const CreateProduct =() => {
                                     {/* File Input */}
                                     <div className="md:col-span-2">
                                         <label htmlFor="images" className="block text-sm font-medium text-gray-700 mb-1">Product Images</label>
-                                        <input
-                                            type="file"
-                                            id="images"
-                                            name="productImages"
-                                            accept="image/*"
-                                            onChange={handleImageChange}
-                                            multiple
-                                            className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 transition"
-                                        />
-                                        <p className="mt-1 text-xs text-gray-500">Select multiple images for the product</p>
+                                        <div className="flex flex-col space-y-2">
+                                            <input
+                                                type="file"
+                                                id="images"
+                                                name="productImages"
+                                                accept="image/*"
+                                                onChange={handleImageChange}
+                                                multiple
+                                                className="w-full text-sm text-gray-500 file:mr-4 file:py-2.5 file:px-4 file:rounded-lg file:border-0 file:text-sm file:font-semibold file:bg-indigo-100 file:text-indigo-700 hover:file:bg-indigo-200 transition"
+                                            />
+                                            {images.length > 0 ? (
+                                                <div className="flex justify-between items-center">
+                                                    <p className="text-sm text-gray-600">
+                                                        {images.length} image{images.length !== 1 ? 's' : ''} selected
+                                                    </p>
+                                                    <button
+                                                        type="button"
+                                                        className="text-xs text-red-500 hover:text-red-700"
+                                                        onClick={() => {
+                                                            // Revoke all object URLs to free memory
+                                                            imagePreviews.forEach(preview => URL.revokeObjectURL(preview));
+                                                            setImages([]);
+                                                            setImagePreviews([]);
+                                                        }}
+                                                    >
+                                                        Clear all
+                                                    </button>
+                                                </div>
+                                            ) : (
+                                                <p className="text-sm text-gray-400 italic">No images selected yet</p>
+                                            )}
+                                            <p className="mt-1 text-xs text-gray-500">Select multiple images for the product (you can select multiple times)</p>
+                                        </div>
                                     </div>
                                 </div>
 
                                 {/* Image Previews */}
                                 {imagePreviews.length > 0 && (
                                     <div className="mt-6">
-                                        <h3 className="text-sm font-medium text-gray-700 mb-3">Image Previews</h3>
+                                        <h3 className="text-sm font-medium text-gray-700 mb-3">Selected Image Previews</h3>
                                         <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4">
                                             {imagePreviews.map((image, index) => (
-                                                <div key={index} className="relative group">
+                                                <div key={index} className="relative group border border-gray-200 rounded-lg overflow-hidden">
                                                     <img
                                                         src={image}
-                                                        alt="Product Preview"
-                                                        className="h-24 w-full object-cover rounded-lg border border-gray-200"
+                                                        alt={`Product Preview ${index + 1}`}
+                                                        className="h-32 w-full object-cover"
                                                     />
-                                                    <div className="absolute inset-0 bg-black bg-opacity-0 group-hover:bg-opacity-30 transition flex items-center justify-center">
-                                                        <span className="text-white text-xs font-semibold opacity-0 group-hover:opacity-100 transition">Image {index + 1}</span>
+                                                    <div className="absolute top-1 right-1 flex space-x-1">
+                                                        <span className="bg-indigo-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center">
+                                                            {index + 1}
+                                                        </span>
+                                                        <button
+                                                            type="button"
+                                                            className="bg-red-500 text-white text-xs rounded-full w-5 h-5 flex items-center justify-center hover:bg-red-600 transition"
+                                                            onClick={() => removeImage(index)}
+                                                            aria-label={`Remove image ${index + 1}`}
+                                                        >
+                                                            ×
+                                                        </button>
                                                     </div>
                                                 </div>
                                             ))}

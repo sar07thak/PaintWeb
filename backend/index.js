@@ -1,5 +1,6 @@
 const express = require("express");
 const app = express();
+const cors = require("cors");
 const dotenv=require("dotenv");
 const mongoose = require("mongoose");
 const { main } = require("./config/db");
@@ -23,6 +24,11 @@ cloudinary.config({
 
 
 //middleware
+app.use(cors({
+    origin: process.env.NODE_ENV === "PRODUCTION" ? null : "http://localhost:5173", // Allow requests from the frontend origin
+    credentials: true, // Allow cookies to be sent with requests
+    optionsSuccessStatus: 200
+})); // Enable CORS with specific origin and credentials
 app.use(cookieParser());  // parse cookies from the incoming HTTP requests, and make them easily accessible via req.cookies.
 app.use(express.json()); // Parses incoming JSON request bodies and makes them available as req.body.
 app.use(fileUpload({

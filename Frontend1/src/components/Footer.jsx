@@ -12,7 +12,7 @@ const Footer = () => {
             <Phone fontSize="small" className="mr-2" />Phone : +7906997598
           </p>
           <p className="text-base text-gray-400 leading-normal mb-3 flex items-center justify-center md:justify-start">
-            <Mail fontSize="small" className="mr-2" />Email : a.yadav7088@gmail.com
+            <Mail fontSize="small" className="mr-2" />Email : sarthak75220@gmail.com
           </p>
         </div>
         {/* section2*/}

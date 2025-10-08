@@ -28,8 +28,8 @@ It offers a seamless shopping experience with product browsing, cart management,
 
 ## 🔑 Admin Access
 You can log in as an **Admin** using these credentials:
-- Email: a.yadav7088@gmail.com
-- Password: 1234567890
+- Email: sarthak75220@gmail.com
+- Password: 123456789
 
 ---
 

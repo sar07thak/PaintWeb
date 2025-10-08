@@ -3,7 +3,7 @@ import axios from "axios"
 
 
 //get all product
-export const getProduct = createAsyncThunk("product/getProduct", async ({keyword,page=1,category}, { rejectWithValue }) => {
+export const getProduct = createAsyncThunk("product/getProduct", async ({keyword,page=1,category,sort}, { rejectWithValue }) => {
     try {
         // const link = keyword?`/api/v1/getproducts?name=${encodeURIComponent(keyword)}&page=${page}`:`/api/v1/getproducts?page=${page}`;
         let link="/api/v1/getproducts?page="+page;
@@ -12,6 +12,9 @@ export const getProduct = createAsyncThunk("product/getProduct", async ({keyword
         }
         if(keyword){
             link+=`&name=${keyword}`;
+        }
+        if(sort){
+            link+=`&sort=${sort}`;
         }
         const { data } = await axios.get(link);
         return data;

@@ -81,8 +81,8 @@ const ContactUs = () => {
                   <div className="ml-4">
                     <h3 className="text-lg font-medium text-gray-900">Email Us</h3>
                     <p className="mt-1 text-gray-500">Send us an email and we'll get back to you shortly.</p>
-                    <a href="mailto:a.yadav7088@gmail.com" className="mt-2 text-indigo-600 hover:text-indigo-800 font-semibold">
-                      a.yadav7088@gmail.com
+                    <a href="mailto:sarthak75220@gmail.com" className="mt-2 text-indigo-600 hover:text-indigo-800 font-semibold">
+                      sarthak75220@gmail.com
                     </a>
                   </div>
                 </div>

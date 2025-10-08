@@ -23,14 +23,16 @@ const Products = () => {
     const pageFromURL = parseInt(searchParams.get("page"), 10) || 1;
     const [currentPage, setCurrentPage] = useState(pageFromURL);
     //category filter
-    const categories = ["SHIRT", "MOBILE", "TV", "RING", "SHOES", "WATCH", "BAG", "PANT", "T-SHIRT","Fruits"];
+    const categories = ["PAINTS", "ENAMEL", "PUTTY", "WOOD POLISH", "PRIMER", "ROLLER", "STENCILS", "BRUSHES"];
     const category = searchParams.get("category");
+    //price sort
+    const priceSort = searchParams.get("sort") || "";
 
 
     // call api
     useEffect(() => {
-        dispatch(getProduct({ keyword, page: currentPage, category }))
-    }, [dispatch, keyword, currentPage, category])
+        dispatch(getProduct({ keyword, page: currentPage, category, sort: priceSort }))
+    }, [dispatch, keyword, currentPage, category, priceSort])
 
     // error dispatch
     useEffect(() => {
@@ -60,13 +62,25 @@ const Products = () => {
      const handleCategoryClick=(category)=>{
         const newSearchParams=new URLSearchParams(location.search);
         newSearchParams.set("category",category);
-        // newSearchParams.delete("Page");
+        // Remove page parameter when changing category
+        newSearchParams.delete("page");
+        // Remove sort parameter when changing category
+        newSearchParams.delete("sort");
         navigate(`/products?${newSearchParams.toString()}`)
      }
 
-
-
-
+    //handle price sort
+    const handlePriceSort = (order) => {
+        const newSearchParams = new URLSearchParams(location.search);
+        if (order) {
+            newSearchParams.set("sort", order);
+        } else {
+            newSearchParams.delete("sort");
+        }
+        // Remove page parameter when sorting
+        newSearchParams.delete("page");
+        navigate(`/products?${newSearchParams.toString()}`);
+    }
 
     if (loading) {
         return (
@@ -85,19 +99,58 @@ const Products = () => {
             <Navbar />
             <div className="flex flex-col md:flex-row gap-5 px-5 mt-[100px]">
                 <div className="flex-shrink-0 w-full md:w-[250px] bg-[var(--text-light)] p-5 rounded-lg shadow-md">
-                    <h3 className="text-[var(--primary-dark)] mb-4 text-lg font-semibold tracking-wide uppercase">Categories</h3>
+                    <h3 className="text-[var(--primary-dark)] mb-4 text-lg font-semibold tracking-wide uppercase border-b pb-2">Categories</h3>
 
-                    <ul className="space-y-2">
+                    <div className="space-y-2">
                         {categories.map((category) => (
-                            <li
+                            <button
                                 key={category}
-                                className="cursor-pointer text-gray-700 hover:bg-white hover:shadow-sm hover:pl-2 transition-all rounded px-2 py-1"
+                                className={`w-full text-left px-3 py-2 rounded-md transition-all ${
+                                    category === searchParams.get("category") 
+                                        ? 'bg-blue-500 text-white' 
+                                        : 'bg-white hover:bg-gray-100'
+                                }`}
                                 onClick={()=>handleCategoryClick(category)}
                             >
-                                {category.toUpperCase()}
-                            </li>
+                                {category}
+                            </button>
                         ))}
-                    </ul>
+                    </div>
+
+                    <div className="my-4 border-t border-gray-200"></div>
+
+                    <h3 className="text-[var(--primary-dark)] mb-4 text-lg font-semibold tracking-wide uppercase">Price</h3>
+                    
+                    <div className="space-y-2">
+                        <button
+                            className={`w-full text-left px-3 py-2 rounded-md transition-all ${
+                                priceSort === 'lowprice' 
+                                    ? 'bg-blue-500 text-white' 
+                                    : 'bg-white hover:bg-gray-100'
+                            }`}
+                            onClick={() => handlePriceSort('lowprice')}
+                        >
+                            Price: Low to High
+                        </button>
+                        <button
+                            className={`w-full text-left px-3 py-2 rounded-md transition-all ${
+                                priceSort === 'highprice' 
+                                    ? 'bg-blue-500 text-white' 
+                                    : 'bg-white hover:bg-gray-100'
+                            }`}
+                            onClick={() => handlePriceSort('highprice')}
+                        >
+                            Price: High to Low
+                        </button>
+                        {(priceSort === 'lowprice' || priceSort === 'highprice') && (
+                            <button
+                                className="w-full text-left px-3 py-2 text-red-500 hover:bg-red-50 rounded-md transition-all"
+                                onClick={() => handlePriceSort('')}
+                            >
+                                Clear Sort
+                            </button>
+                        )}
+                    </div>
                 </div>
 
 

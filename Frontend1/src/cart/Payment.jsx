@@ -16,10 +16,14 @@ const Payment = () => {
 
  const completePayment = async (amount) => {
     try {
-        const { data: keyData } = await axios.get(`${BASE_URL}/api/v1/getKey`);
+        const { data: keyData } = await axios.get(`${BASE_URL}/api/v1/getKey`, {
+          withCredentials: true  // This ensures cookies are sent with the request
+        });
         const { key } = keyData;
 
-        const { data: orderData } = await axios.post(`${BASE_URL}/api/v1/payment/process`, { amount });
+        const { data: orderData } = await axios.post(`${BASE_URL}/api/v1/payment/process`, { amount }, {
+          withCredentials: true  // This ensures cookies are sent with the request
+        });
         const { order } = orderData;
 
         // --- CORRECTED OPTIONS OBJECT ---
@@ -36,6 +40,8 @@ const Payment = () => {
                         razorpay_payment_id: response.razorpay_payment_id,
                         razorpay_order_id: response.razorpay_order_id,
                         razorpay_signature: response.razorpay_signature,
+                    }, {
+                        withCredentials: true  // This ensures cookies are sent with the request
                     });
                      
                     if (data.success) {
