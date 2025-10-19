@@ -74,6 +74,18 @@ const productSchema = new Schema({
         ref: "user",
         required: true
     },
+    trending: {
+        type: Boolean,
+        default: false
+    },
+    mostLiked: {
+        type: Boolean,
+        default: false
+    },
+    featured: {
+        type: Boolean,
+        default: false
+    },
     createdAt: {
         type: Date,
         default: Date.now

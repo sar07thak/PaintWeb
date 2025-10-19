@@ -7,7 +7,7 @@ import Categories from '../components/Categories';
 import Brands from '../components/Brands';
 import PageTitle from '../components/PageTitle';
 import { useSelector, useDispatch } from "react-redux";
-import { getProduct, removeErrors } from '../features/products/productSlice';
+import { getProduct, getTrendingProducts, removeErrors } from '../features/products/productSlice';
 import Loader from '../components/loader';
 import {toast} from "react-toastify";
 
@@ -18,7 +18,7 @@ const Home = () => {
 
     //call api 
     useEffect(() => {
-        dispatch(getProduct(""))
+        dispatch(getTrendingProducts())
     }, [dispatch])
 
     //error dispatch

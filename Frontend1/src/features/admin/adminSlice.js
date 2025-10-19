@@ -168,6 +168,21 @@ export const deleteReview = createAsyncThunk("user/deleteReview", async ({ produ
     }
 })
 
+// update product status (trending, most liked, featured)
+export const updateProductStatus = createAsyncThunk("user/updateProductStatus", async ({ id, statusData }, { rejectWithValue }) => {
+    try {
+        const config = {
+            headers: {
+                "Content-Type": "application/json"
+            }
+        };
+        const { data } = await axios.put(`/api/v1/admin/updatestatus/${id}`, statusData, config);
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data || "Product status update failed");
+    }
+})
+
 
 const adminSlice = createSlice({
     name: "admin",
@@ -423,6 +438,28 @@ const adminSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload?.message || "Failed to delete reviews";
 
+            })
+            
+        //update product status
+        builder
+            .addCase(updateProductStatus.pending, (state, action) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(updateProductStatus.fulfilled, (state, action) => {
+                state.loading = false;
+                state.updateSuccess = action.payload.success;
+                state.message = action.payload.message;
+                
+                // Update the product in the state if it exists
+                const productIndex = state.products.findIndex(p => p._id === action.payload.product._id);
+                if (productIndex !== -1) {
+                    state.products[productIndex] = action.payload.product;
+                }
+            })
+            .addCase(updateProductStatus.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload?.message || "Product status update failed";
             })
 
     }

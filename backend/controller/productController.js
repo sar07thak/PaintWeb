@@ -458,10 +458,100 @@ const getAdminProducts = async (req, res) => {
     })
 }
 
+//Get trending products
+const getTrendingProducts = async (req, res) => {
+    try {
+        const products = await Product.find({ trending: true }).limit(8);
+        return res.status(200).json({
+            success: true,
+            products,
+            message: "Fetched trending products successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Error fetching trending products"
+        });
+    }
+}
+
+//Get most liked products (based on reviews count)
+const getMostLikedProducts = async (req, res) => {
+    try {
+        const products = await Product.find({ mostLiked: true })
+            .sort({ numofReviews: -1 }) // Sort by number of reviews in descending order
+            .limit(8);
+        return res.status(200).json({
+            success: true,
+            products,
+            message: "Fetched most liked products successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Error fetching most liked products"
+        });
+    }
+}
+
+//Get featured products
+const getFeaturedProducts = async (req, res) => {
+    try {
+        const products = await Product.find({ featured: true }).limit(8);
+        return res.status(200).json({
+            success: true,
+            products,
+            message: "Fetched featured products successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Error fetching featured products"
+        });
+    }
+}
+
+//Update product status (trending, most liked, featured)
+const updateProductStatus = async (req, res) => {
+    try {
+        const { id } = req.params;
+        const { trending, mostLiked, featured } = req.body;
+
+        const product = await Product.findByIdAndUpdate(
+            id,
+            { 
+                trending: trending !== undefined ? trending : undefined,
+                mostLiked: mostLiked !== undefined ? mostLiked : undefined,
+                featured: featured !== undefined ? featured : undefined
+            },
+            { new: true, runValidators: true }
+        );
+
+        if (!product) {
+            return res.status(404).json({
+                success: false,
+                message: "Product not found"
+            });
+        }
+
+        return res.status(200).json({
+            success: true,
+            product,
+            message: "Product status updated successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Error updating product status"
+        });
+    }
+}
+
 module.exports = {
     createProducts, getAllProducts
     , updateProduct, deleteProduct, getsingleProduct
-    , getAdminProducts, createReviewForProduct, getProductReviews, deleteReview
+    , getAdminProducts, createReviewForProduct, getProductReviews, deleteReview,
+    getTrendingProducts, getMostLikedProducts, getFeaturedProducts, updateProductStatus
 };
 
 

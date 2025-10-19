@@ -27,6 +27,37 @@ export const getProduct = createAsyncThunk("product/getProduct", async ({keyword
         return rejectWithValue(error.response?.data?.message || "An error occured")
     }
 })
+
+//get trending products
+export const getTrendingProducts = createAsyncThunk("product/getTrendingProducts", async (_, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.get("/api/v1/trending");
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data?.message || "An error occurred")
+    }
+})
+
+//get most liked products
+export const getMostLikedProducts = createAsyncThunk("product/getMostLikedProducts", async (_, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.get("/api/v1/mostliked");
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data?.message || "An error occurred")
+    }
+})
+
+//get featured products
+export const getFeaturedProducts = createAsyncThunk("product/getFeaturedProducts", async (_, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.get("/api/v1/featured");
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data?.message || "An error occurred")
+    }
+})
+
 //single product detail
 export const getProductDetails = createAsyncThunk("product/getProductDetails", async (id, { rejectWithValue }) => {
     try {
@@ -136,6 +167,60 @@ const productSlice = createSlice({
                 state.reviewLoading = false;
                 state.error = action.payload ||"Something went Wrong";
                 
+            })
+            
+            //trending products
+            builder
+            .addCase(getTrendingProducts.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(getTrendingProducts.fulfilled, (state, action) => {
+                state.loading = false;
+                state.error = null;
+                state.products = action.payload.products;
+                state.productCount = action.payload.products.length;
+            })
+            .addCase(getTrendingProducts.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload || "Something went wrong";
+                state.products = [];
+            })
+            
+            //most liked products
+            builder
+            .addCase(getMostLikedProducts.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(getMostLikedProducts.fulfilled, (state, action) => {
+                state.loading = false;
+                state.error = null;
+                state.products = action.payload.products;
+                state.productCount = action.payload.products.length;
+            })
+            .addCase(getMostLikedProducts.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload || "Something went wrong";
+                state.products = [];
+            })
+            
+            //featured products
+            builder
+            .addCase(getFeaturedProducts.pending, (state) => {
+                state.loading = true;
+                state.error = null;
+            })
+            .addCase(getFeaturedProducts.fulfilled, (state, action) => {
+                state.loading = false;
+                state.error = null;
+                state.products = action.payload.products;
+                state.productCount = action.payload.products.length;
+            })
+            .addCase(getFeaturedProducts.rejected, (state, action) => {
+                state.loading = false;
+                state.error = action.payload || "Something went wrong";
+                state.products = [];
             })
     }
 })

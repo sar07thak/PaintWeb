@@ -5,7 +5,7 @@ import PageTitle from '../components/PageTitle';
 import Footer from '../components/Footer';
 import { Delete, Edit } from '@mui/icons-material';
 import { useDispatch, useSelector } from 'react-redux';
-import { deleteProducts, fetchAdminProducts, removeErrors } from '../features/admin/adminSlice';
+import { deleteProducts, fetchAdminProducts, removeErrors, updateProductStatus } from '../features/admin/adminSlice';
 import { toast } from 'react-toastify';
 import Loader from '../components/loader';
 
@@ -43,6 +43,27 @@ const ProductList = () => {
         if (isConfirmed) {
             dispatch(deleteProducts({id: productId}));
         }
+    }
+    
+    //handle product status update
+    const handleStatusUpdate = (productId, statusType, currentValue) => {
+        // Optimistically update the UI before making the API call
+        const statusData = {
+            [statusType]: !currentValue
+        };
+        
+        // Update the local state optimistically 
+        dispatch(updateProductStatus({ id: productId, statusData }))
+            .unwrap()
+            .then(() => {
+                toast.success(`${statusType.charAt(0).toUpperCase() + statusType.slice(1)} status updated successfully`);
+            })
+            .catch((error) => {
+                toast.error(`Failed to update ${statusType} status`);
+                // If the API call fails, we might want to revert the change
+                // For now, we'll refetch the products to ensure consistency
+                dispatch(fetchAdminProducts());
+            });
     }
 
     if (!products || products.length === 0) {
@@ -117,6 +138,9 @@ const ProductList = () => {
                                                 <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Price</th>
                                                 <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Category</th>
                                                 <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Stock</th>
+                                                <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Trending</th>
+                                                <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Most Liked</th>
+                                                <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Featured</th>
                                                 <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Created</th>
                                                 <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Actions</th>
                                             </tr>
@@ -159,6 +183,51 @@ const ProductList = () => {
                                                               'bg-red-100 text-red-800'}`}>
                                                             {product.stock > 0 ? product.stock : 'Out of Stock'}
                                                         </span>
+                                                    </td>
+                                                    {/* Trending Status */}
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <button 
+                                                            onClick={() => handleStatusUpdate(product._id, 'trending', !!product.trending)}
+                                                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                                                                product.trending ? 'bg-indigo-600' : 'bg-gray-300'
+                                                            }`}
+                                                        >
+                                                            <span 
+                                                                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                                                    product.trending ? 'translate-x-6' : 'translate-x-1'
+                                                                }`}
+                                                            />
+                                                        </button>
+                                                    </td>
+                                                    {/* Most Liked Status */}
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <button 
+                                                            onClick={() => handleStatusUpdate(product._id, 'mostLiked', !!product.mostLiked)}
+                                                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                                                                product.mostLiked ? 'bg-indigo-600' : 'bg-gray-300'
+                                                            }`}
+                                                        >
+                                                            <span 
+                                                                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                                                    product.mostLiked ? 'translate-x-6' : 'translate-x-1'
+                                                                }`}
+                                                            />
+                                                        </button>
+                                                    </td>
+                                                    {/* Featured Status */}
+                                                    <td className="px-6 py-4 whitespace-nowrap">
+                                                        <button 
+                                                            onClick={() => handleStatusUpdate(product._id, 'featured', !!product.featured)}
+                                                            className={`relative inline-flex h-6 w-11 items-center rounded-full transition-colors focus:outline-none ${
+                                                                product.featured ? 'bg-indigo-600' : 'bg-gray-300'
+                                                            }`}
+                                                        >
+                                                            <span 
+                                                                className={`inline-block h-4 w-4 transform rounded-full bg-white transition-transform ${
+                                                                    product.featured ? 'translate-x-6' : 'translate-x-1'
+                                                                }`}
+                                                            />
+                                                        </button>
                                                     </td>
                                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                         {new Date(product.createdAt).toLocaleDateString()}

@@ -24,29 +24,39 @@ const registerUser = async (req, res) => {
             });
         }
 
-        // Check if avatar is provided
-        if (!avatar) {
-            return res.status(400).json({
-                success: false,
-                message: "Avatar image is required"
-            });
-        }
+        // Check if avatar is provided and handle accordingly
+        let myCloud;
+        if (avatar) {
+            // Validate file type
+            const allowedFormats = ['image/jpeg', 'image/jpg', 'image/png'];
+            if (!allowedFormats.includes(avatar.mimetype)) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Please upload a valid image file (jpeg, jpg, png)"
+                });
+            }
 
-        // Validate file type
-        const allowedFormats = ['image/jpeg', 'image/jpg', 'image/png'];
-        if (!allowedFormats.includes(avatar.mimetype)) {
-            return res.status(400).json({
-                success: false,
-                message: "Please upload a valid image file (jpeg, jpg, png)"
+            // Check if tempFilePath exists
+            if (!avatar.tempFilePath) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Avatar file upload failed"
+                });
+            }
+            
+            myCloud = await cloudinary.uploader.upload(avatar.tempFilePath, {
+                folder: "avatars",
+                width: 150,
+                crop: "scale"
             });
-        }
-
-        // Check if tempFilePath exists
-        if (!avatar.tempFilePath) {
-            return res.status(400).json({
-                success: false,
-                message: "Avatar file upload failed"
-            });
+        } else {
+            // Use a default avatar if none is provided
+            // Using a pre-uploaded default avatar from Cloudinary or fallback to a URL
+            // In production, you should have a default avatar pre-uploaded to your Cloudinary account
+            myCloud = {
+                public_id: "default_avatar_placeholder",
+                secure_url: "https://ui-avatars.com/api/?name=" + encodeURIComponent(name) + "&size=150&background=random"
+            };
         }
 
         // Password length check
@@ -56,13 +66,6 @@ const registerUser = async (req, res) => {
                 message: "Password must be at least 8 characters long"
             })
         }
-
-        const myCloud = await cloudinary.uploader.upload(avatar.tempFilePath, {
-            folder: "avatars",
-            width: 150,
-            crop: "scale"
-        })
-
 
         //hash password
         const hashpassword = await bcrypt.hash(password, 10);

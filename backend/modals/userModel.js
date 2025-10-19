@@ -26,11 +26,11 @@ const userSchema=new Schema({
     avatar:{
         public_id:{
             type:String,
-            required:true
+            required:true  // This remains required to ensure valid avatar object structure
         },
         url:{
             type:String,
-            required:true
+            required:true  // This remains required to ensure valid avatar object structure
         }
     },
     role:{

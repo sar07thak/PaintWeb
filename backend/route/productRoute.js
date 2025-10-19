@@ -1,12 +1,20 @@
 const express=require("express");
 const productRouter=express.Router();
-const {createProducts,getAllProducts,updateProduct,deleteProduct,getsingleProduct,getAdminProducts, createReviewForProduct,getProductReviews,deleteReview} =require("../controller/productController");
+const {createProducts,getAllProducts,updateProduct,deleteProduct,getsingleProduct,getAdminProducts, createReviewForProduct,getProductReviews,deleteReview, getTrendingProducts, getMostLikedProducts, getFeaturedProducts, updateProductStatus} =require("../controller/productController");
 const {verifyUserAuth, roleBasedAccess}=require("../middleware/userAuth");
 
 //create product
 productRouter.post("/admin/createproduct",verifyUserAuth,roleBasedAccess("admin"),createProducts);
 //getall product
 productRouter.get("/getproducts",getAllProducts);
+//get trending products
+productRouter.get("/trending",getTrendingProducts);
+//get most liked products
+productRouter.get("/mostliked",getMostLikedProducts);
+//get featured products
+productRouter.get("/featured",getFeaturedProducts);
+//update product status (trending, most liked, featured)
+productRouter.put("/admin/updatestatus/:id",verifyUserAuth,roleBasedAccess("admin"),updateProductStatus);
 //updatep roduct
 productRouter.put("/admin/updateproduct/:id",verifyUserAuth,roleBasedAccess("admin"),updateProduct);
 //delete product

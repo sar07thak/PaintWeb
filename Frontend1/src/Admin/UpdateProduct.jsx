@@ -17,6 +17,9 @@ const UpdateProduct = () => {
     const [description, setDescription] = useState('');
     const [category, setCategory] = useState('');
     const [stock, setStock] = useState('');
+    const [trending, setTrending] = useState(false);
+    const [mostLiked, setMostLiked] = useState(false);
+    const [featured, setFeatured] = useState(false);
     const [oldImages, setOldImages] = useState([]);
     const [images, setImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
@@ -46,6 +49,9 @@ const UpdateProduct = () => {
             setDescription(product.description);
             setCategory(product.category);
             setStock(product.stock);
+            setTrending(product.trending || false);
+            setMostLiked(product.mostLiked || false);
+            setFeatured(product.featured || false);
             setOldImages(product.image || []);
             setImages([]);
             setImagePreviews([]);
@@ -61,6 +67,9 @@ const UpdateProduct = () => {
         myForm.set("description", description);
         myForm.set("category", category);
         myForm.set("stock", stock);
+        myForm.set("trending", trending);
+        myForm.set("mostLiked", mostLiked);
+        myForm.set("featured", featured);
         images.forEach((img) => {
             myForm.append("images", img);
         })
@@ -187,6 +196,46 @@ const UpdateProduct = () => {
                                             rows="4"
                                             required
                                         ></textarea>
+                                    </div>
+
+                                    {/* Product Status Checkboxes */}
+                                    <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                        <div className="flex items-center">
+                                            <input
+                                                type="checkbox"
+                                                id="trending"
+                                                checked={trending}
+                                                onChange={(e) => setTrending(e.target.checked)}
+                                                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                                            />
+                                            <label htmlFor="trending" className="ml-2 block text-sm text-gray-700">
+                                                Trending
+                                            </label>
+                                        </div>
+                                        <div className="flex items-center">
+                                            <input
+                                                type="checkbox"
+                                                id="mostLiked"
+                                                checked={mostLiked}
+                                                onChange={(e) => setMostLiked(e.target.checked)}
+                                                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                                            />
+                                            <label htmlFor="mostLiked" className="ml-2 block text-sm text-gray-700">
+                                                Most Liked
+                                            </label>
+                                        </div>
+                                        <div className="flex items-center">
+                                            <input
+                                                type="checkbox"
+                                                id="featured"
+                                                checked={featured}
+                                                onChange={(e) => setFeatured(e.target.checked)}
+                                                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
+                                            />
+                                            <label htmlFor="featured" className="ml-2 block text-sm text-gray-700">
+                                                Featured
+                                            </label>
+                                        </div>
                                     </div>
 
                                     {/* File Input */}
