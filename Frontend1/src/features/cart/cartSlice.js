@@ -96,7 +96,7 @@ const cartSlice = createSlice({
                 state.success = true;
                 //    localStorage.setItem("cartItems",JSON.stringify(state.cartItems));
                 const user = JSON.parse(localStorage.getItem("user")) || {};
-                const userId = user._id;
+                const userId = user._id || "guest";
                 localStorage.setItem(`cartItems_${userId}`, JSON.stringify(state.cartItems));
 
             })

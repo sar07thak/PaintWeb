@@ -34,50 +34,50 @@ const Navbar = () => {
 
     return (
         <>
-            <nav className='fixed top-0 w-full bg-gray-800 shadow-md z-50'>
+            <nav className='fixed top-0 w-full bg-white shadow-lg z-50 border-b border-gray-200'>
                 <div className="max-w-screen-xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between">
 
                     {/* Logo */}
                     <div className='flex-shrink-0'>
-                        <Link to="/" className="text-xl font-bold text-blue-400 no-underline hover:text-blue-300">
+                        <Link to="/" className="text-lg sm:text-xl font-bold text-blue-600 no-underline hover:text-blue-700 transition-colors duration-300 whitespace-nowrap">
                             Tanmay Enterprises
                         </Link>
                     </div>
 
                     {/* Desktop Menu - Hidden on mobile */}
-                    <div className="hidden md:flex items-center gap-8">
-                        <Link to="/" className="text-gray-200 font-medium hover:text-blue-400">Home</Link>
-                        <Link to="/products" className="text-gray-200 font-medium hover:text-blue-400">Products</Link>
-                        <Link to="/aboutus" className="text-gray-200 font-medium hover:text-blue-400">About Us</Link>
-                        <Link to="/contactus" className="text-gray-200 font-medium hover:text-blue-400">Contact Us</Link>
+                    <div className="hidden md:flex items-center gap-4 lg:gap-6">
+                        <Link to="/" className="text-gray-700 font-medium hover:text-blue-600 transition-colors duration-300 text-sm sm:text-base">Home</Link>
+                        <Link to="/products" className="text-gray-700 font-medium hover:text-blue-600 transition-colors duration-300 text-sm sm:text-base">Products</Link>
+                        <Link to="/aboutus" className="text-gray-700 font-medium hover:text-blue-600 transition-colors duration-300 text-sm sm:text-base">About Us</Link>
+                        <Link to="/contactus" className="text-gray-700 font-medium hover:text-blue-600 transition-colors duration-300 text-sm sm:text-base">Contact Us</Link>
                     </div>
 
                     {/* Right Actions */}
-                    <div className="flex items-center gap-4 md:gap-6">
+                    <div className="flex items-center gap-3 sm:gap-4 md:gap-6">
 
                         {/* Search Button */}
-                        <button onClick={toggleSearch} className="text-gray-200 hover:text-blue-400">
+                        <button onClick={toggleSearch} className="text-gray-700 hover:text-blue-600 transition-colors duration-300 text-lg">
                             <Search />
                         </button>
 
                         {/* Cart Icon */}
-                        <Link to="/cart" className="relative text-gray-200 hover:text-blue-400">
-                            <ShoppingCart className='text-2xl' />
-                            <span className='absolute -top-2 -right-2 bg-blue-500 text-white text-xs font-semibold min-w-[20px] h-5 rounded-full flex items-center justify-center px-1'>{cartItems.length}</span>
+                        <Link to="/cart" className="relative text-gray-700 hover:text-blue-600 transition-colors duration-300">
+                            <ShoppingCart className='text-xl sm:text-2xl' />
+                            <span className='absolute -top-1.5 -right-1.5 bg-blue-600 text-white text-[0.6rem] sm:text-xs font-semibold min-w-[18px] h-4 sm:h-5 rounded-full flex items-center justify-center px-0.5 sm:px-1'>{cartItems.length}</span>
                         </Link>
 
                         {/* User Profile or Register */}
                         {isAuthenticated ? (
                             <UserDashboard user={user} />
                         ) : (
-                            <Link to="/register" className='text-gray-200 hover:text-blue-400'>
-                                <PersonAdd className='text-2xl' />
+                            <Link to="/register" className='text-gray-700 hover:text-blue-600 transition-colors duration-300'>
+                                <PersonAdd className='text-xl sm:text-2xl' />
                             </Link>
                         )}
 
                         {/* Hamburger Menu - Only visible on mobile */}
                         <div className="md:hidden cursor-pointer" onClick={toggleMenu}>
-                            {isMenuOpen ? <Close className='text-2xl text-gray-200' /> : <Menu className='text-2xl text-gray-200' />}
+                            {isMenuOpen ? <Close className='text-xl sm:text-2xl text-gray-700' /> : <Menu className='text-xl sm:text-2xl text-gray-700' />}
                         </div>
                     </div>
                 </div>
