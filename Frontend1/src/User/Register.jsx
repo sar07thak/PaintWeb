@@ -45,7 +45,11 @@ const Register = () => {
     const registerSubmit = (e) => {
         e.preventDefault();
         if (!name || !email || !password) {
-            toast.error("Please fill out thre required fields", { autoClose: 1000 })
+            toast.error("Please fill out the required fields", { autoClose: 1000 })
+            return;
+        }
+        if (!avatar) {
+            toast.error("Please select an avatar image", { autoClose: 1000 });
             return;
         }
         const myForm = new FormData();

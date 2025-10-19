@@ -13,26 +13,51 @@ const registerUser = async (req, res) => {
     try {
         const { name, email, password } = req.body;
 
-        const Avatar=req.files?.avatar;
+        // Access avatar from req.files
+        const avatar = req.files?.avatar;
 
-        //validting field
-        if (!name || !email || !password || !Avatar) {
+        // Validating fields
+        if (!name || !email || !password) {
             return res.status(400).json({
                 success: false,
-                message: "All fields are required"
+                message: "Name, email, and password are required"
             });
         }
 
-        //password length
+        // Check if avatar is provided
+        if (!avatar) {
+            return res.status(400).json({
+                success: false,
+                message: "Avatar image is required"
+            });
+        }
+
+        // Validate file type
+        const allowedFormats = ['image/jpeg', 'image/jpg', 'image/png'];
+        if (!allowedFormats.includes(avatar.mimetype)) {
+            return res.status(400).json({
+                success: false,
+                message: "Please upload a valid image file (jpeg, jpg, png)"
+            });
+        }
+
+        // Check if tempFilePath exists
+        if (!avatar.tempFilePath) {
+            return res.status(400).json({
+                success: false,
+                message: "Avatar file upload failed"
+            });
+        }
+
+        // Password length check
         if (password.length < 8) {
             return res.status(400).json({
                 success: false,
-                message: "Password must be 8 characters"
+                message: "Password must be at least 8 characters long"
             })
         }
 
-
-        const myCloud = await cloudinary.uploader.upload(req.files?.avatar.tempFilePath, {
+        const myCloud = await cloudinary.uploader.upload(avatar.tempFilePath, {
             folder: "avatars",
             width: 150,
             crop: "scale"
