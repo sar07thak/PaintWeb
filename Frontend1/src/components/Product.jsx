@@ -28,43 +28,81 @@ const Product = ({ product }) => {
   return (
     <Link
       to={`/product/${product._id}`}
-      className="w-full max-w-[250px] mx-auto my-2 sm:my-4 flex flex-col rounded-xl shadow-md hover:shadow-lg transition-all duration-300 hover:-translate-y-1 text-gray-800 no-underline h-full"
+      className="group flex flex-col rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full"
     >
-      <div className="relative overflow-hidden rounded-t-xl">
+      {/* Image container - 65% of card height on larger screens, fixed height on smaller screens */}
+      <div className="h-48 sm:h-40 md:h-[65%] relative overflow-hidden">
         <img
           src={product.image[0].url}
           alt={product.name}
-          className="w-full h-40 sm:h-48 object-contain p-2 bg-gray-50"
+          className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-      </div>
-
-      <div className="p-3 sm:p-4 flex flex-col items-center text-center flex-grow">
-        <h3 className="text-base sm:text-lg font-semibold text-gray-800 mb-1 line-clamp-1">
-          {product.name}
-        </h3>
-
-        <p className="text-xs sm:text-sm text-gray-500 mb-2 line-clamp-2">
-          {product.description?.slice(0, 60) || "No description"}
-        </p>
-
-        <p className="text-base sm:text-lg font-bold text-blue-600 mb-2">
-          ₹{product.price}/-
-        </p>
-
-        <div className="flex items-center justify-center text-yellow-500 text-xs sm:text-sm mb-1">
-          ★★★★★
-        </div>
-
-        <span className="text-xs text-gray-400 mb-3">
-          ({product.numofReviews} Review)
-        </span>
-
+        {/* Badge for special offers or new products */}
+        {product.discount && (
+          <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
+            {product.discount}% OFF
+          </span>
+        )}
+        {(!product.discount && product.new) && (
+          <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
+            NEW
+          </span>
+        )}
+        
+        {/* Quick add to cart button on hover */}
         <button
           type="button"
           onClick={handleAddToCart}
-          className="bg-blue-600 text-white text-xs sm:text-sm px-3 py-1.5 sm:px-4 sm:py-2 rounded-md hover:bg-blue-700 transition w-full mt-auto"
+          className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-white text-blue-600 p-1.5 sm:p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-blue-50 z-10"
         >
-          Add To Cart
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          </svg>
+        </button>
+      </div>
+
+      {/* Information container with specific height allocation */}
+      <div className="p-3 flex flex-col flex-grow">
+        {/* Product info section - allocate space but allow scrolling if needed */}
+        <div className="flex-grow overflow-hidden mb-2">
+          <h3 className="text-sm font-bold text-gray-900 line-clamp-1 group-hover:text-blue-600 transition-colors">
+            {product.name}
+          </h3>
+          <p className="text-xs text-gray-500 mt-1 line-clamp-1">
+            {product.description?.slice(0, 40) || "No description"}
+          </p>
+          
+          <div className="flex items-center justify-between mt-1">
+            <div>
+              <p className="text-sm font-bold text-gray-900">
+                ₹{product.price}/-
+              </p>
+              {product.originalPrice && (
+                <p className="text-xs text-gray-500 line-through">
+                  ₹{product.originalPrice}
+                </p>
+              )}
+            </div>
+
+            <div className="flex flex-col items-end">
+              <div className="flex items-center">
+                <span className="text-yellow-400">★</span>
+                <span className="text-xs ml-1 font-medium text-gray-700">{product.ratings || '5.0'}</span>
+              </div>
+              <span className="text-xs text-gray-400">
+                ({product.numofReviews || '0'})
+              </span>
+            </div>
+          </div>
+        </div>
+
+        {/* Add to Cart button - fixed at the bottom */}
+        <button
+          type="button"
+          onClick={handleAddToCart}
+          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-medium py-1.5 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 shadow-sm hover:shadow-md"
+        >
+          Add to Cart
         </button>
       </div>
     </Link>
