@@ -86,8 +86,7 @@ const Product = ({ product }) => {
 
             <div className="flex flex-col items-end">
               <div className="flex items-center">
-                <span className="text-yellow-400">★</span>
-                <span className="text-xs ml-1 font-medium text-gray-700">{product.ratings || '5.0'}</span>
+                <span className="text-xs font-medium text-gray-700">{product.ratings || '5.0'}</span>
               </div>
               <span className="text-xs text-gray-400">
                 ({product.numofReviews || '0'})
