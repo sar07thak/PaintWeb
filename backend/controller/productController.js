@@ -3,8 +3,7 @@ const { APIFunctionality } = require("../utils/apiFunctionality");
 const cloudinary = require("cloudinary").v2;
  const fs = require('fs');
 //create product (admin)
-const createProducts = async (req, res) => {
-    
+const createProducts = async (req, res) => { 
      try {
         let images = [];
 

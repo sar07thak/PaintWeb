@@ -11,7 +11,7 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Loader from '../components/loader';
 import Product from '../components/Product'
-import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Crop, RollerShades } from '@mui/icons-material';
+import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Opacity, Foundation, Layers, RollerShades, Crop } from '@mui/icons-material';
 
 const Products = () => {
     const { loading, error, products, resultsPerPage, productCount } = useSelector((state) => state.product);
@@ -26,14 +26,17 @@ const Products = () => {
     const [currentPage, setCurrentPage] = useState(pageFromURL);
     //category filter
     const categories = [
-        { name: "PAINTS", icon: <FormatPaint className="text-2xl" style={{ color: '#1d4ed8' }} /> },
-        { name: "ENAMEL", icon: <AutoFixHigh className="text-2xl" style={{ color: '#dc2626' }} /> },
-        { name: "PUTTY", icon: <Texture className="text-2xl" style={{ color: '#16a34a' }} /> },
-        { name: "WOOD POLISH", icon: <DesignServices className="text-2xl" style={{ color: '#ca8a04' }} /> },
-        { name: "PRIMER", icon: <Wallpaper className="text-2xl" style={{ color: '#7e22ce' }} /> },
-        { name: "ROLLER", icon: <RollerShades className="text-2xl" style={{ color: '#2563eb' }} /> },
-        { name: "STENCILS", icon: <Crop className="text-2xl" style={{ color: '#9333ea' }} /> },
-        { name: "BRUSHES", icon: <Brush className="text-2xl" style={{ color: '#4f46e5' }} /> }
+        { name: "Paints", icon: <FormatPaint className="text-2xl" style={{ color: '#1d4ed8' }} /> },
+        { name: "Enamel", icon: <AutoFixHigh className="text-2xl" style={{ color: '#dc2626' }} /> },
+        { name: "Putty", icon: <Texture className="text-2xl" style={{ color: '#16a34a' }} /> },
+        { name: "Wood Polish", icon: <DesignServices className="text-2xl" style={{ color: '#ca8a04' }} /> },
+        { name: "Primer", icon: <Wallpaper className="text-2xl" style={{ color: '#7e22ce' }} /> },
+        { name: "Roller", icon: <RollerShades className="text-2xl" style={{ color: '#2563eb' }} /> },
+        { name: "Stencils", icon: <Crop className="text-2xl" style={{ color: '#9333ea' }} /> },
+        { name: "Brushes", icon: <Brush className="text-2xl" style={{ color: '#4f46e5' }} /> },
+        { name: "Stainer", icon: <Opacity className="text-2xl" style={{ color: '#f97316' }} /> },
+        { name: "Cement", icon: <Foundation className="text-2xl" style={{ color: '#6b7280' }} /> },
+        { name: "Plaster of Paris", icon: <Layers className="text-2xl" style={{ color: '#14b8a6' }} /> }
     ];
     const category = searchParams.get("category");
     //price sort
@@ -112,13 +115,13 @@ const Products = () => {
             <Navbar />
             
             {/* Modern Categories section */}
-            <div className="bg-gradient-to-b from-gray-50 to-white py-4 border-b shadow-sm">
+            <div className="bg-gradient-to-b from-gray-50 to-white py-4 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4">
-                    <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-3">
                         {categories.map((categoryItem) => (
                             <button
                                 key={categoryItem.name}
-                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
+                                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-full transition-all duration-200 ${
                                     categoryItem.name === searchParams.get("category")
                                         ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
                                         : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-sm'

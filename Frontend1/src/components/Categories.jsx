@@ -1,6 +1,6 @@
 import React from 'react';
 import { useNavigate } from 'react-router-dom';
-import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper } from '@mui/icons-material';
+import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Opacity, Foundation, Layers, RollerShades, Crop } from '@mui/icons-material';
 
 const Categories = () => {
   const navigate = useNavigate();
@@ -43,10 +43,45 @@ const Categories = () => {
     },
     {
       id: 6,
+      name: "Roller",
+      icon: <RollerShades className="text-4xl text-blue-600" />,
+      color: "from-blue-600 to-blue-800",
+      count: "25+ Products"
+    },
+    {
+      id: 7,
+      name: "Stencils",
+      icon: <Crop className="text-4xl text-purple-600" />,
+      color: "from-purple-600 to-purple-800",
+      count: "18+ Products"
+    },
+    {
+      id: 8,
       name: "Brushes",
       icon: <Brush className="text-4xl text-indigo-500" />,
       color: "from-indigo-500 to-indigo-700",
       count: "40+ Products"
+    },
+    {
+      id: 9,
+      name: "Stainer",
+      icon: <Opacity className="text-4xl text-orange-500" />,
+      color: "from-orange-500 to-orange-700",
+      count: "15+ Products"
+    },
+    {
+      id: 10,
+      name: "Cement",
+      icon: <Foundation className="text-4xl text-gray-600" />,
+      color: "from-gray-500 to-gray-700",
+      count: "20+ Products"
+    },
+    {
+      id: 11,
+      name: "Plaster of Paris",
+      icon: <Layers className="text-4xl text-teal-500" />,
+      color: "from-teal-500 to-teal-700",
+      count: "10+ Products"
     }
   ];
 
@@ -55,7 +90,7 @@ const Categories = () => {
   };
 
   return (
-    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-5 lg:grid-cols-6 xl:grid-cols-9 gap-3 sm:gap-4">
       {categories.map((category) => (
         <button
           key={category.id}

@@ -18,7 +18,7 @@ const CreateProduct =() => {
     const [images, setImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
 
-    const categories =["PAINTS", "ENAMEL", "PUTTY", "WOOD POLISH", "PRIMER", "ROLLER", "STENCILS", "BRUSHES"];
+    const categories =["Paints", "Enamel", "Putty", "Wood Polish", "Primer", "Brushes", "Stainer", "Cement", "Plaster of Paris"];
     const { createsuccess, loading, error } = useSelector((state) => state.admin);
     const dispatch = useDispatch();
 

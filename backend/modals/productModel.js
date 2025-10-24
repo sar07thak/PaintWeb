@@ -36,6 +36,10 @@ const productSchema = new Schema({
     category: {
         type: String,
         required: [true, "Please Enter product category"],
+        enum: {
+            values: ["Paints", "Enamel", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"],
+            message: "Please select a valid category"
+        }
     },
 
     stock: {
