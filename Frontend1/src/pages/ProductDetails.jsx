@@ -5,7 +5,7 @@ import Footer from '../components/Footer';
 import { useDispatch, useSelector } from 'react-redux';
 import Loader from '../components/loader';
 import { createReview, getProductDetails, removeErrors, removeSuccess } from '../features/products/productSlice';
-import { useParams } from 'react-router-dom';
+import { useParams, useNavigate } from 'react-router-dom';
 import { toast } from 'react-toastify';
 import { addItemsToCart, removeMessage } from '../features/cart/cartSlice';
 
@@ -19,6 +19,7 @@ const ProductDetails = () => {
     const [comment, setComment] = useState("");
     const [selectedImage, setSelectedImage] = useState("");
     const [isInWishlist, setIsInWishlist] = useState(false);
+    const navigate = useNavigate();
 
     // --- All your existing useEffects and helper functions ---
     useEffect(() => {
@@ -116,6 +117,17 @@ const ProductDetails = () => {
             <div className="bg-gray-50 py-6 px-4 sm:px-6 lg:px-8">
                 {/* Main product container */}
                 <div className="max-w-7xl mx-auto">
+                    {/* Back Button */}
+                    <button
+                        onClick={() => navigate(-1)}
+                        className="mb-4 inline-flex items-center gap-2 text-gray-700 hover:text-blue-600 font-medium transition-colors group"
+                    >
+                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 transition-transform group-hover:-translate-x-1" viewBox="0 0 20 20" fill="currentColor">
+                            <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
+                        </svg>
+                        Back
+                    </button>
+
                     <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
 
                         {/* Left Side: Image Gallery */}
