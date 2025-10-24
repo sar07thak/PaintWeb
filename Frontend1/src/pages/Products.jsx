@@ -111,114 +111,108 @@ const Products = () => {
             <PageTitle title="All Products" />
             <Navbar />
             
-            {/* Simple Categories section below navbar */}
-            <div className="bg-white py-3 border-b">
+            {/* Modern Categories section */}
+            <div className="bg-gradient-to-b from-gray-50 to-white py-4 border-b shadow-sm">
                 <div className="max-w-7xl mx-auto px-4">
-                    <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3">
+                    <div className="flex overflow-x-auto gap-2 pb-2 scrollbar-hide">
                         {categories.map((categoryItem) => (
-                            <div
+                            <button
                                 key={categoryItem.name}
-                                className={`flex flex-col items-center cursor-pointer ${
-                                    categoryItem.name === searchParams.get("category") 
-                                        ? 'text-blue-600' 
-                                        : 'text-gray-700'
+                                className={`flex-shrink-0 flex items-center gap-2 px-4 py-2 rounded-full transition-all duration-200 ${
+                                    categoryItem.name === searchParams.get("category")
+                                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
+                                        : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-sm'
                                 }`}
                                 onClick={() => handleCategoryClick(categoryItem.name)}
                             >
-                                <div className={`w-10 h-10 rounded-full flex items-center justify-center mb-1 ${
-                                    categoryItem.name === searchParams.get("category") 
-                                        ? 'bg-blue-100' 
-                                        : 'bg-gray-100'
-                                }`}>
-                                    {categoryItem.icon}
-                                </div>
-                                <span className="text-[10px] font-medium">
+                                <span className="text-lg">{categoryItem.icon}</span>
+                                <span className="text-xs font-medium whitespace-nowrap">
                                     {categoryItem.name}
                                 </span>
-                            </div>
+                            </button>
                         ))}
                     </div>
                 </div>
             </div>
 
-            <div className="px-4 md:px-8 lg:px-12 mt-6">
-                {/* Mobile filter toggle button */}
-                <div className="md:hidden mb-4">
+            <div className="max-w-7xl mx-auto px-4 py-6">
+                {/* Mobile filter toggle */}
+                <div className="lg:hidden mb-4">
                     <button
-                        className="w-full py-3 px-4 bg-gray-100 rounded-lg flex items-center justify-between"
+                        className="w-full py-2.5 px-4 bg-white border border-gray-200 rounded-lg flex items-center justify-between shadow-sm hover:shadow-md transition-shadow"
                         onClick={() => setShowFilters(!showFilters)}
                     >
-                        <span className="font-medium">Filters</span>
-                        <svg 
-                            className={`w-5 h-5 transform transition-transform ${showFilters ? 'rotate-180' : ''}`} 
-                            fill="none" 
-                            stroke="currentColor" 
-                            viewBox="0 0 24 24" 
-                            xmlns="http://www.w3.org/2000/svg"
+                        <span className="font-medium text-sm text-gray-700">Filters & Sort</span>
+                        <svg
+                            className={`w-4 h-4 transform transition-transform ${showFilters ? 'rotate-180' : ''}`}
+                            fill="none"
+                            stroke="currentColor"
+                            viewBox="0 0 24 24"
                         >
                             <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 9l-7 7-7-7" />
                         </svg>
                     </button>
                 </div>
 
-                <div className="flex flex-col md:flex-row gap-6">
-                    {/* Filters sidebar - visible on desktop, collapsible on mobile */}
-                    <div className={`${showFilters ? 'block' : 'hidden'} md:block w-full md:w-[280px] bg-white p-6 rounded-lg shadow-md`}>
-                        <h3 className="text-gray-800 mb-4 text-lg font-semibold tracking-wide uppercase">Filters</h3>
-                        
-                        <h4 className="text-gray-800 mb-3 text-md font-medium">Price</h4>
-                        <div className="space-y-2">
-                            <button
-                                className={`w-full text-left px-3 py-2 rounded-md transition-all ${
-                                    priceSort === 'lowprice' 
-                                        ? 'bg-blue-600 text-white shadow-sm' 
-                                        : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
-                                }`}
-                                onClick={() => handlePriceSort('lowprice')}
-                            >
-                                Price: Low to High
-                            </button>
-                            <button
-                                className={`w-full text-left px-3 py-2 rounded-md transition-all ${
-                                    priceSort === 'highprice' 
-                                        ? 'bg-blue-600 text-white shadow-sm' 
-                                        : 'bg-gray-100 hover:bg-gray-200 text-gray-800'
-                                }`}
-                                onClick={() => handlePriceSort('highprice')}
-                            >
-                                Price: High to Low
-                            </button>
-                            {(priceSort === 'lowprice' || priceSort === 'highprice') && (
+                <div className="flex flex-col lg:flex-row gap-5">
+                    {/* Compact Filters sidebar */}
+                    <div className={`${showFilters ? 'block' : 'hidden'} lg:block w-full lg:w-[220px] space-y-4`}>
+                        <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
+                            <h3 className="text-gray-800 mb-3 text-sm font-bold uppercase tracking-wider">Sort by Price</h3>
+                            <div className="space-y-2">
                                 <button
-                                    className="w-full text-left px-3 py-2 text-red-600 hover:bg-red-50 rounded-md transition-all"
-                                    onClick={() => handlePriceSort('')}
+                                    className={`w-full text-left text-sm px-3 py-2 rounded-md transition-all ${
+                                        priceSort === 'lowprice'
+                                            ? 'bg-blue-600 text-white'
+                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                                    }`}
+                                    onClick={() => handlePriceSort('lowprice')}
                                 >
-                                    Clear Sort
+                                    Low to High
                                 </button>
-                            )}
+                                <button
+                                    className={`w-full text-left text-sm px-3 py-2 rounded-md transition-all ${
+                                        priceSort === 'highprice'
+                                            ? 'bg-blue-600 text-white'
+                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                                    }`}
+                                    onClick={() => handlePriceSort('highprice')}
+                                >
+                                    High to Low
+                                </button>
+                                {(priceSort === 'lowprice' || priceSort === 'highprice') && (
+                                    <button
+                                        className="w-full text-left text-sm px-3 py-2 text-red-600 hover:bg-red-50 rounded-md transition-all"
+                                        onClick={() => handlePriceSort('')}
+                                    >
+                                        Clear
+                                    </button>
+                                )}
+                            </div>
                         </div>
                     </div>
 
                     {/* Products grid */}
-                    <div className="flex-1 flex flex-col gap-4">
+                    <div className="flex-1">
                         {
                             products.length > 0 ? (
-                                <div className="grid grid-cols-1 sm:grid-cols-2 md:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4 sm:gap-5 md:gap-6">
+                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
                                     {products.map((product, index) => (
                                         <Product key={index} product={product} />
                                     ))}
                                 </div>
                             ) : <Noproduct keyword={keyword} />
                         }
-                        {/* Pagination controls */}
+                        {/* Pagination */}
                         {productCount > resultsPerPage && (
                             <div className="flex justify-center mt-8">
                                 <Stack spacing={2}>
-                                    <Pagination 
-                                        count={Math.ceil(productCount / resultsPerPage)} 
-                                        page={currentPage} 
+                                    <Pagination
+                                        count={Math.ceil(productCount / resultsPerPage)}
+                                        page={currentPage}
                                         onChange={(e, page) => handlePageChange(page)}
                                         color="primary"
+                                        size="medium"
                                     />
                                 </Stack>
                             </div>

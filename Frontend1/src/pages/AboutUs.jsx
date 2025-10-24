@@ -15,52 +15,60 @@ const AboutUs = () => {
       <Navbar />
       <PageTitle title="About Us" />
 
-      <div className="bg-white">
-        <div className="max-w-7xl mx-auto py-16 px-4 sm:px-6 lg:px-8">
-          
+      <div className="bg-gradient-to-b from-white to-gray-50">
+        <div className="max-w-7xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
           {/* Header Section */}
-          <div className="text-center">
-            <h2 className="text-2xl font-semibold text-indigo-600 tracking-wide uppercase pt-12">Our Story</h2>
-            <p className="mt-2 text-3xl font-extrabold text-gray-900 tracking-tight sm:text-4xl">
-              Welcome to ShopEasy
-            </p>
-            <p className="mt-4 max-w-2xl mx-auto text-xl text-gray-500">
-              Founded in 2025, ShopEasy was born from a simple idea: to make online shopping a seamless and enjoyable experience. We believe that finding high-quality products shouldn't be a chore, but a delight.
+          <div className="text-center mb-12">
+            <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-600 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
+              Our Story
+            </span>
+            <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
+              Welcome to Tanmay Enterprises
+            </h1>
+            <p className="max-w-2xl mx-auto text-base text-gray-600 leading-relaxed">
+              Founded in 2025, we're dedicated to making quality paints and painting solutions accessible to everyone. We believe in delivering excellence through our products and services.
             </p>
           </div>
 
           {/* Mission Section */}
-          <div className="mt-16 bg-gray-50 p-12 rounded-lg text-center">
-            <h3 className="text-2xl font-bold text-gray-800">Our Mission</h3>
-            <p className="mt-4 text-lg text-gray-600">
-              Our mission is to bring you a curated selection of the finest products, backed by exceptional customer service. We are committed to quality, affordability, and providing a platform where you can shop with confidence and ease.
-            </p>
+          <div className="mb-12 bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-gray-200">
+            <div className="max-w-3xl mx-auto text-center">
+              <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
+              <p className="text-base text-gray-600 leading-relaxed">
+                Our mission is to bring you a curated selection of the finest paints and painting products, backed by exceptional customer service. We are committed to quality, affordability, and providing a platform where you can shop with confidence.
+              </p>
+            </div>
           </div>
 
           {/* Why Choose Us Section */}
-          <div className="mt-16">
-            <div className="grid grid-cols-1 md:grid-cols-3 gap-12">
-              <div className="text-center">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto">
-                  <QualityIcon />
-                </div>
-                <h3 className="mt-4 text-xl font-semibold text-gray-800">Quality Guaranteed</h3>
-                <p className="mt-2 text-gray-600">Every product is hand-picked and tested to ensure it meets our high standards of quality and durability.</p>
+          <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                <QualityIcon />
               </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto">
-                  <ShippingIcon />
-                </div>
-                <h3 className="mt-4 text-xl font-semibold text-gray-800">Fast & Reliable Shipping</h3>
-                <p className="mt-2 text-gray-600">We partner with top courier services to get your order to your doorstep quickly and safely.</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Quality Guaranteed</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Every product is carefully selected and tested to ensure it meets our high standards of quality and durability.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                <ShippingIcon />
               </div>
-              <div className="text-center">
-                <div className="flex items-center justify-center h-16 w-16 rounded-full bg-indigo-100 mx-auto">
-                  <SupportIcon />
-                </div>
-                <h3 className="mt-4 text-xl font-semibold text-gray-800">Dedicated Support</h3>
-                <p className="mt-2 text-gray-600">Our friendly customer support team is always here to help you with any questions or concerns.</p>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Fast & Reliable Shipping</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                We partner with top courier services to deliver your order quickly and safely to your doorstep.
+              </p>
+            </div>
+            <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
+              <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
+                <SupportIcon />
               </div>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Dedicated Support</h3>
+              <p className="text-sm text-gray-600 leading-relaxed">
+                Our friendly customer support team is always here to assist you with any questions or concerns.
+              </p>
             </div>
           </div>
 

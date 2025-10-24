@@ -18,6 +18,7 @@ const ProductDetails = () => {
     const { id } = useParams();
     const [comment, setComment] = useState("");
     const [selectedImage, setSelectedImage] = useState("");
+    const [isInWishlist, setIsInWishlist] = useState(false);
 
     // --- All your existing useEffects and helper functions ---
     useEffect(() => {
@@ -30,6 +31,27 @@ const ProductDetails = () => {
         if (product?.image?.length > 0) {
             setSelectedImage(product.image[0].url);
         }
+    }, [product]);
+
+    // Check if product is in wishlist
+    useEffect(() => {
+        if (product?._id) {
+            const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+            setIsInWishlist(wishlist.some(item => item._id === product._id));
+        }
+    }, [product]);
+
+    // Listen for wishlist updates
+    useEffect(() => {
+        const handleWishlistUpdate = () => {
+            if (product?._id) {
+                const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+                setIsInWishlist(wishlist.some(item => item._id === product._id));
+            }
+        };
+
+        window.addEventListener('wishlistUpdated', handleWishlistUpdate);
+        return () => window.removeEventListener('wishlistUpdated', handleWishlistUpdate);
     }, [product]);
 
     useEffect(() => {
@@ -61,6 +83,27 @@ const ProductDetails = () => {
         dispatch(createReview({ productId: id, comment }));
     };
 
+    const handleToggleWishlist = () => {
+        const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+        if (isInWishlist) {
+            // Remove from wishlist
+            const updatedWishlist = wishlist.filter(item => item._id !== product._id);
+            localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
+            setIsInWishlist(false);
+            toast.info('Removed from wishlist', { autoClose: 1500 });
+        } else {
+            // Add to wishlist
+            wishlist.push(product);
+            localStorage.setItem('wishlist', JSON.stringify(wishlist));
+            setIsInWishlist(true);
+            toast.success('Added to wishlist!', { autoClose: 1500 });
+        }
+
+        // Dispatch custom event to update Navbar
+        window.dispatchEvent(new Event('wishlistUpdated'));
+    };
+
     if (loading) {
         return <Loader />;
     }
@@ -70,93 +113,163 @@ const ProductDetails = () => {
             <PageTitle title={`${product?.name || 'Product'} Details`} />
             <Navbar />
             
-            <div className="bg-gray-50 py-8 md:py-19 px-4 sm:px-6 lg:px-8">
+            <div className="bg-gray-50 py-6 px-4 sm:px-6 lg:px-8">
                 {/* Main product container */}
                 <div className="max-w-7xl mx-auto">
-                    <div className="flex flex-col lg:flex-row gap-8 lg:gap-12">
-                        
+                    <div className="grid grid-cols-1 lg:grid-cols-2 gap-6 lg:gap-8">
+
                         {/* Left Side: Image Gallery */}
-                        <div className="flex-1 lg:sticky top-24 self-start">
-                            <img
-                                src={selectedImage}
-                                alt={product?.name}
-                                className="w-full h-auto max-h-[500px] object-contain rounded-lg bg-white shadow-md mb-4"
-                            />
-                            <div className="flex items-center justify-center gap-2 sm:gap-4">
-                                {product?.image?.map((img) => (
-                                    <img
-                                        key={img.public_id}
-                                        src={img.url}
-                                        alt="Thumbnail"
-                                        onClick={() => setSelectedImage(img.url)}
-                                        className={`w-16 h-16 sm:w-20 sm:h-20 rounded-md object-cover cursor-pointer border-2 transition-all ${
-                                            selectedImage === img.url ? 'border-indigo-600' : 'border-gray-200 hover:border-indigo-400'
-                                        }`}
-                                    />
-                                ))}
+                        <div className="lg:sticky top-20 self-start">
+                            <div className="bg-white rounded-xl p-4 shadow-sm border border-gray-200">
+                                <img
+                                    src={selectedImage}
+                                    alt={product?.name}
+                                    className="w-full h-auto max-h-[400px] object-contain rounded-lg mb-3"
+                                />
+                                <div className="flex items-center justify-center gap-2 flex-wrap">
+                                    {product?.image?.map((img) => (
+                                        <img
+                                            key={img.public_id}
+                                            src={img.url}
+                                            alt="Thumbnail"
+                                            onClick={() => setSelectedImage(img.url)}
+                                            className={`w-14 h-14 sm:w-16 sm:h-16 rounded-lg object-cover cursor-pointer border-2 transition-all hover:scale-105 ${
+                                                selectedImage === img.url ? 'border-blue-600 ring-2 ring-blue-200' : 'border-gray-200'
+                                            }`}
+                                        />
+                                    ))}
+                                </div>
                             </div>
                         </div>
 
                         {/* Right Side: Product Information */}
-                        <div className="flex-1">
-                            <h1 className="text-2xl md:text-3xl font-bold text-gray-900">{product?.name}</h1>
-                            <p className="text-gray-500 mt-2 text-sm md:text-base">{product?.description}</p>
-                            
-                            <p className="text-2xl md:text-3xl font-light text-gray-800 my-4">₹{product?.price}/-</p>
-                            
-                            <div className="flex items-center space-x-2 text-sm text-gray-500">
-                                <span>({product?.numOfReviews || 0} Reviews)</span>
-                            </div>
-                            
-                            <p className={`my-4 font-semibold ${product?.stock > 0 ? 'text-green-600' : 'text-red-600'}`}>
-                                {product?.stock > 0 ? `In Stock (${product.stock} available)` : 'Out of Stock'}
-                            </p>
+                        <div className="space-y-4">
+                            {/* Product Details Card */}
+                            <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+                                <h1 className="text-xl md:text-2xl font-bold text-gray-900">{product?.name}</h1>
+                                <p className="text-gray-600 mt-2 text-sm leading-relaxed">{product?.description}</p>
 
-                            {product?.stock > 0 && (
-                                <>
-                                    <div className="flex items-center gap-2 my-5">
-                                        <span className="font-medium mr-2">Quantity:</span>
-                                        <button onClick={decreaseQuantity} className="w-9 h-9 border rounded bg-gray-100">-</button>
-                                        <input type="text" value={quantity} readOnly className="w-12 h-9 text-center border rounded" />
-                                        <button onClick={increaseQuantity} className="w-9 h-9 border rounded bg-gray-100">+</button>
+                                <div className="flex items-baseline gap-3 mt-4">
+                                    <p className="text-3xl font-bold text-gray-900">₹{product?.price}</p>
+                                    <span className="text-sm text-gray-500">({product?.numOfReviews || 0} Reviews)</span>
+                                </div>
+
+                                <div className="mt-3 flex items-center justify-between">
+                                    <div>
+                                        {product?.stock > 0 ? (
+                                            <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-3 py-1.5 rounded-full text-sm font-medium">
+                                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                                                </svg>
+                                                In Stock ({product.stock} available)
+                                            </div>
+                                        ) : (
+                                            <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 px-3 py-1.5 rounded-full text-sm font-medium">
+                                                <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
+                                                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zM8.707 7.293a1 1 0 00-1.414 1.414L8.586 10l-1.293 1.293a1 1 0 101.414 1.414L10 11.414l1.293 1.293a1 1 0 001.414-1.414L11.414 10l1.293-1.293a1 1 0 00-1.414-1.414L10 8.586 8.707 7.293z" clipRule="evenodd" />
+                                                </svg>
+                                                Out of Stock
+                                            </div>
+                                        )}
                                     </div>
-                                    <button onClick={handleAddToCart} disabled={cartLoading} className="w-full bg-indigo-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-indigo-900 transition-colors">
-                                        {cartLoading ? "Adding..." : "Add To Cart"}
-                                    </button>
-                                </>
-                            )}
 
-                            {/* Write a Review Form */}
-                            <form className="bg-gray-100 p-6 rounded-lg mt-8" onSubmit={handleReviewSubmit}>
-                                <h3 className="text-lg font-semibold mb-2">Write a Review</h3>
-                                <textarea
-                                    placeholder="Write your review here..."
-                                    className="w-full p-2 border rounded resize-y mb-3"
-                                    value={comment}
-                                    onChange={(e) => setComment(e.target.value)}
-                                    required
-                                ></textarea>
-                                <button type="submit" disabled={reviewLoading} className="bg-indigo-800 text-white py-2 px-5 rounded hover:bg-indigo-900">
-                                    {reviewLoading ? "Submitting..." : "Submit Review"}
-                                </button>
-                            </form>
+                                    {/* Wishlist Button for Out of Stock */}
+                                    {product?.stock === 0 && (
+                                        <button
+                                            onClick={handleToggleWishlist}
+                                            className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all shadow-sm hover:shadow-md flex items-center gap-1.5 ${
+                                                isInWishlist
+                                                    ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600'
+                                                    : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-red-500 hover:text-red-500'
+                                            }`}
+                                            title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" fill={isInWishlist ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor">
+                                                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                            </svg>
+                                            <span className="hidden sm:inline">{isInWishlist ? 'Saved' : 'Save'}</span>
+                                        </button>
+                                    )}
+                                </div>
+
+                                {product?.stock > 0 && (
+                                    <div className="mt-5 space-y-3">
+                                        <div className="flex items-center gap-3">
+                                            <span className="font-medium text-sm text-gray-700">Quantity:</span>
+                                            <div className="flex items-center gap-2">
+                                                <button onClick={decreaseQuantity} className="w-8 h-8 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:text-blue-600 transition-colors flex items-center justify-center font-medium">-</button>
+                                                <input type="text" value={quantity} readOnly className="w-14 h-8 text-center border-2 border-gray-300 rounded-lg font-medium" />
+                                                <button onClick={increaseQuantity} className="w-8 h-8 rounded-lg border-2 border-gray-300 hover:border-blue-500 hover:text-blue-600 transition-colors flex items-center justify-center font-medium">+</button>
+                                            </div>
+                                        </div>
+                                        <div className="flex gap-3">
+                                            <button
+                                                onClick={handleAddToCart}
+                                                disabled={cartLoading}
+                                                className="flex-1 bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+                                                </svg>
+                                                {cartLoading ? "Adding..." : "Add To Cart"}
+                                            </button>
+                                            <button
+                                                onClick={handleToggleWishlist}
+                                                className={`px-4 py-3 rounded-lg font-semibold transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 ${
+                                                    isInWishlist
+                                                        ? 'bg-gradient-to-r from-red-500 to-pink-500 text-white hover:from-red-600 hover:to-pink-600'
+                                                        : 'bg-white border-2 border-gray-300 text-gray-700 hover:border-red-500 hover:text-red-500'
+                                                }`}
+                                                title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
+                                            >
+                                                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill={isInWishlist ? "currentColor" : "none"} viewBox="0 0 24 24" stroke="currentColor">
+                                                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+                                                </svg>
+                                                <span className="hidden sm:inline">{isInWishlist ? 'Wishlisted' : 'Wishlist'}</span>
+                                            </button>
+                                        </div>
+                                    </div>
+                                )}
+                            </div>
+
+                            {/* Write Review Card */}
+                            <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+                                <h3 className="text-base font-bold text-gray-900 mb-3">Write a Review</h3>
+                                <form onSubmit={handleReviewSubmit} className="space-y-3">
+                                    <textarea
+                                        placeholder="Share your experience with this product..."
+                                        className="w-full p-3 border border-gray-300 rounded-lg resize-none focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                                        rows="3"
+                                        value={comment}
+                                        onChange={(e) => setComment(e.target.value)}
+                                        required
+                                    ></textarea>
+                                    <button
+                                        type="submit"
+                                        disabled={reviewLoading}
+                                        className="bg-gray-800 text-white py-2 px-5 rounded-lg hover:bg-gray-900 transition-colors text-sm font-medium disabled:opacity-50"
+                                    >
+                                        {reviewLoading ? "Submitting..." : "Submit Review"}
+                                    </button>
+                                </form>
+                            </div>
                         </div>
                     </div>
 
                     {/* Customer Reviews Section */}
-                    <div className="mt-12 md:mt-16 pt-8 border-t">
-                        <h3 className="text-xl md:text-2xl font-bold text-gray-900 mb-6">Customer Reviews</h3>
+                    <div className="mt-8 bg-white rounded-xl p-5 shadow-sm border border-gray-200">
+                        <h3 className="text-lg font-bold text-gray-900 mb-4">Customer Reviews</h3>
                         {product?.reviews && product.reviews.length > 0 ? (
-                            <div className="space-y-6">
+                            <div className="space-y-4">
                                 {product.reviews.map((review) => (
-                                    <div key={review._id} className="border-b pb-4">
-                                        <p className="font-semibold text-gray-800">{review.name}</p>
-                                        <p className="text-gray-600 mt-1">{review.comment}</p>
+                                    <div key={review._id} className="border-b border-gray-200 last:border-0 pb-4 last:pb-0">
+                                        <p className="font-semibold text-gray-900 text-sm">{review.name}</p>
+                                        <p className="text-gray-600 mt-1 text-sm">{review.comment}</p>
                                     </div>
                                 ))}
                             </div>
                         ) : (
-                            <p className="text-gray-500">No reviews yet. Be the first to review this product!</p>
+                            <p className="text-gray-500 text-sm">No reviews yet. Be the first to review this product!</p>
                         )}
                     </div>
                 </div>

@@ -32,6 +32,7 @@ import ReviewList from './Admin/ReviewList';
 import SingleProductReview from './Admin/SingleProductReview';
 import AboutUs from './pages/AboutUs';
 import ContactUs from './pages/ContactUs';
+import Wishlist from './pages/Wishlist';
 
 
 
@@ -58,6 +59,7 @@ const App = () => {
         <Route path="/login" element={<Login />} />
          <Route path="/aboutus" element={<AboutUs />} />
           <Route path="/contactus" element={<ContactUs />} />
+        <Route path="/wishlist" element={<Wishlist />} />
         <Route path="/profile" element={<ProtectedRoute element={<Profile />} />} />
         <Route path="/updateprofile" element={<ProtectedRoute element={<UpdateProfile />} />} />
         <Route path="/updatepassword" element={<ProtectedRoute element={<UpdatePassword />} />} />

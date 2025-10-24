@@ -55,37 +55,20 @@ const Categories = () => {
   };
 
   return (
-    <div className="py-8 sm:py-12 bg-gray-50">
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="text-center mb-8 sm:mb-12">
-          <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
-            Featured Categories
-          </h2>
-          <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
-            Browse our top categories and find exactly what you need for your painting projects
-          </p>
-        </div>
-
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-6 gap-4 px-4">
-          {categories.map((category) => (
-            <div
-              key={category.id}
-              onClick={() => handleCategoryClick(category.name)}
-              className="bg-white rounded-xl shadow-md hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 cursor-pointer overflow-hidden"
-            >
-              <div className={`bg-gradient-to-r ${category.color} p-4 text-white text-center`}>
-                <div className="flex justify-center mb-2">
-                  {category.icon}
-                </div>
-                <h3 className="font-semibold text-sm">{category.name}</h3>
-              </div>
-              <div className="p-3 text-center">
-                <p className="text-xs text-gray-600">{category.count}</p>
-              </div>
-            </div>
-          ))}
-        </div>
-      </div>
+    <div className="grid grid-cols-3 sm:grid-cols-4 md:grid-cols-6 gap-3 sm:gap-4">
+      {categories.map((category) => (
+        <button
+          key={category.id}
+          onClick={() => handleCategoryClick(category.name)}
+          className="group bg-white rounded-lg border border-gray-200 p-3 sm:p-4 text-center hover:border-blue-400 hover:shadow-lg transition-all duration-200 cursor-pointer"
+        >
+          <div className="flex justify-center mb-2 text-gray-600 group-hover:scale-110 transition-transform">
+            {category.icon}
+          </div>
+          <h3 className="font-semibold text-xs sm:text-sm text-gray-800 group-hover:text-blue-600 transition-colors">{category.name}</h3>
+          <p className="text-[10px] text-gray-500 mt-1">{category.count}</p>
+        </button>
+      ))}
     </div>
   );
 };

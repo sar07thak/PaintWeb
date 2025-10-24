@@ -64,47 +64,41 @@ const Brands = () => {
           </p>
         </div>
 
-        <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 gap-4 px-4">
+        <div className="grid grid-cols-4 sm:grid-cols-6 md:grid-cols-8 gap-3 sm:gap-4">
           {brands.map((brand) => (
             <div
               key={brand.id}
-              className="bg-white rounded-xl shadow-lg p-4 text-center hover:shadow-xl transition-shadow duration-300 flex flex-col items-center min-w-[120px]"
+              className="bg-white rounded-lg border border-gray-200 p-3 text-center hover:border-gray-300 hover:shadow-md transition-all duration-200 flex flex-col items-center"
             >
-              <div className="w-16 h-16 sm:w-20 sm:h-20 bg-gray-200 rounded-full flex items-center justify-center mb-2 overflow-hidden">
+              <div className="w-12 h-12 sm:w-14 sm:h-14 bg-gray-50 rounded-full flex items-center justify-center overflow-hidden">
                 <img
                   src={brand.logo}
                   alt={brand.name}
-                  className="w-full h-full object-contain p-1"
+                  className="w-full h-full object-contain p-1.5"
                   onError={(e) => {
-                    e.target.src = "https://via.placeholder.com/100x100/cccccc/666666?text=" + brand.name.charAt(0);
+                    e.target.src = "https://via.placeholder.com/80x80/f9fafb/6b7280?text=" + brand.name.charAt(0);
                     e.target.alt = brand.name;
                   }}
                 />
               </div>
-              <h3 className="font-semibold text-sm sm:text-base text-gray-900 mt-2">{brand.name}</h3>
+              <h3 className="font-medium text-[10px] sm:text-xs text-gray-800 mt-2 line-clamp-2">{brand.name}</h3>
             </div>
           ))}
         </div>
 
-        <div className="mt-12 text-center">
-          <p className="text-gray-700 mb-6 max-w-3xl mx-auto">
-            We take pride in partnering with industry leaders who share our commitment to quality, 
-            innovation, and customer satisfaction. These brands represent the best in class for 
-            paints, coatings, and related materials.
-          </p>
-          
-          <div className="grid grid-cols-1 sm:grid-cols-3 gap-6 mt-8">
+        <div className="mt-8 sm:mt-10 text-center">
+          <div className="grid grid-cols-3 gap-4 sm:gap-6">
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">500+</div>
-              <div className="text-sm sm:text-base text-gray-600 mt-2">Products Available</div>
+              <div className="text-xl sm:text-2xl font-bold text-blue-600">500+</div>
+              <div className="text-xs sm:text-sm text-gray-600 mt-1">Products</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">50+</div>
-              <div className="text-sm sm:text-base text-gray-600 mt-2">Brand Partners</div>
+              <div className="text-xl sm:text-2xl font-bold text-blue-600">50+</div>
+              <div className="text-xs sm:text-sm text-gray-600 mt-1">Brands</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl font-bold text-blue-600">10K+</div>
-              <div className="text-sm sm:text-base text-gray-600 mt-2">Satisfied Customers</div>
+              <div className="text-xl sm:text-2xl font-bold text-blue-600">10K+</div>
+              <div className="text-xs sm:text-sm text-gray-600 mt-1">Customers</div>
             </div>
           </div>
         </div>

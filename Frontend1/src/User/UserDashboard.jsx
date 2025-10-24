@@ -50,7 +50,7 @@ const UserDashboard = ({ user }) =>{
           alt="Profile"
           className="w-7 h-7 rounded-full object-cover border border-white"
         />
-        <span className="hidden sm:inline text-white font-semibold">{user.name}</span>
+        <span className="hidden sm:inline text-slate-700 font-semibold">{user.name}</span>
       </button>
 
       {isOpen && (

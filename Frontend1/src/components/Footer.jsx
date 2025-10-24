@@ -3,47 +3,67 @@ import { Phone, Mail, GitHub, LinkedIn, Instagram } from "@mui/icons-material";
 
 const Footer = () => {
   return (
-    <footer className="bg-gradient-to-br from-blue-900 to-gray-900 text-white py-12 mt-12">
-      <div className="container mx-auto px-4">
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-8">
-          {/* Contact Section */}
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-semibold mb-4 text-blue-300">Contact Us</h3>
-            <p className="text-lg text-gray-300 leading-relaxed mb-2 flex items-center justify-center md:justify-start">
-              <Phone fontSize="small" className="mr-2" />+7906997598
-            </p>
-            <p className="text-lg text-gray-300 leading-relaxed flex items-center justify-center md:justify-start">
-              <Mail fontSize="small" className="mr-2" />sarthak75220@gmail.com
+    <footer className="bg-gradient-to-r from-gray-900 via-slate-900 to-gray-900 text-white mt-auto">
+      <div className="max-w-7xl mx-auto px-4 py-8 sm:py-10">
+        <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          {/* Brand Section */}
+          <div>
+            <h3 className="text-lg font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent mb-3">
+              Tanmay Enterprises
+            </h3>
+            <p className="text-sm text-gray-400 leading-relaxed">
+              Your trusted partner for quality paints and painting solutions since 2025.
             </p>
           </div>
-          
-          {/* Follow Section */}
-          <div className="flex flex-col items-center">
-            <h3 className="text-xl font-semibold mb-4 text-blue-300">Follow Us</h3>
-            <div className="flex gap-6">
-              <a href="#" target="_blank" rel="noopener noreferrer" className="text-2xl transition-transform duration-300 hover:text-blue-400 hover:scale-110">
-                <GitHub />
+
+          {/* Quick Links */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider">Quick Links</h3>
+            <ul className="space-y-2">
+              <li><a href="/" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Home</a></li>
+              <li><a href="/products" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Products</a></li>
+              <li><a href="/aboutus" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">About Us</a></li>
+              <li><a href="/contactus" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Contact</a></li>
+            </ul>
+          </div>
+
+          {/* Contact Section */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider">Contact</h3>
+            <div className="space-y-2">
+              <p className="text-sm text-gray-400 flex items-center gap-2">
+                <Phone className="text-base" />
+                <span>+7906997598</span>
+              </p>
+              <p className="text-sm text-gray-400 flex items-center gap-2">
+                <Mail className="text-base" />
+                <span className="break-all">sarthak75220@gmail.com</span>
+              </p>
+            </div>
+          </div>
+
+          {/* Social Section */}
+          <div>
+            <h3 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider">Follow Us</h3>
+            <div className="flex gap-3">
+              <a href="#" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
+                <GitHub className="text-lg" />
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" className="text-2xl transition-transform duration-300 hover:text-blue-400 hover:scale-110">
-                <LinkedIn />
+              <a href="#" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
+                <LinkedIn className="text-lg" />
               </a>
-              <a href="#" target="_blank" rel="noopener noreferrer" className="text-2xl transition-transform duration-300 hover:text-blue-400 hover:scale-110">
-                <Instagram />
+              <a href="#" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-pink-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
+                <Instagram className="text-lg" />
               </a>
             </div>
           </div>
-          
-          {/* About Section */}
-          <div className="text-center md:text-left">
-            <h3 className="text-xl font-semibold mb-4 text-blue-300">About Us</h3>
-            <p className="text-lg text-gray-300 leading-relaxed">
-              Providing quality products to help you complete your painting projects efficiently and effectively.
-            </p>
-          </div>
         </div>
-        
-        <div className="border-t border-gray-700 mt-10 pt-6 text-center">
-          <p className="text-gray-400">&copy; 2025 Tanmay Enterprises. All rights reserved.</p>
+
+        <div className="border-t border-gray-800 mt-8 pt-6 text-center">
+          <p className="text-xs text-gray-500">&copy; 2025 Tanmay Enterprises. All rights reserved.</p>
         </div>
       </div>
     </footer>

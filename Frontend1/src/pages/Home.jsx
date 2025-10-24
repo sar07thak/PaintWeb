@@ -36,48 +36,79 @@ const Home = () => {
 
             <PageTitle title="Home-Shopping website" />
             <Navbar />
-            
+
             {/* Hero Section */}
-            <div className="w-full">
+            <div className="w-full bg-gradient-to-b from-gray-50 to-white">
                 <ImageSlider />
             </div>
 
             {/* Featured Categories */}
-            <Categories />
-
-            {/* Trending/Popular Products */}
-            <div className="py-8 sm:py-12 bg-white">
+            <div className="bg-white py-8 sm:py-12">
                 <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                    <div className="text-center mb-8 sm:mb-12">
-                        <h2 className="text-2xl sm:text-3xl md:text-4xl font-bold text-gray-900 mb-3 sm:mb-4">
+                    <div className="text-center mb-6 sm:mb-8">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                            Shop by Category
+                        </h2>
+                        <p className="text-sm sm:text-base text-gray-600">
+                            Find what you're looking for
+                        </p>
+                    </div>
+                    <Categories />
+                </div>
+            </div>
+
+            {/* Trending Products Section */}
+            <div className="py-12 sm:py-16 bg-gradient-to-b from-white to-gray-50">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    {/* Section Header */}
+                    <div className="text-center mb-10 sm:mb-12">
+                        <h2 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-3">
                             Trending Products
                         </h2>
+                        <div className="w-20 h-1 bg-gradient-to-r from-blue-600 to-indigo-600 mx-auto mb-4"></div>
                         <p className="text-base sm:text-lg text-gray-600 max-w-2xl mx-auto">
                             Discover our most popular products loved by customers
                         </p>
                     </div>
-                    
-                    <div className='grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 gap-4 w-full max-w-screen-xl mx-auto p-4'>
+
+                    {/* Products Grid */}
+                    <div className='grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3 sm:gap-4 mb-10 sm:mb-12'>
                         {
-                            products?.slice(0, 8)?.map((product, index) => (
+                            products?.slice(0, 12)?.map((product, index) => (
                                 <Product product={product} key={index} />
                             ))
                         }
                     </div>
-                    
-                    <div className="text-center mt-8 sm:mt-12">
-                        <a 
-                            href="/products" 
-                            className="inline-block bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-2.5 sm:py-3 px-6 sm:px-8 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl text-base sm:text-lg"
+
+                    {/* View All Button */}
+                    <div className="text-center">
+                        <a
+                            href="/products"
+                            className="inline-flex items-center justify-center bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 sm:py-4 px-8 sm:px-10 rounded-full hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 shadow-lg hover:shadow-xl hover:scale-105 text-base sm:text-lg"
                         >
                             View All Products
+                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 ml-2" viewBox="0 0 20 20" fill="currentColor">
+                                <path fillRule="evenodd" d="M10.293 3.293a1 1 0 011.414 0l6 6a1 1 0 010 1.414l-6 6a1 1 0 01-1.414-1.414L14.586 11H3a1 1 0 110-2h11.586l-4.293-4.293a1 1 0 010-1.414z" clipRule="evenodd" />
+                            </svg>
                         </a>
                     </div>
                 </div>
             </div>
 
             {/* Featured Brands */}
-            <Brands />
+            <div className="bg-white py-8 sm:py-12">
+                <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                    <div className="text-center mb-6 sm:mb-8">
+                        <h2 className="text-2xl sm:text-3xl font-bold text-gray-900 mb-2">
+                            Featured Brands
+                        </h2>
+                        <p className="text-sm sm:text-base text-gray-600">
+                            Shop from your favorite brands
+                        </p>
+                    </div>
+                    <Brands />
+                </div>
+            </div>
 
             <Footer />
         </>

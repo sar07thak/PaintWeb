@@ -18,74 +18,99 @@ const ContactUs = () => {
       <Navbar />
       <PageTitle title="Contact Us" />
 
-      <div className="bg-gray-50">
-        <div className="max-w-7xl mx-auto py-22 px-4 sm:px-6 lg:px-8">
-          
+      <div className="bg-gradient-to-b from-gray-50 to-white">
+        <div className="max-w-6xl mx-auto py-12 px-4 sm:px-6 lg:px-8">
+
           {/* Header */}
-          <div className="text-center mb-12">
-            <h2 className="text-3xl font-extrabold text-gray-900 sm:text-4xl">
-              Get in Touch
-            </h2>
-            <p className="mt-4 text-lg text-gray-500">
-              We'd love to hear from you. Please fill out the form below or contact us directly.
+          <div className="text-center mb-10">
+            <h1 className="text-3xl font-bold text-gray-900 mb-3">Get in Touch</h1>
+            <p className="text-base text-gray-600 max-w-2xl mx-auto">
+              Have a question or need assistance? We'd love to hear from you. Reach out using the form below or contact us directly.
             </p>
           </div>
 
           {/* Main Content: Form + Info */}
-          <div className="grid grid-cols-1 lg:grid-cols-2 gap-12">
-            
+          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6">
+
             {/* Left Side: Contact Form */}
-            <div className="bg-white p-8 rounded-lg shadow-lg">
-              <form onSubmit={handleSubmit} className="space-y-6">
+            <div className="lg:col-span-2 bg-white p-6 sm:p-8 rounded-xl shadow-sm border border-gray-200">
+              <h2 className="text-xl font-bold text-gray-900 mb-5">Send us a Message</h2>
+              <form onSubmit={handleSubmit} className="space-y-4">
                 <div>
-                  <label htmlFor="name" className="block text-sm font-medium text-gray-700">Name</label>
-                  <input type="text" id="name" required className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                  <label htmlFor="name" className="block text-sm font-medium text-gray-700 mb-1">Name</label>
+                  <input
+                    type="text"
+                    id="name"
+                    required
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                    placeholder="Your name"
+                  />
                 </div>
                 <div>
-                  <label htmlFor="email" className="block text-sm font-medium text-gray-700">Email</label>
-                  <input type="email" id="email" required className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500" />
+                  <label htmlFor="email" className="block text-sm font-medium text-gray-700 mb-1">Email</label>
+                  <input
+                    type="email"
+                    id="email"
+                    required
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
+                    placeholder="your.email@example.com"
+                  />
                 </div>
                 <div>
-                  <label htmlFor="message" className="block text-sm font-medium text-gray-700">Message</label>
-                  <textarea id="message" rows="4" required className="mt-1 block w-full px-4 py-3 border border-gray-300 rounded-md shadow-sm focus:ring-indigo-500 focus:border-indigo-500"></textarea>
+                  <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
+                  <textarea
+                    id="message"
+                    rows="5"
+                    required
+                    className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm resize-none"
+                    placeholder="How can we help you?"
+                  ></textarea>
                 </div>
-                <div>
-                  <button type="submit" className="w-full flex justify-center py-3 px-4 border border-transparent rounded-md shadow-sm text-sm font-medium text-white bg-gray-800 hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800">
-                    Send Message
-                  </button>
-                </div>
+                <button
+                  type="submit"
+                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg"
+                >
+                  Send Message
+                </button>
               </form>
             </div>
 
             {/* Right Side: Contact Details */}
-            <div className="space-y-6">
-              <div className="bg-white p-8 rounded-lg shadow-lg">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
+            <div className="space-y-4">
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                     <PhoneIcon />
                   </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-medium text-gray-900">Call Us</h3>
-                    <p className="mt-1 text-gray-500">Our team is available to help you during business hours.</p>
-                    <a href="tel:7906997598" className="mt-2 text-indigo-600 hover:text-indigo-800 font-semibold">
+                  <div>
+                    <h3 className="text-base font-bold text-gray-900 mb-1">Call Us</h3>
+                    <p className="text-xs text-gray-600 mb-2">Available during business hours</p>
+                    <a href="tel:7906997598" className="text-sm text-blue-600 hover:text-blue-700 font-medium">
                       +91 7906997598
                     </a>
                   </div>
                 </div>
               </div>
-              <div className="bg-white p-8 rounded-lg shadow-lg">
-                <div className="flex items-start">
-                  <div className="flex-shrink-0">
+
+              <div className="bg-white p-5 rounded-xl shadow-sm border border-gray-200">
+                <div className="flex items-start gap-3">
+                  <div className="w-10 h-10 bg-blue-100 rounded-lg flex items-center justify-center flex-shrink-0">
                     <EmailIcon />
                   </div>
-                  <div className="ml-4">
-                    <h3 className="text-lg font-medium text-gray-900">Email Us</h3>
-                    <p className="mt-1 text-gray-500">Send us an email and we'll get back to you shortly.</p>
-                    <a href="mailto:sarthak75220@gmail.com" className="mt-2 text-indigo-600 hover:text-indigo-800 font-semibold">
+                  <div>
+                    <h3 className="text-base font-bold text-gray-900 mb-1">Email Us</h3>
+                    <p className="text-xs text-gray-600 mb-2">We'll respond within 24 hours</p>
+                    <a href="mailto:sarthak75220@gmail.com" className="text-sm text-blue-600 hover:text-blue-700 font-medium break-all">
                       sarthak75220@gmail.com
                     </a>
                   </div>
                 </div>
+              </div>
+
+              <div className="bg-gradient-to-br from-blue-50 to-indigo-50 p-5 rounded-xl border border-blue-100">
+                <h3 className="text-sm font-bold text-gray-900 mb-2">Business Hours</h3>
+                <p className="text-xs text-gray-700">Monday - Saturday</p>
+                <p className="text-xs text-gray-700">9:00 AM - 6:00 PM</p>
               </div>
             </div>
 

@@ -1,4 +1,4 @@
-import React from 'react';
+import React, { useState, useEffect } from 'react';
 import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addItemsToCart } from '../features/cart/cartSlice';
@@ -6,102 +6,153 @@ import { toast } from 'react-toastify';
 
 const Product = ({ product }) => {
   const dispatch = useDispatch();
+  const [isInWishlist, setIsInWishlist] = useState(false);
+
+  // Check if product is in wishlist on mount
+  useEffect(() => {
+    const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+    setIsInWishlist(wishlist.some(item => item._id === product._id));
+  }, [product._id]);
 
   const handleAddToCart = (e) => {
-    e.preventDefault(); // Prevent link navigation when clicking button
-    e.stopPropagation(); // Prevent the link click event
-    
-    // Add to cart with default quantity of 1
+    e.preventDefault();
+    e.stopPropagation();
+
     dispatch(addItemsToCart({ id: product._id, quantity: 1 }))
       .then((result) => {
         if (result.payload) {
-          toast.success(`${product.name} added to cart successfully!`);
+          toast.success('Added to cart!', { autoClose: 1500 });
         } else if (result.error) {
-          toast.error(result.error.message || 'Failed to add item to cart');
+          toast.error(result.error.message || 'Failed to add to cart');
         }
       })
       .catch((error) => {
-        toast.error('Failed to add item to cart');
+        toast.error('Failed to add to cart');
       });
+  };
+
+  const handleToggleWishlist = (e) => {
+    e.preventDefault();
+    e.stopPropagation();
+
+    const wishlist = JSON.parse(localStorage.getItem('wishlist') || '[]');
+
+    if (isInWishlist) {
+      // Remove from wishlist
+      const updatedWishlist = wishlist.filter(item => item._id !== product._id);
+      localStorage.setItem('wishlist', JSON.stringify(updatedWishlist));
+      setIsInWishlist(false);
+      toast.info('Removed from wishlist', { autoClose: 1500 });
+    } else {
+      // Add to wishlist
+      wishlist.push(product);
+      localStorage.setItem('wishlist', JSON.stringify(wishlist));
+      setIsInWishlist(true);
+      toast.success('Added to wishlist!', { autoClose: 1500 });
+    }
+
+    // Dispatch custom event to update Navbar
+    window.dispatchEvent(new Event('wishlistUpdated'));
   };
 
   return (
     <Link
       to={`/product/${product._id}`}
-      className="group flex flex-col rounded-xl border border-gray-200 overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full"
+      className="group flex flex-col rounded-lg border border-gray-200 overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full"
     >
-      {/* Image container - 65% of card height on larger screens, fixed height on smaller screens */}
-      <div className="h-48 sm:h-40 md:h-[65%] relative overflow-hidden">
+      {/* Image container - Compact size */}
+      <div className="relative overflow-hidden bg-gray-50 aspect-square">
         <img
           src={product.image[0].url}
           alt={product.name}
           className="w-full h-full object-cover transition-transform duration-300 group-hover:scale-105"
         />
-        {/* Badge for special offers or new products */}
+
+        {/* Overlay on hover */}
+        <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
+
+        {/* Compact Badge */}
         {product.discount && (
-          <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-red-500 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
-            {product.discount}% OFF
+          <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-md z-10">
+            -{product.discount}%
           </span>
         )}
         {(!product.discount && product.new) && (
-          <span className="absolute top-2 left-2 sm:top-3 sm:left-3 bg-blue-500 text-white text-xs font-bold px-2 py-1 rounded-md z-10">
+          <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-md z-10">
             NEW
           </span>
         )}
-        
-        {/* Quick add to cart button on hover */}
+
+        {/* Wishlist icon - Always visible on mobile, hover on desktop */}
         <button
           type="button"
-          onClick={handleAddToCart}
-          className="absolute top-2 right-2 sm:top-3 sm:right-3 bg-white text-blue-600 p-1.5 sm:p-2 rounded-full shadow-md opacity-0 group-hover:opacity-100 transition-opacity duration-300 hover:bg-blue-50 z-10"
+          onClick={handleToggleWishlist}
+          className={`absolute top-2 right-2 backdrop-blur-sm p-1.5 rounded-full shadow-md sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 z-10 ${
+            isInWishlist
+              ? 'bg-red-500 text-white hover:bg-red-600'
+              : 'bg-white/90 text-gray-600 hover:text-red-500'
+          }`}
+          title={isInWishlist ? 'Remove from wishlist' : 'Add to wishlist'}
         >
-          <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4 sm:h-5 sm:w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 6v6m0 0v6m0-6h6m-6 0H6" />
+          <svg
+            xmlns="http://www.w3.org/2000/svg"
+            className="h-4 w-4"
+            fill={isInWishlist ? "currentColor" : "none"}
+            viewBox="0 0 24 24"
+            stroke="currentColor"
+          >
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
           </svg>
         </button>
       </div>
 
-      {/* Information container with specific height allocation */}
-      <div className="p-3 flex flex-col flex-grow">
-        {/* Product info section - allocate space but allow scrolling if needed */}
-        <div className="flex-grow overflow-hidden mb-2">
-          <h3 className="text-sm font-bold text-gray-900 line-clamp-1 group-hover:text-blue-600 transition-colors">
-            {product.name}
-          </h3>
-          <p className="text-xs text-gray-500 mt-1 line-clamp-1">
-            {product.description?.slice(0, 40) || "No description"}
-          </p>
-          
-          <div className="flex items-center justify-between mt-1">
-            <div>
-              <p className="text-sm font-bold text-gray-900">
-                ₹{product.price}/-
-              </p>
-              {product.originalPrice && (
-                <p className="text-xs text-gray-500 line-through">
-                  ₹{product.originalPrice}
-                </p>
-              )}
-            </div>
+      {/* Compact Information container */}
+      <div className="p-3 flex flex-col gap-2">
+        {/* Product name - Compact */}
+        <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 group-hover:text-blue-600 transition-colors leading-tight min-h-[2.5rem]">
+          {product.name}
+        </h3>
 
-            <div className="flex flex-col items-end">
-              <div className="flex items-center">
-                <span className="text-xs font-medium text-gray-700">{product.ratings || '5.0'}</span>
-              </div>
-              <span className="text-xs text-gray-400">
-                ({product.numofReviews || '0'})
-              </span>
-            </div>
+        {/* Compact Price section */}
+        <div className="flex items-center justify-between">
+          <div className="flex items-baseline gap-1.5">
+            <p className="text-lg font-bold text-gray-900">
+              ₹{product.price}
+            </p>
+            {product.originalPrice && (
+              <p className="text-xs text-gray-400 line-through">
+                ₹{product.originalPrice}
+              </p>
+            )}
           </div>
+          {product.originalPrice && (
+            <span className="text-[10px] font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">
+              {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+            </span>
+          )}
         </div>
 
-        {/* Add to Cart button - fixed at the bottom */}
+        {/* Reviews count */}
+        {product.numofReviews > 0 && (
+          <div className="flex items-center gap-1 text-xs text-gray-500">
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+              <path d="M2 5a2 2 0 012-2h7a2 2 0 012 2v4a2 2 0 01-2 2H9l-3 3v-3H4a2 2 0 01-2-2V5z" />
+              <path d="M15 7v2a4 4 0 01-4 4H9.828l-1.766 1.767c.28.149.599.233.938.233h2l3 3v-3h2a2 2 0 002-2V9a2 2 0 00-2-2h-1z" />
+            </svg>
+            <span>{product.numofReviews} reviews</span>
+          </div>
+        )}
+
+        {/* Icon-only Cart button */}
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white text-xs font-medium py-1.5 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 shadow-sm hover:shadow-md"
+          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2 rounded-md hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 active:scale-95 flex items-center justify-center"
+          title="Add to cart"
         >
-          Add to Cart
+          <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M3 3h2l.4 2M7 13h10l4-8H5.4M7 13L5.4 5M7 13l-2.293 2.293c-.63.63-.184 1.707.707 1.707H17m0 0a2 2 0 100 4 2 2 0 000-4zm-8 2a2 2 0 11-4 0 2 2 0 014 0z" />
+          </svg>
         </button>
       </div>
     </Link>
