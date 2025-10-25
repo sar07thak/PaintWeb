@@ -129,6 +129,8 @@ const productSlice = createSlice({
                 state.error = null;
                 state.products = action.payload.products;
                 state.productCount = action.payload.productCount;
+                state.limit = action.payload.limit;
+                state.totalPages = action.payload.totalPages;
             })
             .addCase(getProduct.rejected, (state, action) => {
                 state.loading = false;

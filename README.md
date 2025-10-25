@@ -29,7 +29,7 @@ It offers a seamless shopping experience with product browsing, cart management,
 ## 🔑 Admin Access
 You can log in as an **Admin** using these credentials:
 - Email: sarthak75220@gmail.com
-- Password: 123456789
+- Password: test1234
 
 ---
 

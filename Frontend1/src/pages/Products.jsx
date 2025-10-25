@@ -14,7 +14,7 @@ import Product from '../components/Product'
 import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Opacity, Foundation, Layers, RollerShades, Crop } from '@mui/icons-material';
 
 const Products = () => {
-    const { loading, error, products, resultsPerPage, productCount } = useSelector((state) => state.product);
+    const { loading, error, products, limit, productCount } = useSelector((state) => state.product);
     const dispatch = useDispatch();
     const location = useLocation();
     const navigate = useNavigate();
@@ -83,6 +83,14 @@ const Products = () => {
         navigate(`/products?${newSearchParams.toString()}`)
      }
 
+     //clear category filter
+     const handleClearCategory = () => {
+        const newSearchParams = new URLSearchParams(location.search);
+        newSearchParams.delete("category");
+        newSearchParams.delete("page");
+        navigate(`/products?${newSearchParams.toString()}`);
+     }
+
     //handle price sort
     const handlePriceSort = (order) => {
         const newSearchParams = new URLSearchParams(location.search);
@@ -117,6 +125,17 @@ const Products = () => {
             {/* Modern Categories section */}
             <div className="bg-gradient-to-b from-gray-50 to-white py-4 shadow-sm">
                 <div className="max-w-7xl mx-auto px-4">
+                    <div className="flex items-center justify-between mb-3">
+                        <h2 className="text-lg font-semibold text-gray-800">Filter by Category</h2>
+                        {category && (
+                            <button
+                                onClick={handleClearCategory}
+                                className="text-sm px-4 py-1.5 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition-colors font-medium"
+                            >
+                                Clear Filter
+                            </button>
+                        )}
+                    </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-3">
                         {categories.map((categoryItem) => (
                             <button
@@ -207,11 +226,11 @@ const Products = () => {
                             ) : <Noproduct keyword={keyword} />
                         }
                         {/* Pagination */}
-                        {productCount > resultsPerPage && (
+                        {productCount > limit && (
                             <div className="flex justify-center mt-8">
                                 <Stack spacing={2}>
                                     <Pagination
-                                        count={Math.ceil(productCount / resultsPerPage)}
+                                        count={Math.ceil(productCount / limit)}
                                         page={currentPage}
                                         onChange={(e, page) => handlePageChange(page)}
                                         color="primary"
