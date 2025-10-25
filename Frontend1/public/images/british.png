@@ -1,0 +1,1134 @@
+<!doctype html>
+<html>
+<head>
+<meta charset="utf-8">
+  
+  
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>Page not found</title>
+  <meta name="description" content="Page not found" />
+  <meta name="keywords"  content="Page not found" />
+  <link rel="shortcut icon" type="image/x-icon" href="assets/img/fav-b.png">
+  <base href="https://www.britishpaints.in/" />
+  <script type="text/javascript"> var base_url="https://www.britishpaints.in/"; </script>
+
+<link rel="stylesheet" href="assets/css/style.css">
+<link href="https://fonts.googleapis.com/css?family=Montserrat:300,400,500,600,700,900" rel="stylesheet">
+<link rel="stylesheet" href="assets/css/font-awesome.min.css">
+<link rel="stylesheet" href="assets/css/slick.css">
+<link rel="stylesheet" href="assets/css/mmenu.css">
+<link rel="stylesheet" href="assets/css/jquery.mCustomScrollbar.css">
+<link rel="stylesheet" href="assets/css/responsive.css">
+
+
+<script type="text/javascript" src="assets/js/jquery.js"></script>
+
+
+<script src="assets/js/mmenu.js"></script>
+<script src="assets/js/jquery.mCustomScrollbar.js"></script>
+
+
+    <script src='https://www.google.com/recaptcha/api.js'></script>
+<script type="text/javascript" src="/assets/js/mobile.min.js"></script>
+<script type="text/javascript" src="/assets/js/rangrez.min.js"></script>
+<script type="text/javascript" src="/assets/js/thisiscoco.min.js"></script>
+<script type="text/javascript" src="/assets/js/canvas.min.js?v=2"></script>
+
+
+
+
+<!-- Google Tag Manager -->
+<script>(function(w,d,s,l,i){w[l]=w[l]||[];w[l].push({'gtm.start':
+new Date().getTime(),event:'gtm.js'});var f=d.getElementsByTagName(s)[0],
+j=d.createElement(s),dl=l!='dataLayer'?'&l='+l:'';j.async=true;j.src=
+'https://www.googletagmanager.com/gtm.js?id='+i+dl;f.parentNode.insertBefore(j,f);
+})(window,document,'script','dataLayer','GTM-T9Q4T6Q');</script>
+<!-- End Google Tag Manager -->
+
+</head>
+<body class="page_not_found inr-page-bg">
+
+<!-- Google Tag Manager (noscript) -->
+<noscript><iframe src="https://www.googletagmanager.com/ns.html?id=GTM-T9Q4T6Q"
+height="0" width="0" style="display:none;visibility:hidden"></iframe></noscript>
+<!-- End Google Tag Manager (noscript) -->
+
+<div class="home-loader">
+    <div class="home-loader-img">
+        <img src="assets/img/loader.gif" alt="Loader">
+    </div>
+</div>
+<header>
+    <div class="wrapper">
+    
+       <div class="logo fl">
+        <a href="https://www.britishpaints.in/">
+            <img src="assets/img/logo.png" alt="British Paint" >
+       </a>
+       </div>
+         
+         
+        <nav>
+            <ul class="drop-menu">
+                <li class="drop-down"><a href="https://www.britishpaints.in/about-us">About Us</a>
+                    <!-- <ul class="drop-down-ul animated fadeIn">
+                        <li><a href="https://www.britishpaints.in/about-us#certifications">Certifications</a></li>
+                    </ul> -->
+                </li>
+                <li class="drop-down"><a href="javascript:void(0)">Products</a>
+                    <ul class="drop-down-ul animated fadeIn">
+                        <li class="flyout-right">
+                            <a href="https://www.britishpaints.in/products/decorative-paints">Decorative Paints</a>
+                            <ul class="animated fadeIn">
+                            	<li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions">All Rounder Emulsions</a>
+                                    <ul class="animated fadeIn">
+                                    	<li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/shingar-all-rounder-hi-sheen">Shingar All Rounder <br/>Hi- Sheen <span class="menu-tag">NEW</span></a></li>
+                                                                                                                          <li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/expa-all-rounder">Expa All Rounder</a></li>
+                                                                                                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/shingar-all-rounder">Shingar All Rounder</a></li>
+                                                                                                                                                                                                      </ul>
+                                </li>
+                                <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion">Exterior Emulsions</a>
+                                    <ul class="animated fadeIn">
+                                        
+                                        <li ><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-cool-advanced-hi-sheen-exterior-emulsion">Expa Cool Advanced Hi-Sheen Exterior Emulsion<span class="menu-tag" style="    top: 30px;">NEW</span></a></li>
+                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/optima-7-waterproofing-exterior-emulsion">Optima 7 Waterproofing Exterior Emulsion<span class="menu-tag" style="top: 90px;">NEW</span></a></li>
+                                                                                                                          <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-7-exterior-emulsion">Expa 7 Exterior Emulsion</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-floor-coat-emulsion">Expa Floor Coat Emulsion</a></li>
+                                                                                                                                                                                                                                                                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-2-in-1">EXPA 2 IN 1</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-cool">Expa Cool</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-max-hi-sheen-exterior-emulsion">Shingar Max Hi-Sheen Exterior Emulsion</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-max">Shingar Max</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-advanced">Shingar Advanced</a></li>
+                                                                                                                                                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-smart">Shingar Smart</a></li>
+                                                                                                                    </ul>
+
+                                </li>
+                                <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions">Interior Emulsions</a>
+                                <ul class="animated fadeIn interior-menu" style="min-width:405px;">
+                                <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-mystique-anti-stain-interior-emulsion">Glamour Mystique Anti-Stain Interior Emulsion<span class="menu-tag" style="top:10px;">NEW</span></a></li>
+                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-advanced-premium-acrylic-emulsion">Glamour Advanced Premium Acrylic Emulsion<span class="menu-tag" style="top:50px;">NEW</span></a></li>
+                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/master-blaster-smart">Master Blaster Smart<span class="menu-tag" style="top:95px;">NEW</span></a></li>
+                                                                                                          <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-splendor-luxury-emulsion">Sheer Class Splendor Luxury Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-advanced-anti-stain">Glamour Advanced Anti Stain</a></li>
+                                                                                                                                                                                                                      <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-premium-acrylic-emulsion">Glamour Premium Acrylic Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/british-advanced-emulsion">British Advanced Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/british-interior-emulsion">British Interior Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/masterblaster">Masterblaster</a></li>
+                                                                                                                                                                                                                      <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-metallics-eco">Sheer Class Metallics Eco</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-non-metallics">Sheer Class Non-Metallics</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/pearl-lustre">Pearl Lustre</a></li>
+                                                                                                                                                                                </ul>
+
+                                </li>
+                                                                                                                
+                                <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/enamels">Enamel Paint</a>
+                                    <ul class="animated fadeIn">
+                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/glo-advanced">Glo Advanced</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/satin-advanced">Satin Advanced Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/20-20-synthetic-enamel">20-20 Synthetic Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/yak-enamel">Yak Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/shield-enamel">Shield Enamel</a></li>
+                                                                            </ul>
+
+                                </li>
+
+                                <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/distemper">Distemper</a>
+                                    <ul class="animated fadeIn">
+                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/distemper/acri-silk">Acri Silk</a></li>
+                                                                            </ul>
+
+                                </li>
+								                <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers">Wall Primers</a>
+		                            <ul class="animated fadeIn">
+                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/all-rounder-primer">All Rounder Primer<span class="menu-tag">NEW</span></a></li>
+		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/cement-primer-smart">Cement Primer Smart</a></li>
+                                    		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/acrylic-cement-primer">Acrylic Cement Primer</a></li>
+                                    		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/supra-acrylic-exterior-wall-primer">Supra Acrylic Exterior Wall Primer</a></li>
+                                    		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/supra-acrylic-cement-primer">Supra Acrylic Cement Primer</a></li>
+                                    		                                                                    		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/all-purpose-primer">All Purpose Primer</a></li>
+                                    		                                                                    		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/acrylic-exterior-wall-primer">Acrylic Exterior Wall Primer</a></li>
+                                    		                                		                            </ul>
+		                        </li>
+
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers">Metal Primers</a>
+		                            <ul class="animated fadeIn">
+		                                		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers/rop">Red Oxide Metal Primer</a></li>
+		                                		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers/zc-yellow-primer">ZC Yellow Primer</a></li>
+		                                		                            </ul>
+		                        </li>
+
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes">Wood Finishes</a>
+		                            <ul class="animated fadeIn">
+		                                		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes/wood-grain-melamine-2k-system">Wood Grain Melamine 2k System</a></li>
+		                                		                                <li><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes/wood-grain-pu">Wood Grain PU</a></li>
+		                                		                            </ul>
+		                        </li>
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing">Waterproofing</a>
+		                            <ul class="animated fadeIn">
+                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-terrace-master">British WaterProofing <br/>Terrace Master<span class="menu-tag">NEW</span></a></li>
+		                                                                        		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-damp-control">British Waterproofing Damp Control</a></li>
+                                         		                                                                        		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-britproof-advanced">British WaterProofing Britproof Advanced</a></li>
+                                         		                                                                        		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-shieldcrete-advanced">British WaterProofing Shieldcrete Advanced</a></li>
+                                         		                                                                        		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-britcrete-advanced">British WaterProofing Britcrete Advanced</a></li>
+                                         		                                                                        		                                		                            </ul>
+		                        </li>
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty">Wall Putty</a>
+		                            <ul class="animated fadeIn">
+		                                		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty/acrylic-wall-putty">Acrylic Wall Putty</a></li>
+		                                		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty/british-wall-putty">British Wall Putty</a></li>
+		                                		                            </ul>
+		                        </li>
+
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/textures-paints">Textures Paints</a>
+		                            <ul class="animated fadeIn">
+		                                		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/textures-paints/expa-tex">Expa - Tex</a></li>
+		                                		                            </ul>
+		                        </li>
+		                        
+		                        <li class="flyout-right"><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary">Ancialliary</a>
+		                            <ul class="animated fadeIn">
+		                                		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary/black-bitumen">Black Bitumen</a></li>
+		                                		                                 <li><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary/aluminium-paints">Aluminium Paints</a></li>
+		                                		                            </ul>
+		                        </li>
+               
+                            </ul>
+                        </li>
+                        <!-- <li><a href="#">Distempers</a></li> -->
+                        <li class="flyout-right">
+                            <a href="javascript:void(0)">Industrial Products</a>
+                            <ul class="animated fadeIn">
+                                
+                                <li><a href="https://www.britishpaints.in/industrial-coating-segment">Industrial Coating Segment</a></li>
+                                <li><a href="https://www.britishpaints.in/industrial-products-list">Industrial Products List</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="https://www.britishpaints.in/performance-warranty">Warranty Product</a></li>
+                    </ul>
+                </li>
+                <li class="drop-down"><a href="javascript:void(0)">Paints Guide</a>
+                    <ul class="drop-down-ul animated fadeIn">
+                        <li><a href="https://www.britishpaints.in/painting-services">Painting Services</a></li>
+                         <li><a href="our-gallery">Inspiring Decor</a></li>
+                        <li><a href="https://www.britishpaints.in/painting-tips">
+                          Painting Tips</a></li>
+                        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-vaastu">Colours Advisable as per Vastu</a></li>
+                        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-feng-shui">Colours Advisable as per Feng Shui</a></li>
+                        <li><a href="https://www.britishpaints.in/har-colour-kuch-kehta-hai">Har Colour Kuch Kehta Hai</a></li>
+                        <li><a href="https://www.britishpaints.in/paint-defects">
+                          Painting Defects
+                        </a></li>
+                    </ul>
+                </li>
+                <li class="drop-down"><a href="javascript:void(0)">Professionals</a>
+                    <ul class="drop-down-ul animated fadeIn">
+                        <li><a href="https://www.britishpaints.in/professionals-corner">Professional's Corner</a></li>
+                        
+                        <li class="flyout-right">
+                            <a href="https://www.britishpaints.in/projects">Projects</a>
+                            <ul class="animated fadeIn">
+                                
+                                <li><a href="assets/pdf/CPWD-09.03.20.pdf" target="_blank">Approval</a></li>
+
+                            </ul>
+                        </li>
+
+                        <li><a href="https://www.britishpaints.in/architects">Architects</a></li>
+                        <li><a href="https://www.britishpaints.in/blog">Blog</a></li>
+                        <li><a href="https://www.britishpaints.in/clients">Clients</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="https://www.britishpaints.in/designideas" target="_blank" style="color: #feb735;">Design Ideas</a></li>
+                <li><a href="https://www.britishpaints.in/event">Events</a></li>
+                <!-- <li><a href="http://careers.britishpaints.in/" target="_blank">Careers</a></li> -->
+                <li class="drop-down"><a href="https://www.britishpaints.in/contact-us">Contact Us</a>
+                    <ul class="drop-down-ul animated fadeIn">
+                        <li><a href="https://www.britishpaints.in/branch-offices">Branch Offices</a></li>
+                        <li><a href="https://www.britishpaints.in/color-menu-dealer-locator">Colour Menu Dealer Locator</a>
+                        </li>
+                        <li><a href="https://www.britishpaints.in/career">Careers</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </nav>
+
+
+
+
+
+
+
+      
+         
+         
+        <div class="header-right fr">
+          
+            
+            <div class="head-div search-div"> <a class="search" href="javascript:void(0)"> </a> </div>
+            <div class="head-div user-div"> 
+              
+              
+               <a class="user open_div" href="javascript:void(0)" data-index="login"> </a>
+                          </div>
+            <div class="head-div whishlist-div"> 
+                                <a class="whishlist open_div" href="javascript:void(0)" data-index="login">  </a> 
+                            </div>
+            <div class="head-div toll-div"><a href="tel:1800111300">1800 111 300</a></div>
+            <div class="head-div hamburger-mobile"> <a class="hamburger-mob" href="javascript:void(0)"> </a> </div>
+            
+            
+        </div>
+        <div class="search-box">
+            <div class="search-input-col">
+               
+        <form name="product_search_text_form" action="https://www.britishpaints.in/search" method="get" id="product_search_text_form">
+             <input type="search" id="product_search_text" name="q" placeholder="Search">
+             <input type="submit" value="Search" class="search-submit-btn">      
+      </form>
+</div>
+            <div class="search-close"></div>
+          
+        </div>
+    
+    </div>
+    
+
+</header>
+
+<div class="overlay-menu mobile" id="menu_overlay_m">
+    <div class="overlay-menu-wrap">
+        <div class="close-menu"><img src="assets/img/cross-icon.png" alt=""></div>
+        <div class="tel-mob"><a href="tel:1800111300">1800 111 300</a></div>
+        <div id="menu">
+          <ul>
+                <li><a href="https://www.britishpaints.in/about-us">About Us</a>
+                    <!-- <ul>
+                        <li><a href="https://www.britishpaints.in/about-us#certifications">Certifications</a></li>
+                    </ul> -->
+                </li>
+                <li><a href="javascript:void(0)">Products</a>
+                    <ul>
+                        <li >
+                            <a href="https://www.britishpaints.in/products/decorative-paints">Decorative Paints</a>
+                            <ul>
+                            	<li ><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions">All Rounder Emulsions</a>
+	                                <ul >
+                                      <li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/shingar-all-rounder-hi-sheen">Shingar All Rounder Hi- Sheen</a></li>
+	                                                                          	                                     <li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/expa-all-rounder">Expa All Rounder</a></li>
+                                       	                                                                          	                                     <li><a href="https://www.britishpaints.in/products/decorative-paints/all-rounder-emulsions/shingar-all-rounder">Shingar All Rounder</a></li>
+                                       	                                                                          	                                    	                                </ul>
+	                            </li>
+                                <li ><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion">Exterior Emulsions</a>
+                                    <ul >
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-cool-advanced-hi-sheen-exterior-emulsion">Expa Cool Advanced Hi-Sheen Exterior Emulsion</a></li>
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/optima-7-waterproofing-exterior-emulsion">Optima 7 Waterproofing Exterior Emulsion</a></li>
+                                        
+                                                                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-7-exterior-emulsion">Expa 7 Exterior Emulsion</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-floor-coat-emulsion">Expa Floor Coat Emulsion</a></li>
+                                                                                                                                                                                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-2-in-1">EXPA 2 IN 1</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/expa-cool">Expa Cool</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-max-hi-sheen-exterior-emulsion">Shingar Max Hi-Sheen Exterior Emulsion</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-max">Shingar Max</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-advanced">Shingar Advanced</a></li>
+                                                                                                                                                                <li><a href="https://www.britishpaints.in/products/decorative-paints/exterior-emulsion/shingar-smart">Shingar Smart</a></li>
+                                                                                                                    </ul>
+
+                                </li>
+                                <li ><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions">Interior Emulsions</a>
+
+                                <ul >
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-advanced-premium-acrylic-emulsion">Glamour Advanced Premium Acrylic Emulsion</a></li>
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/master-blaster-smart">Master Blaster Smart</a></li>
+                                                                                                          <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-splendor-luxury-emulsion">Sheer Class Splendor Luxury Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-advanced-anti-stain">Glamour Advanced Anti Stain</a></li>
+                                                                                                                                                                                                                      <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/glamour-premium-acrylic-emulsion">Glamour Premium Acrylic Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/british-advanced-emulsion">British Advanced Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/british-interior-emulsion">British Interior Emulsion</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/masterblaster">Masterblaster</a></li>
+                                                                                                                                                                                                                      <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-metallics-eco">Sheer Class Metallics Eco</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/sheer-class-non-metallics">Sheer Class Non-Metallics</a></li>
+                                                                                                                                              <li><a href="https://www.britishpaints.in/products/decorative-paints/interior-emulsions/pearl-lustre">Pearl Lustre</a></li>
+                                                                                                                                                                                </ul>
+
+                                </li>
+                                                                                                                
+                                <li ><a href="https://www.britishpaints.in/products/decorative-paints/enamels">Enamel Paint</a>
+                                    <ul >
+                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/glo-advanced">Glo Advanced</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/satin-advanced">Satin Advanced Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/20-20-synthetic-enamel">20-20 Synthetic Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/yak-enamel">Yak Enamel</a></li>
+                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/enamels/shield-enamel">Shield Enamel</a></li>
+                                                                            </ul>
+
+                                </li>
+
+                                <li ><a href="https://www.britishpaints.in/products/decorative-paints/distemper">Distemper</a>
+                                    <ul >
+                                                                                   <li><a href="https://www.britishpaints.in/products/decorative-paints/distemper/acri-silk">Acri Silk</a></li>
+                                                                            </ul>
+
+                                </li>
+                <li ><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers">Wall Primers</a>
+                                <ul >
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/all-rounder-primer">All Rounder Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/cement-primer-smart">Cement Primer Smart</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/acrylic-cement-primer">Acrylic Cement Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/supra-acrylic-exterior-wall-primer">Supra Acrylic Exterior Wall Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/supra-acrylic-cement-primer">Supra Acrylic Cement Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/all-rounder-primer">All Rounder Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/all-purpose-primer">All Purpose Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-primers/acrylic-exterior-wall-primer">Acrylic Exterior Wall Primer</a></li>
+                                                                    </ul>
+                            </li>
+
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers">Metal Primers</a>
+                                <ul >
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers/rop">Red Oxide Metal Primer</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/metal-primers/zc-yellow-primer">ZC Yellow Primer</a></li>
+                                                                    </ul>
+                            </li>
+
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes">Wood Finishes</a>
+                                <ul >
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes/wood-grain-melamine-2k-system">Wood Grain Melamine 2k System</a></li>
+                                                                        <li><a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes/wood-grain-pu">Wood Grain PU</a></li>
+                                                                    </ul>
+                            </li>
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing">Waterproofing</a>
+                               
+                                <ul class="animated fadeIn">
+                                    <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-terrace-master">British WaterProofing Terrace Master</a></li>
+                                                                                                             <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-damp-control">British Waterproofing Damp Control</a></li>
+                                                                                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-britproof-advanced">British WaterProofing Britproof Advanced</a></li>
+                                                                                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-shieldcrete-advanced">British WaterProofing Shieldcrete Advanced</a></li>
+                                                                                                                                                  <li><a href="https://www.britishpaints.in/products/decorative-paints/waterproofing/british-waterproofing-britcrete-advanced">British WaterProofing Britcrete Advanced</a></li>
+                                                                                                                                                                                 </ul>
+                            </li>
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty">Wall Putty</a>
+                                <ul >
+                                                                         <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty/acrylic-wall-putty">Acrylic Wall Putty</a></li>
+                                                                         <li><a href="https://www.britishpaints.in/products/decorative-paints/wall-putty/british-wall-putty">British Wall Putty</a></li>
+                                                                    </ul>
+                            </li>
+
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/textures-paints">Textures Paints</a>
+                                <ul >
+                                                                         <li><a href="https://www.britishpaints.in/products/decorative-paints/textures-paints/expa-tex">Expa - Tex</a></li>
+                                                                    </ul>
+                            </li>
+                            
+                            <li ><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary">Ancialliary</a>
+                                <ul >
+                                                                         <li><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary/black-bitumen">Black Bitumen</a></li>
+                                                                         <li><a href="https://www.britishpaints.in/products/decorative-paints/ancialliary/aluminium-paints">Aluminium Paints</a></li>
+                                                                    </ul>
+                            </li>
+                            
+                            </ul>
+                        </li>
+                        <!-- <li><a href="#">Distempers</a></li> -->
+                        <li >
+                            <a href="javascript:void(0)">Industrial Products</a>
+                            <ul >
+                                
+                                <li><a href="https://www.britishpaints.in/industrial-coating-segment">Industrial Coating Segment</a></li>
+                                <li><a href="https://www.britishpaints.in/industrial-products-list">Industrial Products List</a></li>
+                            </ul>
+                        </li>
+                        <li><a href="https://www.britishpaints.in/performance-warranty">Warranty Product</a></li>
+                    </ul>
+                </li>
+                <li><a href="javascript:void(0)">Paints Guide</a>
+                    <ul>
+                        <li><a href="https://www.britishpaints.in/painting-services">Painting Services</a></li>
+                         <li><a href="our-gallery">Inspiring Decor</a></li>
+                        <li><a href="https://www.britishpaints.in/painting-tips">
+                          Painting Tips</a></li>
+                        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-vaastu">Colours Advisable as per Vastu</a></li>
+                        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-feng-shui">Colours Advisable as per Feng Shui</a></li>
+                        <li><a href="https://www.britishpaints.in/har-colour-kuch-kehta-hai">Har Colour Kuch Kehta Hai</a></li>
+                        <li><a href="https://www.britishpaints.in/paint-defects">
+                          Painting Defects
+                        </a></li>
+                    </ul>
+                </li>
+                <li><a href="javascript:void(0)">Professionals</a>
+                    <ul>
+                        <li><a href="https://www.britishpaints.in/professionals-corner">Professional's Corner</a></li>
+                        
+                        <li >
+                            <a href="https://www.britishpaints.in/projects">Projects</a>
+                            <ul >
+                                
+                                <li><a href="assets/pdf/CPWD-09.03.20.pdf">Approval</a></li>
+                                
+                            </ul>
+                        </li>
+                        <li><a href="https://www.britishpaints.in/architects">Architects</a></li>
+                        <li><a href="https://www.britishpaints.in/blog">Blog</a></li>
+                        <li><a href="https://www.britishpaints.in/clients">Clients</a></li>
+                    </ul>
+                </li>
+                
+                <li><a href="https://www.britishpaints.in/designideas" target="_blank" style="color: #feb735;">Design Ideas</a></li>
+                <!-- <li><a href="http://careers.britishpaints.in/" target="_blank">Careers</a></li> -->
+                <li><a href="https://www.britishpaints.in/contact-us">Contact Us</a>
+                    <ul>
+                        <li><a href="https://www.britishpaints.in/branch-offices">Branch Offices</a></li>
+                        <li><a href="https://www.britishpaints.in/color-menu-dealer-locator">Colour Menu Dealer Locator</a>
+                        </li>
+                        <li><a href="https://www.britishpaints.in/career">Careers</a></li>
+                    </ul>
+                </li>
+            </ul>
+        </div>
+    </div>
+</div>
+
+ <!-- site main -->
+<main class="main-site">
+  
+
+
+     
+<div class="banner-page">
+  
+  <img src="assets/img/404-img.jpg" alt="" />
+  <div class="not-found-page">
+    <h1>404</h1>
+    <p>The page you’re looking for was not found</p>
+    <a href="https://www.britishpaints.in" class="common-button"><span>Back to home</span></a>
+  </div>
+</div>
+
+
+  
+  </main>
+<div class="newsleter-box">
+  
+    <div class="wrapper">
+      
+        <div class="left fl">
+          
+            <h2 class="white-color">Newsletter</h2>
+            
+            <p>Subscribe to our newsletter and receive the latest inspiration
+and design advice, straight to your inbox. </p>
+            
+        </div>
+        
+         <div class="right fr">
+          
+            <div class="form-div">
+              
+                
+
+                <form name="frmNewsletter"  id="frmNewsletter" method="post" action="https://www.britishpaints.in/newsletterPost"> 
+            <input type="hidden" name="_token" value="x8w8WBuluzhOfWT8WwttB8fdi43SQHi6OTlXYnb2">
+        
+          <input  type="text" placeholder="Enter Your Email"  name="email" id="email" onKeyUp="Remove('frmNewsletter','email')"   maxlength="100">
+        
+          
+ 
+          <div class="message-box message-box-frmNewsletter" style="display:none;">
+                  <span class="message-text"></span>
+                  </div>
+                   <div class="error" id="error_email" ></div>
+				                      <div class="g-recaptcha" data-sitekey="6LeokmcUAAAAAE7euSQDbuFef_UZr5_xEhUXXg8E">
+                       
+                   </div>
+				                      <button type="submit" class="common-button sm-btn"><span>SUBMIT</span></button>
+              </form>
+
+
+
+
+
+                
+            </div>
+            
+         </div>
+        
+    </div>
+
+</div>
+<footer>
+  
+    <div class="wrapper">
+    
+        <div class="fo-div">
+            <div class="fo-acc-body">
+                <h3>Company</h3>
+                
+                <ul>
+                    <li><a href="https://www.britishpaints.in/about-us">About Us</a></li>
+                    <!-- <li><a href="https://www.britishpaints.in/about-us#certifications">Certifications</a></li> -->
+                </ul>
+            </div>
+            <div class="fo-acc-body">
+                <h3>Professionals</h3>
+                <ul>
+                    <li><a href="https://www.britishpaints.in/professionals-corner">Professional's Corner</a></li>
+                    <li><a href="https://www.britishpaints.in/projects">Projects</a></li>
+                    <li><a href="https://www.britishpaints.in/architects">Architects</a></li>
+                    <li><a href="https://www.britishpaints.in/blog">Blog</a></li>
+                    <li><a href="https://www.britishpaints.in/clients">Clients</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="fo-div">
+            <div class="fo-acc-body">
+                <h3>Products</h3>
+                <ul>
+                <li>
+                     <a href="https://www.britishpaints.in/products/decorative-paints">Decorative Paints</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/primers">Primers</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/wood-finishes">Wood Finishes</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/waterproofing">Waterproofing</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/wall-putty">Wall Putty</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/textures-paints">Textures Paints</a>
+                </li>
+                <li>
+                    <a href="https://www.britishpaints.in/products/decorative-paints/ancialliary">Ancialliary</a>
+                </li>
+                <li><a href="https://www.britishpaints.in/industrial-coating-segment">Industrial Coating Segment</a></li>
+                <li><a href="https://www.britishpaints.in/industrial-products-list">Industrial Products List</a></li>
+                <li><a href="https://www.britishpaints.in/performance-warranty">Warranty Product</a></li>
+                </ul>
+            </div>
+            
+        </div>
+        <div class="fo-div">
+            
+        <div class="fo-acc-body">
+            <h3>Paint Guide</h3>
+
+    <ul>
+        <li><a href="https://www.britishpaints.in/painting-services">Painting Services</a></li>
+         <li><a href="our-gallery">Inspiring Decor</a></li>
+        <li><a href="https://www.britishpaints.in/painting-tips">
+          Painting Tips</a></li>
+        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-vaastu">Colours Advisable as per Vastu</a></li>
+        <li><a href="https://www.britishpaints.in/colours-advisable-as-per-feng-shui">Colours Advisable as per Feng Shui</a></li>
+        <li><a href="https://www.britishpaints.in/har-colour-kuch-kehta-hai">Har Colour Kuch Kehta Hai</a></li>
+        <li><a href="https://www.britishpaints.in/paint-defects">
+          Painting Defects
+        </a></li>
+    </ul>
+    </div>
+</div>
+        <div class="fo-div">
+            <div class="fo-acc-body">
+            <h3>Quick Links</h3>
+            
+            <ul>
+                <li><a href="https://www.britishpaints.in/contact-us">Contact Us</a></li>
+                <li><a href="https://www.britishpaints.in/branch-offices">Branch Offices</a></li>
+                <li><a href="https://www.britishpaints.in/faqs">FAQ's</a></li>
+                <!-- <li><a href="http://careers.britishpaints.in/" target="_blank">Careers</a></li> -->
+                <li><a href="https://www.britishpaints.in/career">Careers</a></li>
+               
+            </ul>
+        </div>
+        <div class="fo-acc-body last-acc">
+            <h3>Follow Us</h3>
+            
+            <div class="social">
+              
+                <a target="_blank" href="http://www.facebook.com/BritishPaints"><img src="assets/img/fb.png" alt="FB" /></a>
+                <a target="_blank" href="https://twitter.com/#!/British_Paints"><img src="assets/img/tw.png" alt="tw" /></a>
+                <a target="_blank" href="http://www.linkedin.com/company/british-paints"><img src="assets/img/ld.png" alt="ld" /></a> 
+                <a target="_blank" href="https://www.instagram.com/british_paints/"><img src="assets/img/insta.png" alt="insta" /></a>
+                <a target="_blank" href="https://www.youtube.com/channel/UCFSy8n2dyQayoI1mMBfAJqg"><img src="assets/img/youtube_img.png" alt="youtube" /></a>
+                
+            </div>
+         </div>   
+            
+        </div>
+      
+        <div class="clr"></div>
+        
+        <div class="copy-right">
+        
+          <div class="fo-links fl">
+              
+                <a href="sitemap">Sitemap</a>        
+                <a href="https://www.britishpaints.in/privacy-policy">Privacy Policy</a>
+				<a href="https://www.digistreetmedia.com" target="_blank">Site Credits</a>
+                
+            </div>
+            
+            <div class="copy fr"><a>Copyright © 2021 British Paints<sup>TM</sup></a></div>
+            
+        </div>
+        
+    </div>
+    
+</footer>
+
+
+
+
+
+<script src="assets/js/slick.min.js"></script>
+<script src="assets/js/custom.js"></script>
+<script src="assets/common.js"></script>
+ 
+ <div class="overlay" id="login">
+            <div class="overlay-wrap">
+                <div class="close-botton"></div>
+                <div class="overlay-head">Login</div>
+                <p>Signin with your Registered Email</p>
+                <div class="overlay-form">
+
+                  <form name="frmCustomerLogin"  id="frmCustomerLogin" method="post" action="https://www.britishpaints.in/customer/login">        
+                    <input type="hidden" name="_token" value="x8w8WBuluzhOfWT8WwttB8fdi43SQHi6OTlXYnb2">
+                    <input type="hidden" value="https://www.britishpaints.in/customer/profile" name="login_redirect" id="login_redirect" >
+                    <div class="input email_col">
+                        <input type="text" placeholder="Email"  name="email" id="email" onKeyUp="Remove('frmCustomerLogin','email')" maxlength="100">
+                        <div class="error" id="error_email" ></div>
+                    </div>
+                    <div class="input pass_col show-pass">
+                         <input type="password" placeholder="Password"  name="password" id="password" onKeyUp="Remove('frmCustomerLogin','password')"  maxlength="50"  autocomplete="off" >
+                    <div class="error" id="error_password" ></div>
+                        <button class="toggle-password" type="button" data-toggle-password></button>
+                    </div>
+                      <a class="forgot open_div" href="javascript:void(0)" data-index="forgot-password">Forgot Password?</a>
+                    <div class="clr"></div>
+                    <div class="input text-center">
+                        <button class="common-button" type="submit" value="Submit"><span>Submit</span></button>
+                         <span id="load-img-frmCustomerCreate" style="display:none;">
+                    <img src="assets/img/ajax-loader.gif"></span>
+            
+            <div class="message-box message-box-frmCustomerLogin" style="display:none;">
+                  <span class="message-text"></span>
+                    </div>
+                </div>
+              </form>
+                <!-- <div class="easily"><span>or easily using</span></div>
+                <div class="social_login">
+                    <span><a href="#"><img src="assets/img/fb_icon.png" alt=""></a></span>
+                     <span><a href="#"><img src="assets/img/tw_icon.png" alt=""></a></span>
+                    <span><a href="#"><img src="assets/img/g_icon.png" alt=""></a></span> 
+                </div> -->
+                <div class="overlay-head2">Don’t have account? <a class="open_div" href="javascript:void(0)" data-index="signup">Signup here</a></div>
+            </div>
+        </div>
+</div>
+
+
+
+
+
+
+        <div class="overlay" id="signup">
+            <div class="overlay-wrap">
+                <div class="close-botton"></div>
+                <div class="overlay-head">Signup</div>
+                <p>Signup here and find your Wishlist</p>
+                <div class="overlay-form">
+                  <form name="frmCustomerCreate"  id="frmCustomerCreate" method="post" action="https://www.britishpaints.in/customer/create">        
+                    <input type="hidden" name="_token" value="x8w8WBuluzhOfWT8WwttB8fdi43SQHi6OTlXYnb2">
+
+
+                    <div class="input name_col">
+                         <input type="text" placeholder="Name"  name="name" id="name" onKeyUp="Remove('frmCustomerCreate','name')" maxlength="100">
+                        <div class="error" id="error_name" ></div>
+                    </div>
+                    <div class="input email_col">
+                         <input type="text" placeholder="Email"  name="email" id="email" onKeyUp="Remove('frmCustomerCreate','email')" maxlength="100">
+                      <div class="error" id="error_email" ></div>
+                    </div>
+                    <div class="input phone_col">
+                        <input type="text" placeholder="Mobile No"  name="mobile" id="mobile" onKeyUp="Remove('frmCustomerCreate','mobile')"  maxlength="10"  >
+                    <div class="error" id="error_mobile" ></div>
+                    </div>
+                    <div class="input pass_col show-pass">
+                        <input type="password" placeholder="Password"  name="password" id="password" onKeyUp="Remove('frmCustomerCreate','password')"  maxlength="50" autocomplete="off"  >
+                        <div class="error" id="error_password" ></div>
+
+
+                        <button class="toggle-password" type="button" data-toggle-password></button>
+                    </div>
+                    <div class="input pass_col show-pass">
+                         <input type="password" placeholder="Confirm Password"  name="confirm_password" id="confirm_password" onKeyUp="Remove('frmCustomerCreate','confirm_password')"  maxlength="50" autocomplete="off" >
+                    <div class="error" id="error_confirm_password" ></div>
+                        <button class="toggle-password" type="button" data-toggle-password></button>
+                    </div>     
+                     <div class="input">
+                    <div class="g-recaptcha" data-sitekey="6LeokmcUAAAAAE7euSQDbuFef_UZr5_xEhUXXg8E"></div>    
+                    </div>           
+                    <div class="input text-center">
+                        <button class="common-button" type="submit" value="Submit"><span>Submit</span></button>
+                         <span id="load-img-frmCustomerCreate" style="display:none;">
+                    <img src="assets/img/ajax-loader.gif"></span>
+                   <div class="message-box message-box-frmCustomerCreate" style="display:none;">
+                        <span class="message-text"></span>
+                  </div>
+                    </div>
+                  </form>
+                </div>
+               <!--  <div class="easily"><span>or easily using</span></div>
+                <div class="social_login">
+                    <span><a href="#"><img src="assets/img/fb_icon.png" alt=""></a></span>
+                    <span><a href="#"><img src="assets/img/tw_icon.png" alt=""></a></span>
+                    <span><a href="#"><img src="assets/img/g_icon.png" alt=""></a></span>
+                </div> -->
+                <div class="overlay-head2">Already have an account? 
+                    <a class="open_div" href="javascript:void(0)" data-index="login">Login here</a></div>
+            </div>
+        </div>
+
+        <div class="overlay" id="forgot-password">
+
+            <div class="overlay-wrap" id="forgotpassword">
+                 <form name="frmForgotPassword"  id="frmForgotPassword" method="post" action="https://www.britishpaints.in/customer/forgotpassword">        
+                    <input type="hidden" name="_token" value="x8w8WBuluzhOfWT8WwttB8fdi43SQHi6OTlXYnb2">
+                <div class="close-botton"></div>
+                <div class="overlay-head">Retrieve Password</div>
+                <p>Please enter Email to receive OTP</p>
+                <div class="overlay-form">
+                    <div class="input text-center">
+                        <img src="assets/img/recive-bg.jpg" alt="">
+                    </div>
+                    <div class="input email_col ">
+                        <input type="text" placeholder="Email"  name="email" id="email" onKeyUp="Remove('frmForgotPassword','email')" maxlength="100">
+                      <div class="error" id="error_email" ></div>
+                    </div>
+                                     
+                    <div class="input text-center">
+                        <button class="common-button" type="submit" value="Submit"><span>Submit</span></button>
+                          <span id="load-img-frmForgotPassword" style="display:none;">
+                    <img src="assets/img/ajax-loader.gif"></span>
+                   <div class="message-box message-box-frmForgotPassword" style="display:none;">
+                        <span class="message-text"></span>
+                  </div>
+                    </div>
+                    <div class="overlay-head2">Already have an account? 
+                    <a class="open_div" href="javascript:void(0)" data-index="login">Login here</a></div>
+                </div>
+                
+                </form>
+            </div>
+
+
+            <div class="overlay-wrap"  id="resetpassword" style="display:none;">
+                <div class="close-botton"></div>
+                <div class="overlay-head">Reset Password</div>
+               <!--  <p>Lorem Ipsum is simply dummy text</p> -->
+                <div class="message-box message-box-frmForgotPassword" style="display:none;">
+                        <span class="message-text"></span>
+                  </div>
+                    <form name="frmForgotPassword"  id="frmResetPassword" method="post" action="https://www.britishpaints.in/customer/resetpassword">        
+                    <input type="hidden" name="_token" value="x8w8WBuluzhOfWT8WwttB8fdi43SQHi6OTlXYnb2">
+                <div class="overlay-form">
+                    <div class="input text-center">
+                        <img src="assets/img/reset-bg.jpg" alt="">
+                    </div>
+                    <div class="input pass_col show-pass">
+                       <input type="text" placeholder="OTP"  name="otp" id="otp" onKeyUp="Remove('frmResetPassword','otp')"  maxlength="50" autocomplete="off"  >
+                        <div class="error" id="error_OTP" ></div>
+                    </div>
+                       <div class="input pass_col show-pass">
+                        <input type="password" placeholder="Password"  name="password" id="password" onKeyUp="Remove('frmResetPassword','password')"  maxlength="50" autocomplete="off"  >
+                        <div class="error" id="error_password" ></div>
+
+
+                        <button class="toggle-password" type="button" data-toggle-password></button>
+                    </div>
+                    <div class="input pass_col show-pass">
+                         <input type="password" placeholder="Confirm Password"  name="confirm_password" id="confirm_password" onKeyUp="Remove('frmResetPassword','confirm_password')"  maxlength="50" autocomplete="off" >
+                    <div class="error" id="error_confirm_password" ></div>
+                        <button class="toggle-password" type="button" data-toggle-password></button>
+                    </div>
+
+
+
+
+
+
+                    <div class="input text-center">
+                        <button class="common-button" type="submit" value="Submit"><span>Submit</span></button>
+                          <span id="load-img-frmResetPassword" style="display:none;">
+                    <img src="assets/img/ajax-loader.gif"></span>
+                   <div class="message-box message-box-frmResetPassword" style="display:none;">
+                        <span class="message-text"></span>
+                  </div>
+                    </div>
+                    <div class="overlay-head2">Already have an account? 
+                    <a class="open_div" href="javascript:void(0)" data-index="login">Login here</a></div>
+                </div>
+                </form>
+
+                
+            </div>
+
+
+            <div class="overlay" id="success-col">
+            <div class="overlay-wrap">
+                <div class="close-botton"></div>
+                <div class="multiple-circle">
+                    <div class="tick-item"><img src="assets/img/tick-item.png" alt=""></div>
+                    <div class="circle" style="animation-delay: -3s"></div>
+                    <div class="circle" style="animation-delay: -2s"></div>
+                    <div class="circle" style="animation-delay: -1s"></div>
+                    <div class="circle" style="animation-delay: 0s"></div>
+                </div>
+                <p class="success-text">You have successfully<br> updated your password.</p>
+                
+              <div class="overlay-head2">
+                  <a class="back_login open_div" href="javascript:void(0)" data-index="login">Back to Login</a>
+              </div>  
+              <div class="overlay-head2">Already have an account? 
+                    <a class="open_div" href="javascript:void(0)" data-index="login">Login here</a></div>
+            </div>
+
+        </div>
+        </div>
+
+
+<div class="coco-icon" id="imCocoIcon">
+
+<div class="coctext">
+<div class="coctext-in">
+<ul class="content__container__list">
+      <li class="content__container__list__item">Hi</li>
+      <li class="content__container__list__item">I'm</li>
+      <li class="content__container__list__item"><em class="coco-clor1">#</em><em class="coco-clor2">C</em><em class="coco-clor3">O</em><em class="coco-clor4">C</em><em class="coco-clor5">O</em></li>
+    
+    </ul>
+</div>    
+</div>
+
+<span>
+<img src="assets/img/coco/circle-logo.png" alt="" />
+<span>
+
+</div>
+
+<div class="all-coco-cont" id="imCocoPopup">
+    <div class="landscape-message">
+        <img src="assets/img/coco/Screen_position-message.jpg" alt="" />
+        <span>Please switch to portrait mode</span>
+    </div>
+    <div class="common-coco-pad screen3" id="screenMain">
+        <div class="header">
+            <div class="center-coc">
+                <div class="close">
+                    <a style="cursor:pointer" onclick="CloseMe();" href="javascript:void(0)">close</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-coc">
+            <div class="logo1 subCompD">
+                <div style="width:180px;height:229px;overflow:hidden;margin:0 auto">
+                    <video id="videoMain" class="videoBP" style="width:180px;height:230px" width="180" height="230" poster="coco/img/logo1.png" preload="auto" autobuffer autoplay muted playsinline>
+                        <source src="https://rube.blob.core.windows.net/grapes/cocoAA.mp4" type="video/mp4" />
+                    </video>
+                </div>
+            </div>
+            <div class="ranglog hide-coco subCompA">
+                <span>#</span>
+                <span>c</span>
+                <span>o</span>
+                <span>c</span>
+                <span>o</span>
+            </div>
+            <div class="logo1 hide-coco subCompB">
+                <video id="videoSide" class="videoBP" style="width:168px;height:156px" width="168" height="156" poster="coco/img/logo3.png" preload="auto" autobuffer autoplay muted playsinline>
+                    <source src="https://rube.blob.core.windows.net/grapes/cocoBB.mp4" type="video/mp4" />
+                </video>
+            </div>
+            <div class="larg02 hide-coco subCompA">select your options</div>
+            <div class="selturoptn subCompC">
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="ShowMe();" href="javascript:void(0)">
+                        <img src="assets/img/coco/show.png" alt="Show" />
+                        <p>preview </p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="TellMe();" href="javascript:void(0)">
+                        <img src="assets/img/coco/tell.png" alt="Tell" />
+                        <p>tell</p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="BlewMe(1);" href="javascript:void(0)">
+                        <img src="assets/img/coco/space.png" alt="Space" />
+                        <p>space</p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="BlewMe(6);" href="javascript:void(0)">
+                        <img src="assets/img/coco/mood.png" alt="Mood" />
+                        <p>mood</p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="BlewMe(9);" href="javascript:void(0)">
+                        <img src="assets/img/coco/activity.png" alt="Activity" />
+                        <p>activity</p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="BlewMe(10);" href="javascript:void(0)">
+                        <img src="assets/img/coco/vastu.png" alt="Vastu" />
+                        <p>vastu</p>
+                    </a>
+                </div>
+                <div class="optns">
+                    <a style="cursor:pointer" onclick="BlewMe(15);" href="javascript:void(0)">
+                        <img src="assets/img/coco/sunsign.png" alt="Sun Sign" />
+                        <p>sun sign</p>
+                    </a>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div style="display:none">
+        <input id="filePicker" type="file" accept="image/*;capture=camera" />
+    </div>
+    <div class="common-coco-pad hide-coco screen4" id="screenShow">
+        <div class="header">
+            <div class="center-coc">
+                <div class="back-btn">
+                    <a style="cursor:pointer" onclick="GoBackA();" href="javascript:void(0)"></a>
+                </div>
+                <div class="close">
+                    <a style="cursor:pointer" onclick="CloseMe();" href="javascript:void(0)">close</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-coc">
+            <div class="ranglog">
+                <span>#</span>
+                <span>c</span>
+                <span>o</span>
+                <span>c</span>
+                <span>o</span>
+            </div>
+            <div class="larg02">i'm looking...</div>
+            <div class="cameraimg">
+                <div class="background-img">
+                    <canvas id="canvasImage" style="padding:0px;margin:auto;display:block"></canvas>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="common-coco-pad hide-coco screen6" id="screenTell">
+        <div class="header">
+            <div class="center-coc">
+                <div class="back-btn">
+                    <a style="cursor:pointer" onclick="GoBackB();" href="javascript:void(0)"></a>
+                </div>
+                <div class="close">
+                    <a style="cursor:pointer" onclick="CloseMe();" href="javascript:void(0)">close</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-coc">
+            <div class="ranglog">
+                <span>#</span>
+                <span>c</span>
+                <span>o</span>
+                <span>c</span>
+                <span>o</span>
+            </div>
+            <div class="mic-area">
+                <div class="larg02">press to speak</div>
+                <img style="cursor:pointer" onclick="GoEngine();" src="assets/img/coco/mic.jpg" alt="" />
+
+                <p style="text-align: center;     margin-top: 20px;">Please speak the color name* </p>
+
+            </div>
+        </div>
+    </div>
+    <div class="common-coco-pad hide-coco listing-view" id="divSubCats">
+        <div class="header">
+            <div class="center-coc">
+                <div class="back-btn">
+                    <a style="cursor:pointer" onclick="GoBackC();" href="javascript:void(0)"></a>
+                </div>
+                <div class="close">
+                    <a style="cursor:pointer" onclick="CloseMe();" href="javascript:void(0)">close</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-coc">
+            <div class="selectopts selectopts-list">
+                <div class="inputs">
+                    <ul class="subcat-list" id="listSubCats"></ul>
+                </div>
+            </div>
+        </div>
+    </div>
+    <div class="common-coco-pad hide-coco" id="divItemDetails">
+        <div class="header">
+            <div class="center-coc">
+                <div class="back-btn">
+                    <a style="cursor:pointer" onclick="GoBackD();" href="javascript:void(0)"></a>
+                </div>
+                <div class="close">
+                    <a style="cursor:pointer" onclick="CloseMe();" href="javascript:void(0)">close</a>
+                </div>
+            </div>
+        </div>
+        <div class="center-coc">
+            <div class="yourbrn">
+                <div class="txt01">you're
+                    <br /> a born
+                    <br /> natural!
+                </div>
+                <div class="logo1">
+                    <video id="videoTwo" class="videoBP" style="width:168px;height:156px" width="168" height="156" poster="coco/img/logo3.png" preload="auto" autobuffer autoplay muted playsinline>
+                        <source src="https://rube.blob.core.windows.net/grapes/cocoBB.mp4" type="video/mp4" />
+                    </video>
+                </div>
+            </div>
+            <div class="larg03">your shade and paint options</div>
+            <div class="all-shdepaintopt">
+                <div class="shdepaint-opt" id="divItemColors"></div>
+            </div>
+            <div class="seltproduct" id="divProducts"></div>
+        </div>
+    </div>
+    <div class="coco-loader" id="imCocoLoader"></div>
+</div>
+
+
+<div class="floating-icons">
+    <ul>
+        <li class="locator"><a href="/color-menu-dealer-locator">Dealer Locator<span class="hide-icon">icon</span> </a> </li>
+        <li class="cal">   <a href="/professionals-corner#paint-calculator">Paint Calculator <span class="hide-icon">icon</span> </a></li>
+        <li class="blog_icon"> <a href="/blog">Blog <span class="hide-icon">icon</span> </a> </li>
+        <li class="cont">  <a href="/contact-us"> Contact Us <span class="hide-icon">icon</span> </a> </li>
+       
+    </ul>
+
+    </div>
+
+    <div class="hide-big-size ft-fixed">
+        <div class="button-wrap"> <a href="tel:1800111300" class="trigger btn request-callback"><i class="fa fa-phone" aria-hidden="true"></i> Call Now</a> </div>
+
+        <div class="button-wrap">
+            <a href="https://www.britishpaints.in/contact-us"> <span class="addtab"> <i class="fa fa-envelope-o" aria-hidden="true"></i> Enquire Now</span>
+            </a>
+        </div>
+
+    </div>
+
+</body>
+</html>

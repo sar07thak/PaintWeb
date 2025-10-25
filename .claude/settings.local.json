@@ -5,7 +5,8 @@
       "Bash(node fixVariantSkuIndex.js:*)",
       "Bash(node scripts/fixVariantSkuIndex.js:*)",
       "Read(//c/Users/HP/Downloads/**)",
-      "Bash(npm run dev:*)"
+      "Bash(npm run dev:*)",
+      "WebSearch"
     ],
     "deny": [],
     "ask": []
