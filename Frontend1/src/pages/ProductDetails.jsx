@@ -19,6 +19,7 @@ const ProductDetails = () => {
     const [comment, setComment] = useState("");
     const [selectedImage, setSelectedImage] = useState("");
     const [isInWishlist, setIsInWishlist] = useState(false);
+    const [selectedVariant, setSelectedVariant] = useState(null);
     const navigate = useNavigate();
 
     // --- All your existing useEffects and helper functions ---
@@ -31,6 +32,13 @@ const ProductDetails = () => {
     useEffect(() => {
         if (product?.image?.length > 0) {
             setSelectedImage(product.image[0].url);
+        }
+        // Auto-select first available variant
+        if (product?.variants && product.variants.length > 0) {
+            const firstAvailable = product.variants.find(v => v.isAvailable && v.stock > 0);
+            setSelectedVariant(firstAvailable || product.variants[0]);
+        } else {
+            setSelectedVariant(null);
         }
     }, [product]);
 
@@ -76,9 +84,34 @@ const ProductDetails = () => {
         }
     }, [dispatch, error, cartError, success, message, reviewSuccess, id]);
 
-    const handleAddToCart = () => dispatch(addItemsToCart({ id, quantity }));
+    // Get current price based on variant selection
+    const getCurrentPrice = () => {
+        if (selectedVariant) return selectedVariant.price;
+        return product?.price;
+    };
+
+    // Get current stock based on variant selection
+    const getCurrentStock = () => {
+        if (selectedVariant) return selectedVariant.stock;
+        return product?.stock || 0;
+    };
+
+    // Handle variant selection
+    const handleVariantSelect = (variant) => {
+        setSelectedVariant(variant);
+        setQuantity(1); // Reset quantity when changing variants
+    };
+
+    const handleAddToCart = () => {
+        const cartData = selectedVariant
+            ? { id, quantity, variantId: selectedVariant._id, size: selectedVariant.size }
+            : { id, quantity };
+        dispatch(addItemsToCart(cartData));
+    };
+
     const decreaseQuantity = () => quantity > 1 && setQuantity(quantity - 1);
-    const increaseQuantity = () => product.stock > quantity && setQuantity(quantity + 1);
+    const increaseQuantity = () => getCurrentStock() > quantity && setQuantity(quantity + 1);
+
     const handleReviewSubmit = (e) => {
         e.preventDefault();
         dispatch(createReview({ productId: id, comment }));
@@ -159,21 +192,52 @@ const ProductDetails = () => {
                             {/* Product Details Card */}
                             <div className="bg-white rounded-xl p-5 shadow-sm border border-gray-200">
                                 <h1 className="text-xl md:text-2xl font-bold text-gray-900">{product?.name}</h1>
+                                {product?.brand && (
+                                    <p className="text-sm text-gray-500 mt-1">Brand: {product.brand}</p>
+                                )}
                                 <p className="text-gray-600 mt-2 text-sm leading-relaxed">{product?.description}</p>
 
+                                {/* Variant Selection */}
+                                {product?.variants && product.variants.length > 0 && (
+                                    <div className="mt-4">
+                                        <h3 className="text-sm font-semibold text-gray-700 mb-2">Select Size:</h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {product.variants.map((variant) => (
+                                                <button
+                                                    key={variant._id}
+                                                    onClick={() => handleVariantSelect(variant)}
+                                                    disabled={!variant.isAvailable || variant.stock === 0}
+                                                    className={`px-4 py-2 rounded-lg border-2 transition-all font-medium text-sm ${
+                                                        selectedVariant?._id === variant._id
+                                                            ? 'border-blue-600 bg-blue-50 text-blue-700'
+                                                            : variant.isAvailable && variant.stock > 0
+                                                            ? 'border-gray-300 hover:border-blue-400 text-gray-700'
+                                                            : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
+                                                    }`}
+                                                >
+                                                    <div className="flex flex-col items-center">
+                                                        <span>{variant.size}</span>
+                                                        <span className="text-xs mt-0.5">₹{variant.price}</span>
+                                                    </div>
+                                                </button>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
                                 <div className="flex items-baseline gap-3 mt-4">
-                                    <p className="text-3xl font-bold text-gray-900">₹{product?.price}</p>
+                                    <p className="text-3xl font-bold text-gray-900">₹{getCurrentPrice()}</p>
                                     <span className="text-sm text-gray-500">({product?.numOfReviews || 0} Reviews)</span>
                                 </div>
 
                                 <div className="mt-3 flex items-center justify-between">
                                     <div>
-                                        {product?.stock > 0 ? (
+                                        {getCurrentStock() > 0 ? (
                                             <div className="inline-flex items-center gap-2 bg-green-50 text-green-700 px-3 py-1.5 rounded-full text-sm font-medium">
                                                 <svg className="w-4 h-4" fill="currentColor" viewBox="0 0 20 20">
                                                     <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
                                                 </svg>
-                                                In Stock ({product.stock} available)
+                                                In Stock ({getCurrentStock()} available)
                                             </div>
                                         ) : (
                                             <div className="inline-flex items-center gap-2 bg-red-50 text-red-700 px-3 py-1.5 rounded-full text-sm font-medium">
@@ -186,7 +250,7 @@ const ProductDetails = () => {
                                     </div>
 
                                     {/* Wishlist Button for Out of Stock */}
-                                    {product?.stock === 0 && (
+                                    {getCurrentStock() === 0 && (
                                         <button
                                             onClick={handleToggleWishlist}
                                             className={`px-3 py-1.5 rounded-lg text-sm font-semibold transition-all shadow-sm hover:shadow-md flex items-center gap-1.5 ${
@@ -204,7 +268,7 @@ const ProductDetails = () => {
                                     )}
                                 </div>
 
-                                {product?.stock > 0 && (
+                                {getCurrentStock() > 0 && (
                                     <div className="mt-5 space-y-3">
                                         <div className="flex items-center gap-3">
                                             <span className="font-medium text-sm text-gray-700">Quantity:</span>

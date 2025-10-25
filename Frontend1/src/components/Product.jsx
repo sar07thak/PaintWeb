@@ -14,6 +14,30 @@ const Product = ({ product }) => {
     setIsInWishlist(wishlist.some(item => item._id === product._id));
   }, [product._id]);
 
+  // Calculate price display based on variants
+  const getPriceDisplay = () => {
+    if (product.variants && product.variants.length > 0) {
+      const prices = product.variants.map(v => v.price).filter(p => p > 0);
+      if (prices.length > 0) {
+        const minPrice = Math.min(...prices);
+        const maxPrice = Math.max(...prices);
+        if (minPrice === maxPrice) {
+          return `₹${minPrice}`;
+        }
+        return `₹${minPrice} - ₹${maxPrice}`;
+      }
+    }
+    return `₹${product.price}`;
+  };
+
+  // Check if product has stock (considering variants)
+  const hasStock = () => {
+    if (product.variants && product.variants.length > 0) {
+      return product.variants.some(v => v.stock > 0 && v.isAvailable);
+    }
+    return product.stock > 0;
+  };
+
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();
@@ -115,14 +139,14 @@ const Product = ({ product }) => {
 
         {/* Compact Price section */}
         <div className="flex items-center justify-between">
-          <div className="flex items-baseline gap-1.5">
+          <div className="flex flex-col gap-0.5">
             <p className="text-lg font-bold text-gray-900">
-              ₹{product.price}
+              {getPriceDisplay()}
             </p>
-            {product.originalPrice && (
-              <p className="text-xs text-gray-400 line-through">
-                ₹{product.originalPrice}
-              </p>
+            {product.variants && product.variants.length > 0 && (
+              <span className="text-[10px] text-gray-500">
+                {product.variants.length} size{product.variants.length > 1 ? 's' : ''} available
+              </span>
             )}
           </div>
           {product.originalPrice && (

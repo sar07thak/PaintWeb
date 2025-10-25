@@ -1,7 +1,9 @@
 {
   "permissions": {
     "allow": [
-      "Bash(curl:*)"
+      "Bash(curl:*)",
+      "Bash(node fixVariantSkuIndex.js:*)",
+      "Bash(node scripts/fixVariantSkuIndex.js:*)"
     ],
     "deny": [],
     "ask": []

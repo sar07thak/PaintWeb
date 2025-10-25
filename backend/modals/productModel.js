@@ -13,12 +13,19 @@ const productSchema = new Schema({
         required: [true, "Please enter product description"],
     },
 
+    brand: {
+        type: String,
+        trim: true,
+        default: ""
+    },
+
+    // Base price - can be the minimum price across variants for display
     price: {
         type: Number,
         require: [true, "Please enter product price"],
         maxLength: [7, "Price cannot exceed 7 digits"]
     },
-    
+
     image: [
         {
             public_id: {
@@ -42,11 +49,48 @@ const productSchema = new Schema({
         }
     },
 
+    // Variants for different sizes/weights
+    variants: [
+        {
+            size: {
+                type: String,
+                required: [true, "Please enter variant size/weight"],
+                trim: true
+                // Examples: "50gm", "100gm", "200gm", "500gm", "1L", "5L", "10L"
+            },
+            price: {
+                type: Number,
+                required: [true, "Please enter variant price"],
+                maxLength: [7, "Price cannot exceed 7 digits"]
+            },
+            stock: {
+                type: Number,
+                required: [true, "Please enter variant stock"],
+                maxLength: [5, "Stock cannot exceed 5 digits"],
+                default: 0
+            },
+            // Optional: variant-specific images
+            images: [
+                {
+                    public_id: {
+                        type: String,
+                    },
+                    url: {
+                        type: String,
+                    }
+                }
+            ],
+            isAvailable: {
+                type: Boolean,
+                default: true
+            }
+        }
+    ],
+
+    // Legacy stock field - will be calculated from variants or set manually
     stock: {
         type: Number,
-        required: [true, "please enter product stock"],
-        maxLength: [5, "price cannot exceed 5 digits"],
-        default: 1
+        default: 0
     },
 
     numofReviews: {
@@ -96,6 +140,61 @@ const productSchema = new Schema({
     }
 
 })
+
+// Virtual field to calculate total stock from all variants
+productSchema.virtual('totalStock').get(function() {
+    if (this.variants && this.variants.length > 0) {
+        return this.variants.reduce((total, variant) => total + (variant.stock || 0), 0);
+    }
+    return this.stock;
+});
+
+// Virtual field to get the minimum price from variants
+productSchema.virtual('minPrice').get(function() {
+    if (this.variants && this.variants.length > 0) {
+        const prices = this.variants.map(v => v.price).filter(p => p > 0);
+        return prices.length > 0 ? Math.min(...prices) : this.price;
+    }
+    return this.price;
+});
+
+// Virtual field to get the maximum price from variants
+productSchema.virtual('maxPrice').get(function() {
+    if (this.variants && this.variants.length > 0) {
+        const prices = this.variants.map(v => v.price).filter(p => p > 0);
+        return prices.length > 0 ? Math.max(...prices) : this.price;
+    }
+    return this.price;
+});
+
+// Method to check if product is in stock
+productSchema.methods.isInStock = function() {
+    if (this.variants && this.variants.length > 0) {
+        return this.variants.some(variant => variant.stock > 0 && variant.isAvailable);
+    }
+    return this.stock > 0;
+};
+
+// Method to get available variants
+productSchema.methods.getAvailableVariants = function() {
+    if (this.variants && this.variants.length > 0) {
+        return this.variants.filter(variant => variant.isAvailable && variant.stock > 0);
+    }
+    return [];
+};
+
+// Pre-save hook to update base price to minimum variant price
+productSchema.pre('save', function(next) {
+    if (this.variants && this.variants.length > 0) {
+        const prices = this.variants.map(v => v.price).filter(p => p > 0);
+        if (prices.length > 0) {
+            this.price = Math.min(...prices);
+        }
+        // Calculate total stock from variants
+        this.stock = this.variants.reduce((total, variant) => total + (variant.stock || 0), 0);
+    }
+    next();
+});
 
 const Product = mongoose.model("Product", productSchema);
 module.exports = { Product };

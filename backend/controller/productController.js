@@ -3,7 +3,7 @@ const { APIFunctionality } = require("../utils/apiFunctionality");
 const cloudinary = require("cloudinary").v2;
  const fs = require('fs');
 //create product (admin)
-const createProducts = async (req, res) => { 
+const createProducts = async (req, res) => {
      try {
         let images = [];
 
@@ -34,6 +34,18 @@ const createProducts = async (req, res) => {
 
         req.body.image = imagelinks;
         req.body.user = req.user._id;
+
+        // Parse variants if they exist in the request
+        if (req.body.variants && typeof req.body.variants === 'string') {
+            try {
+                req.body.variants = JSON.parse(req.body.variants);
+            } catch (parseError) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid variants format"
+                });
+            }
+        }
 
         const product = await Product.create(req.body);
 
