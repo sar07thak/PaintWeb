@@ -47,6 +47,18 @@ const createProducts = async (req, res) => {
             }
         }
 
+        // Parse colors if they exist in the request
+        if (req.body.colors && typeof req.body.colors === 'string') {
+            try {
+                req.body.colors = JSON.parse(req.body.colors);
+            } catch (parseError) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid colors format"
+                });
+            }
+        }
+
         const product = await Product.create(req.body);
 
         return res.status(201).json({

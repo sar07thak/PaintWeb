@@ -49,14 +49,26 @@ const productSchema = new Schema({
         }
     },
 
-    // Variants for different sizes/weights
+    // Variants for different sizes/weights (can include color for paints)
     variants: [
         {
+            color: {
+                name: {
+                    type: String,
+                    trim: true
+                    // Example: "Dark Red", "Ocean Blue"
+                },
+                hex: {
+                    type: String,
+                    trim: true
+                    // Example: "#8B0000", "#0077BE"
+                }
+            },
             size: {
                 type: String,
                 required: [true, "Please enter variant size/weight"],
                 trim: true
-                // Examples: "50gm", "100gm", "200gm", "500gm", "1L", "5L", "10L"
+                // Examples: "500gm", "1L", "4L", "10L", "20L"
             },
             price: {
                 type: Number,
@@ -69,17 +81,6 @@ const productSchema = new Schema({
                 maxLength: [5, "Stock cannot exceed 5 digits"],
                 default: 0
             },
-            // Optional: variant-specific images
-            images: [
-                {
-                    public_id: {
-                        type: String,
-                    },
-                    url: {
-                        type: String,
-                    }
-                }
-            ],
             isAvailable: {
                 type: Boolean,
                 default: true

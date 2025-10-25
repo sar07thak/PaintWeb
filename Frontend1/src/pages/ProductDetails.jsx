@@ -20,6 +20,7 @@ const ProductDetails = () => {
     const [selectedImage, setSelectedImage] = useState("");
     const [isInWishlist, setIsInWishlist] = useState(false);
     const [selectedVariant, setSelectedVariant] = useState(null);
+    const [selectedColor, setSelectedColor] = useState(null);
     const navigate = useNavigate();
 
     // --- All your existing useEffects and helper functions ---
@@ -29,18 +30,70 @@ const ProductDetails = () => {
         }
     }, [dispatch, id]);
 
+    // Get unique colors from variants
+    const getUniqueColors = () => {
+        if (!product?.variants || product.variants.length === 0) return [];
+
+        const uniqueColors = [];
+        const seenHex = new Set();
+
+        product.variants.forEach(variant => {
+            if (variant.color && variant.color.hex && !seenHex.has(variant.color.hex)) {
+                seenHex.add(variant.color.hex);
+                uniqueColors.push(variant.color);
+            }
+        });
+
+        return uniqueColors;
+    };
+
+    // Get available sizes for the selected color
+    const getAvailableSizesForColor = (color) => {
+        if (!color || !product?.variants) return [];
+
+        return product.variants
+            .filter(v => v.color && v.color.hex === color.hex)
+            .map(v => ({ size: v.size, variant: v }));
+    };
+
     useEffect(() => {
         if (product?.image?.length > 0) {
             setSelectedImage(product.image[0].url);
         }
-        // Auto-select first available variant
-        if (product?.variants && product.variants.length > 0) {
-            const firstAvailable = product.variants.find(v => v.isAvailable && v.stock > 0);
-            setSelectedVariant(firstAvailable || product.variants[0]);
+
+        // Auto-select first color if product has colors in variants
+        const uniqueColors = getUniqueColors();
+        if (uniqueColors.length > 0) {
+            setSelectedColor(uniqueColors[0]);
+            // Auto-select first available size for that color
+            const sizesForColor = getAvailableSizesForColor(uniqueColors[0]);
+            if (sizesForColor.length > 0) {
+                const firstAvailable = sizesForColor.find(s => s.variant.isAvailable && s.variant.stock > 0);
+                setSelectedVariant(firstAvailable ? firstAvailable.variant : sizesForColor[0].variant);
+            }
         } else {
-            setSelectedVariant(null);
+            // No colors, just select first variant
+            if (product?.variants && product.variants.length > 0) {
+                const firstAvailable = product.variants.find(v => v.isAvailable && v.stock > 0);
+                setSelectedVariant(firstAvailable || product.variants[0]);
+            } else {
+                setSelectedVariant(null);
+            }
+            setSelectedColor(null);
         }
     }, [product]);
+
+    // Handle color selection
+    const handleColorSelect = (color) => {
+        setSelectedColor(color);
+        // Auto-select first available size for the new color
+        const sizesForColor = getAvailableSizesForColor(color);
+        if (sizesForColor.length > 0) {
+            const firstAvailable = sizesForColor.find(s => s.variant.isAvailable && s.variant.stock > 0);
+            setSelectedVariant(firstAvailable ? firstAvailable.variant : sizesForColor[0].variant);
+        }
+        setQuantity(1); // Reset quantity when changing color
+    };
 
     // Check if product is in wishlist
     useEffect(() => {
@@ -197,33 +250,86 @@ const ProductDetails = () => {
                                 )}
                                 <p className="text-gray-600 mt-2 text-sm leading-relaxed">{product?.description}</p>
 
-                                {/* Variant Selection */}
-                                {product?.variants && product.variants.length > 0 && (
+                                {/* Color Selection */}
+                                {getUniqueColors().length > 0 && (
                                     <div className="mt-4">
-                                        <h3 className="text-sm font-semibold text-gray-700 mb-2">Select Size:</h3>
-                                        <div className="flex flex-wrap gap-2">
-                                            {product.variants.map((variant) => (
+                                        <h3 className="text-sm font-semibold text-gray-700 mb-2">Available Colors:</h3>
+                                        <div className="flex flex-wrap gap-3">
+                                            {getUniqueColors().map((color, index) => (
                                                 <button
-                                                    key={variant._id}
-                                                    onClick={() => handleVariantSelect(variant)}
-                                                    disabled={!variant.isAvailable || variant.stock === 0}
-                                                    className={`px-4 py-2 rounded-lg border-2 transition-all font-medium text-sm ${
-                                                        selectedVariant?._id === variant._id
-                                                            ? 'border-blue-600 bg-blue-50 text-blue-700'
-                                                            : variant.isAvailable && variant.stock > 0
-                                                            ? 'border-gray-300 hover:border-blue-400 text-gray-700'
-                                                            : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
+                                                    key={index}
+                                                    onClick={() => handleColorSelect(color)}
+                                                    className={`relative group transition-all ${
+                                                        selectedColor?.hex === color.hex
+                                                            ? 'ring-2 ring-blue-600 ring-offset-2'
+                                                            : 'hover:scale-105'
                                                     }`}
+                                                    title={color.name}
                                                 >
                                                     <div className="flex flex-col items-center">
-                                                        <span>{variant.size}</span>
-                                                        <span className="text-xs mt-0.5">₹{variant.price}</span>
+                                                        <div
+                                                            className="w-12 h-12 rounded-full border-2 border-gray-300 shadow-sm"
+                                                            style={{ backgroundColor: color.hex }}
+                                                        ></div>
+                                                        <span className="text-xs mt-1 text-gray-700 font-medium max-w-[60px] truncate">
+                                                            {color.name}
+                                                        </span>
                                                     </div>
                                                 </button>
                                             ))}
                                         </div>
+                                        {selectedColor && (
+                                            <div className="mt-2 p-2 bg-blue-50 rounded-lg inline-block">
+                                                <span className="text-xs text-gray-600">Selected Color: </span>
+                                                <span className="text-xs font-semibold text-blue-700">{selectedColor.name}</span>
+                                            </div>
+                                        )}
                                     </div>
                                 )}
+
+                                {/* Size/Variant Selection */}
+                                {(() => {
+                                    // If a color is selected, show only sizes for that color
+                                    const variantsToShow = selectedColor
+                                        ? getAvailableSizesForColor(selectedColor)
+                                        : product?.variants && product.variants.length > 0
+                                            ? product.variants.map(v => ({ size: v.size, variant: v }))
+                                            : [];
+
+                                    return variantsToShow.length > 0 && (
+                                        <div className="mt-4">
+                                            <h3 className="text-sm font-semibold text-gray-700 mb-2">
+                                                {selectedColor ? `Sizes for ${selectedColor.name}:` : 'Select Size:'}
+                                            </h3>
+                                            <div className="flex flex-wrap gap-2">
+                                                {variantsToShow.map(({ size, variant }) => (
+                                                    <button
+                                                        key={variant._id}
+                                                        onClick={() => handleVariantSelect(variant)}
+                                                        disabled={!variant.isAvailable || variant.stock === 0}
+                                                        className={`px-4 py-2 rounded-lg border-2 transition-all font-medium text-sm ${
+                                                            selectedVariant?._id === variant._id
+                                                                ? 'border-blue-600 bg-blue-50 text-blue-700'
+                                                                : variant.isAvailable && variant.stock > 0
+                                                                ? 'border-gray-300 hover:border-blue-400 text-gray-700'
+                                                                : 'border-gray-200 bg-gray-100 text-gray-400 cursor-not-allowed'
+                                                        }`}
+                                                    >
+                                                        <div className="flex flex-col items-center">
+                                                            <span>{size}</span>
+                                                            <span className="text-xs mt-0.5">₹{variant.price}</span>
+                                                            {variant.stock > 0 && variant.stock <= 5 && (
+                                                                <span className="text-[10px] text-orange-600 mt-0.5">
+                                                                    Only {variant.stock} left
+                                                                </span>
+                                                            )}
+                                                        </div>
+                                                    </button>
+                                                ))}
+                                            </div>
+                                        </div>
+                                    );
+                                })()}
 
                                 <div className="flex items-baseline gap-3 mt-4">
                                     <p className="text-3xl font-bold text-gray-900">₹{getCurrentPrice()}</p>

@@ -38,6 +38,7 @@ const Product = ({ product }) => {
     return product.stock > 0;
   };
 
+
   const handleAddToCart = (e) => {
     e.preventDefault();
     e.stopPropagation();

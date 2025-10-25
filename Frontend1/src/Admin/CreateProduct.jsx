@@ -56,7 +56,13 @@ const CreateProduct =() => {
 
     // Variant management functions
     const addVariant = () => {
-        setVariants([...variants, { size: '', price: '', stock: '', isAvailable: true }]);
+        const newVariant = { size: '', price: '', stock: '', isAvailable: true };
+        // Add color fields for Paint/Enamel products
+        if (category === 'Paints' || category === 'Enamel') {
+            newVariant.colorName = '';
+            newVariant.colorHex = '#FFFFFF';
+        }
+        setVariants([...variants, newVariant]);
     };
 
     const removeVariant = (index) => {
@@ -68,6 +74,7 @@ const CreateProduct =() => {
         newVariants[index][field] = value;
         setVariants(newVariants);
     };
+
 
     const handleSubmit = (e) => {
         e.preventDefault();
@@ -84,12 +91,24 @@ const CreateProduct =() => {
         // If using variants, send variants data; otherwise, use base price/stock
         if (useVariants && variants.length > 0) {
             // Clean variants data
-            const cleanedVariants = variants.map(variant => ({
-                size: variant.size.trim(),
-                price: parseFloat(variant.price),
-                stock: parseInt(variant.stock),
-                isAvailable: variant.isAvailable
-            }));
+            const cleanedVariants = variants.map(variant => {
+                const variantData = {
+                    size: variant.size.trim(),
+                    price: parseFloat(variant.price),
+                    stock: parseInt(variant.stock),
+                    isAvailable: variant.isAvailable
+                };
+
+                // Include color if product is Paint/Enamel and color is provided
+                if ((category === 'Paints' || category === 'Enamel') && variant.colorName && variant.colorHex) {
+                    variantData.color = {
+                        name: variant.colorName.trim(),
+                        hex: variant.colorHex.trim()
+                    };
+                }
+
+                return variantData;
+            });
 
             myForm.set("variants", JSON.stringify(cleanedVariants));
             // Set base price to minimum variant price for display
@@ -255,12 +274,50 @@ const CreateProduct =() => {
                                                             </button>
                                                         )}
                                                     </div>
+
+                                                    {/* Color fields for Paint/Enamel products */}
+                                                    {(category === 'Paints' || category === 'Enamel') && (
+                                                        <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
+                                                            <div className="md:col-span-2">
+                                                                <label className="block text-xs font-medium text-gray-700 mb-1">Color Name *</label>
+                                                                <input
+                                                                    type="text"
+                                                                    placeholder="e.g., Dark Red, Ocean Blue"
+                                                                    value={variant.colorName || ''}
+                                                                    onChange={(e) => updateVariant(index, 'colorName', e.target.value)}
+                                                                    className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 text-sm"
+                                                                    required
+                                                                />
+                                                            </div>
+                                                            <div>
+                                                                <label className="block text-xs font-medium text-gray-700 mb-1">Color *</label>
+                                                                <div className="flex gap-2 items-center">
+                                                                    <input
+                                                                        type="color"
+                                                                        value={variant.colorHex || '#FFFFFF'}
+                                                                        onChange={(e) => updateVariant(index, 'colorHex', e.target.value)}
+                                                                        className="w-12 h-10 border border-gray-300 rounded cursor-pointer"
+                                                                        required
+                                                                    />
+                                                                    <input
+                                                                        type="text"
+                                                                        value={variant.colorHex || '#FFFFFF'}
+                                                                        onChange={(e) => updateVariant(index, 'colorHex', e.target.value)}
+                                                                        className="flex-1 px-2 py-2 border border-gray-300 rounded-lg text-xs"
+                                                                        pattern="^#[0-9A-Fa-f]{6}$"
+                                                                        placeholder="#FFFFFF"
+                                                                    />
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                    )}
+
                                                     <div className="grid grid-cols-1 md:grid-cols-3 gap-3">
                                                         <div>
                                                             <label className="block text-xs font-medium text-gray-700 mb-1">Size/Weight *</label>
                                                             <input
                                                                 type="text"
-                                                                placeholder="e.g., 1L, 500ml, 5kg"
+                                                                placeholder="e.g., 1L, 500gm, 5kg"
                                                                 value={variant.size}
                                                                 onChange={(e) => updateVariant(index, 'size', e.target.value)}
                                                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
@@ -357,6 +414,7 @@ const CreateProduct =() => {
                                             }
                                         </select>
                                     </div>
+
 
                                     {/* Description */}
                                     <div className="md:col-span-2">
