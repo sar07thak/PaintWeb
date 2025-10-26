@@ -37,7 +37,6 @@ const productSchema = new Schema({
                 required: true
             }
         }
-
     ],
 
     category: {
@@ -49,7 +48,6 @@ const productSchema = new Schema({
         }
     },
 
-    // Variants for different sizes/weights (can include color for paints)
     variants: [
         {
             color: {
