@@ -14,9 +14,25 @@ const ProductList = () => {
     console.log(products);
 
     const dispatch = useDispatch();
+
+    // Fetch products on mount and when returning to page
     useEffect(() => {
         dispatch(fetchAdminProducts());
     }, [dispatch])
+
+    // Auto-refresh when page becomes visible (when navigating back)
+    useEffect(() => {
+        const handleVisibilityChange = () => {
+            if (!document.hidden) {
+                dispatch(fetchAdminProducts());
+            }
+        };
+
+        document.addEventListener('visibilitychange', handleVisibilityChange);
+        return () => {
+            document.removeEventListener('visibilitychange', handleVisibilityChange);
+        };
+    }, [dispatch]);
 
     useEffect(() => {
         if (error) {
@@ -114,8 +130,8 @@ const ProductList = () => {
                                         </svg>
                                         Add Product
                                     </Link>
-                                    <Link 
-                                        to="/admin/dashboard" 
+                                    <Link
+                                        to="/admin/dashboard"
                                         className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition flex items-center"
                                     >
                                         <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
@@ -170,7 +186,7 @@ const ProductList = () => {
                                                     <td className="px-6 py-4 text-sm text-gray-800 font-medium max-w-xs truncate" title={product.name}>
                                                         {product.name}
                                                     </td>
-                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">₹{product.price}/-</td>
+                                                    <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">₹{product.price?.toFixed(1)}</td>
                                                     <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">
                                                         <span className="px-2 inline-flex text-xs leading-5 font-semibold rounded-full bg-blue-100 text-blue-800">
                                                             {product.category}

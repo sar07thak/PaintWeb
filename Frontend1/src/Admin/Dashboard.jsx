@@ -26,6 +26,16 @@ const Dashboard = () => {
     const inStock = products.filter((product) => product.stock > 0).length;
     const totalReviews = products.reduce((acc, product) => acc + (product.numofReviews || 0), 0);
 
+    // Format price to 1 decimal place
+    const formatPrice = (price) => {
+        return Number(price || 0).toFixed(1);
+    };
+
+    // Format large numbers with commas
+    const formatNumber = (num) => {
+        return num.toString().replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    };
+
     // Function to check if the current path matches a specific route
     const isActive = (path) => location.pathname === path;
 
@@ -146,111 +156,123 @@ const Dashboard = () => {
                     </div>
                     
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4 sm:gap-6 mb-6 sm:mb-8">
+                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
                         {/* Total Products */}
-                        <div className="bg-gradient-to-r from-blue-500 to-blue-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">Total Products</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">{totalproduct}</h3>
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Products</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">{formatNumber(totalproduct)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">All inventory items</p>
                                 </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FaBox className="text-2xl sm:text-3xl text-blue-600" />
+                                <div className="bg-gradient-to-br from-blue-500 to-blue-600 p-4 rounded-2xl shadow-lg">
+                                    <FaBox className="text-3xl text-white" />
                                 </div>
                             </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/getallproduct" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    View details <span className="ml-1">→</span>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/getallproduct" className="text-sm font-semibold text-blue-600 hover:text-blue-700 inline-flex items-center group">
+                                    View all products
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
                         </div>
 
                         {/* Total Orders */}
-                        <div className="bg-gradient-to-r from-green-500 to-green-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">Total Orders</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">{totalorders}</h3>
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Orders</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">{formatNumber(totalorders)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">All time orders</p>
                                 </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FiShoppingCart className="text-2xl sm:text-3xl text-green-600" />
-                                </div>
-                            </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/orders" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    View details <span className="ml-1">→</span>
-                                </Link>
-                            </div>
-                        </div>
-
-                        {/* Total Reviews */}
-                        <div className="bg-gradient-to-r from-yellow-500 to-yellow-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">Total Reviews</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">{totalReviews}</h3>
-                                </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FaStar className="text-2xl sm:text-3xl text-yellow-600" />
+                                <div className="bg-gradient-to-br from-green-500 to-green-600 p-4 rounded-2xl shadow-lg">
+                                    <FiShoppingCart className="text-3xl text-white" />
                                 </div>
                             </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/review" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    View details <span className="ml-1">→</span>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/orders" className="text-sm font-semibold text-green-600 hover:text-green-700 inline-flex items-center group">
+                                    View all orders
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
                         </div>
 
                         {/* Total Revenue */}
-                        <div className="bg-gradient-to-r from-purple-500 to-purple-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">Total Revenue</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">₹{totalAmount}</h3>
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Revenue</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">₹{formatPrice(totalAmount)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">All time earnings</p>
                                 </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FaMoneyBillWave className="text-2xl sm:text-3xl text-purple-600" />
+                                <div className="bg-gradient-to-br from-purple-500 to-purple-600 p-4 rounded-2xl shadow-lg">
+                                    <FaMoneyBillWave className="text-3xl text-white" />
                                 </div>
                             </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/orders" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    View details <span className="ml-1">→</span>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/orders" className="text-sm font-semibold text-purple-600 hover:text-purple-700 inline-flex items-center group">
+                                    View revenue details
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
+                                </Link>
+                            </div>
+                        </div>
+
+                        {/* Total Reviews */}
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Reviews</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">{formatNumber(totalReviews)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">Customer feedback</p>
+                                </div>
+                                <div className="bg-gradient-to-br from-yellow-500 to-yellow-600 p-4 rounded-2xl shadow-lg">
+                                    <FaStar className="text-3xl text-white" />
+                                </div>
+                            </div>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/review" className="text-sm font-semibold text-yellow-600 hover:text-yellow-700 inline-flex items-center group">
+                                    Manage reviews
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
                         </div>
 
                         {/* Out of Stock */}
-                        <div className="bg-gradient-to-r from-red-500 to-red-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">Out of Stock</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">{outOfStock}</h3>
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Out of Stock</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">{formatNumber(outOfStock)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">Items need restock</p>
                                 </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FaExclamationCircle className="text-2xl sm:text-3xl text-red-600" />
+                                <div className="bg-gradient-to-br from-red-500 to-red-600 p-4 rounded-2xl shadow-lg">
+                                    <FaExclamationCircle className="text-3xl text-white" />
                                 </div>
                             </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/getallproduct" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    Manage inventory <span className="ml-1">→</span>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/getallproduct" className="text-sm font-semibold text-red-600 hover:text-red-700 inline-flex items-center group">
+                                    Manage inventory
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
                         </div>
 
                         {/* In Stock */}
-                        <div className="bg-gradient-to-r from-teal-500 to-teal-600 rounded-xl shadow-md hover:shadow-lg transition-shadow p-4 sm:p-6 text-white">
-                            <div className="flex items-center justify-between">
-                                <div>
-                                    <p className="text-xs sm:text-sm opacity-80">In Stock</p>
-                                    <h3 className="text-2xl sm:text-3xl font-bold mt-1">{inStock}</h3>
+                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                            <div className="flex items-center justify-between mb-4">
+                                <div className="flex-1">
+                                    <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">In Stock</p>
+                                    <h3 className="text-4xl font-bold text-gray-900 mt-2">{formatNumber(inStock)}</h3>
+                                    <p className="text-xs text-gray-400 mt-1">Available products</p>
                                 </div>
-                                <div className="bg-white p-3 sm:p-4 rounded-full flex items-center justify-center shadow-lg">
-                                    <FaCheckCircle className="text-2xl sm:text-3xl text-teal-600" />
+                                <div className="bg-gradient-to-br from-teal-500 to-teal-600 p-4 rounded-2xl shadow-lg">
+                                    <FaCheckCircle className="text-3xl text-white" />
                                 </div>
                             </div>
-                            <div className="mt-3 sm:mt-4">
-                                <Link to="/admin/getallproduct" className="text-xs sm:text-sm font-medium opacity-80 hover:opacity-100 inline-flex items-center">
-                                    View products <span className="ml-1">→</span>
+                            <div className="pt-4 border-t border-gray-100">
+                                <Link to="/admin/getallproduct" className="text-sm font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center group">
+                                    View stock items
+                                    <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
                         </div>

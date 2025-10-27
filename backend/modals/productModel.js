@@ -189,8 +189,11 @@ productSchema.pre('save', function(next) {
         if (prices.length > 0) {
             this.price = Math.min(...prices);
         }
-        // Calculate total stock from variants
-        this.stock = this.variants.reduce((total, variant) => total + (variant.stock || 0), 0);
+        // Calculate total stock from variants ONLY if not manually updated
+        // Check if this is a stock update (skip recalculation)
+        if (!this._skipStockRecalculation) {
+            this.stock = this.variants.reduce((total, variant) => total + (variant.stock || 0), 0);
+        }
     }
     next();
 });

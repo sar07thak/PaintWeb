@@ -22,12 +22,12 @@ const Product = ({ product }) => {
         const minPrice = Math.min(...prices);
         const maxPrice = Math.max(...prices);
         if (minPrice === maxPrice) {
-          return `₹${minPrice}`;
+          return `₹${minPrice.toFixed(1)}`;
         }
-        return `₹${minPrice} - ₹${maxPrice}`;
+        return `₹${minPrice.toFixed(1)} - ₹${maxPrice.toFixed(1)}`;
       }
     }
-    return `₹${product.price}`;
+    return `₹${Number(product.price).toFixed(1)}`;
   };
 
   // Check if product has stock (considering variants)

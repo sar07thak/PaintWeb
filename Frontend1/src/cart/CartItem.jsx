@@ -11,6 +11,17 @@ const CartItems = ({ item }) => {
 
   const { cartItems, loading, error, message, success } = useSelector((state) => state.cart);
 
+  // Auto-update when quantity changes with debounce
+  useEffect(() => {
+    if (quantity !== item.quantity) {
+      const timeoutId = setTimeout(() => {
+        dispatch(addItemsToCart({ id: item.product_id, quantity: quantity }));
+      }, 500); // Wait 500ms after user stops clicking
+
+      return () => clearTimeout(timeoutId);
+    }
+  }, [quantity, item.quantity, item.product_id, dispatch]);
+
   const handleUpdate = () => {
     if (loading) return;
     if (quantity != item.quantity) {
@@ -91,55 +102,106 @@ const CartItems = ({ item }) => {
 
   return (
     <>
-      {/* ---  Cart Item --- */}
-      <div className="flex flex-col lg:flex-row items-start lg:items-center hover:bg-gray-100 -mx-4 sm:-mx-8 px-4 sm:px-6 py-5 border-b">
+      {/* Cart Item */}
+      <div className="flex flex-col lg:flex-row items-start lg:items-center hover:bg-gray-50 transition-colors px-6 py-5">
 
         {/* Product Details */}
         <div className="flex w-full lg:w-2/5 mb-4 lg:mb-0">
-          <div className="w-20 sm:w-24">
-            <img className="h-24" src={item.image} alt={item.name} />
+          <div className="flex-shrink-0">
+            <img
+              className="h-24 w-24 object-cover rounded-lg border-2 border-gray-200 shadow-sm"
+              src={item.image}
+              alt={item.name}
+            />
           </div>
           <div className="flex flex-col justify-between ml-4 flex-grow">
-            <span className="font-bold text-sm">{item.name}</span>
-            <span className="  text-black  text-xs">Quantity: {item.quantity}</span>
-            <span className="text-black text-xs">Price: ₹{item.price.toFixed(2)}</span>
+            <span className="font-semibold text-sm text-gray-900 line-clamp-2">{item.name}</span>
+            <div className="mt-2 space-y-1">
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-500">Price:</span>
+                <span className="text-sm font-bold text-indigo-600">₹{item.price.toFixed(1)}</span>
+              </div>
+              <div className="flex items-center gap-2">
+                <span className="text-xs text-gray-500">Stock:</span>
+                <span className={`text-xs font-semibold ${item.stock > 5 ? 'text-green-600' : 'text-orange-600'}`}>
+                  {item.stock > 0 ? `${item.stock} available` : 'Out of stock'}
+                </span>
+              </div>
+            </div>
           </div>
         </div>
+
         <div className="w-full lg:w-3/5 flex flex-col lg:flex-row lg:items-center">
 
-          <div className="flex lg:hidden text-xs uppercase text-gray-500 mb-2">
-            <h3 className="font-semibold w-1/3 text-center">Quantity</h3>
-            <h3 className="font-semibold w-1/3 text-center">Item Total</h3>
-            <h3 className="font-semibold w-1/3 text-center">Actions</h3>
+          <div className="flex lg:hidden text-xs uppercase text-gray-500 mb-2 font-semibold">
+            <h3 className="w-1/3 text-center">Quantity</h3>
+            <h3 className="w-1/3 text-center">Total</h3>
+            <h3 className="w-1/3 text-center">Remove</h3>
           </div>
 
           <div className="w-full flex items-center justify-between">
             {/* Quantity */}
             <div className="flex justify-center w-1/3 lg:w-1/3">
-              <button className="border rounded-md px-2 py-1 text-lg" onClick={decreaseQuantity}>-</button>
-              <input className="mx-2 border text-center w-12" type="text" value={quantity} readOnly />
-              <button className="border rounded-md px-2 py-1 text-lg" onClick={increaseQuantity}>+</button>
+              <div className="flex items-center border-2 border-gray-300 rounded-lg overflow-hidden">
+                <button
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-2 transition-colors disabled:opacity-50"
+                  onClick={decreaseQuantity}
+                  disabled={loading}
+                >
+                  -
+                </button>
+                <input
+                  className="w-12 text-center font-semibold text-gray-900 bg-white"
+                  type="text"
+                  value={quantity}
+                  readOnly
+                />
+                <button
+                  className="bg-gray-100 hover:bg-gray-200 text-gray-700 font-bold px-3 py-2 transition-colors disabled:opacity-50"
+                  onClick={increaseQuantity}
+                  disabled={loading}
+                >
+                  +
+                </button>
+              </div>
             </div>
 
             {/* Item Total */}
-            <span className="text-center w-1/3 lg:w-1/3 font-semibold text-sm">₹{(item.price * item.quantity).toFixed(2)}</span>
+            <div className="text-center w-1/3 lg:w-1/3">
+              <span className="text-lg font-bold text-gray-900">₹{(item.price * quantity).toFixed(1)}</span>
+              {quantity !== item.quantity && !loading && (
+                <div className="text-xs text-blue-600 font-semibold mt-1 flex items-center justify-center gap-1">
+                  <div className="animate-spin h-3 w-3 border-2 border-blue-600 border-t-transparent rounded-full"></div>
+                  Updating...
+                </div>
+              )}
+              {loading && (
+                <div className="text-xs text-green-600 font-semibold mt-1 flex items-center justify-center gap-1">
+                  <svg xmlns="http://www.w3.org/2000/svg" className="h-3 w-3" viewBox="0 0 20 20" fill="currentColor">
+                    <path fillRule="evenodd" d="M10 18a8 8 0 100-16 8 8 0 000 16zm3.707-9.293a1 1 0 00-1.414-1.414L9 10.586 7.707 9.293a1 1 0 00-1.414 1.414l2 2a1 1 0 001.414 0l4-4z" clipRule="evenodd" />
+                  </svg>
+                  Updated
+                </div>
+              )}
+            </div>
 
             {/* Actions */}
-            <div className="flex flex-col items-center space-y-2 w-1/3 lg:w-1/3">
-              <button className="font-semibold   disabled:cursor-not-allowed bg-gray-600 hover:bg-gray-700 text-white text-xs uppercase w-20 py-2 rounded"
-                disabled={loading || quantity === item.quantity} onClick={handleUpdate}>
-                Update
-              </button>
-              <button className="font-semibold bg-red-500 hover:bg-red-600
-               text-white text-xs uppercase w-20 py-2 rounded"
-                onClick={handleRemoveItem}>
+            <div className="flex justify-center items-center w-1/3 lg:w-1/3">
+              <button
+                className="font-semibold bg-red-500 hover:bg-red-600 text-white text-xs uppercase px-4 py-2.5 rounded-md shadow-sm hover:shadow-md transition-all disabled:opacity-50 flex items-center gap-1"
+                onClick={handleRemoveItem}
+                disabled={loading}
+              >
+                <svg xmlns="http://www.w3.org/2000/svg" className="h-4 w-4" viewBox="0 0 20 20" fill="currentColor">
+                  <path fillRule="evenodd" d="M9 2a1 1 0 00-.894.553L7.382 4H4a1 1 0 000 2v10a2 2 0 002 2h8a2 2 0 002-2V6a1 1 0 100-2h-3.382l-.724-1.447A1 1 0 0011 2H9zM7 8a1 1 0 012 0v6a1 1 0 11-2 0V8zm5-1a1 1 0 00-1 1v6a1 1 0 102 0V8a1 1 0 00-1-1z" clipRule="evenodd" />
+                </svg>
                 Remove
               </button>
             </div>
           </div>
         </div>
       </div>
-      {/* --- End Cart Item --- */}
+      {/* End Cart Item */}
 
       {/* Remove Confirmation Modal */}
       {showRemoveModal && (
