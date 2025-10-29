@@ -6,7 +6,12 @@
       "Bash(node scripts/fixVariantSkuIndex.js:*)",
       "Read(//c/Users/HP/Downloads/**)",
       "Bash(npm run dev:*)",
-      "WebSearch"
+      "WebSearch",
+      "Bash(timeout /t 3)",
+      "Bash(netstat:*)",
+      "Bash(findstr:*)",
+      "Bash(taskkill:*)",
+      "Bash(cmd //c \"taskkill /PID 12860 /F\")"
     ],
     "deny": [],
     "ask": []

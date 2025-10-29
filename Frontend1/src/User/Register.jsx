@@ -3,7 +3,8 @@ import { useDispatch, useSelector } from 'react-redux';
 import { Link, useNavigate } from 'react-router-dom'
 import { toast } from 'react-toastify';
 import { register, removeErrors, removeSuccess } from '../features/user/userSlice';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { Visibility, VisibilityOff, PersonAddOutlined, CloudUploadOutlined } from '@mui/icons-material';
+import theme from '../styles/theme';
 
 
 
@@ -84,112 +85,128 @@ const Register = () => {
 
 
     return (
-        <div className="min-h-screen flex items-center justify-center p-4 
-        bg-gradient-to-br from-indigo-100 via-blue-50 to-purple-100">
+        <div className={theme.layout.page}>
+            <div className="min-h-screen flex items-center justify-center p-4">
+                {/* Card container */}
+                <div className={`${theme.components.card.elevated} ${theme.spacing.responsive.md} w-full max-w-md`}>
 
-            {/* Card container */}
-            <div className="bg-gradient-to-br from-white via-gray-50 to-gray-100 
-            p-8 sm:p-10 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200">
+                    <form className="space-y-6" onSubmit={registerSubmit} encType="multipart/form-data">
+                        {/* Header with Icon */}
+                        <div className="text-center">
+                            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-full mb-4">
+                                <PersonAddOutlined className="text-white text-3xl" />
+                            </div>
+                            <h2 className={`${theme.typography.heading.h2} ${theme.gradients.textPrimary}`}>
+                                Create Account
+                            </h2>
+                            <p className="text-gray-600 mt-2">Join us today and start shopping</p>
+                        </div>
 
-                <form className="space-y-6" onSubmit={registerSubmit} encType="multipart/form-data">
+                        {/* Avatar Upload */}
+                        <div className="flex flex-col items-center gap-4">
+                            <div className="relative">
+                                <img
+                                    src={avatarPreview}
+                                    alt="Avatar Preview"
+                                    className="w-24 h-24 rounded-full object-cover border-4 border-indigo-100 shadow-md"
+                                />
+                                <div className="absolute bottom-0 right-0 bg-indigo-600 rounded-full p-2 shadow-md">
+                                    <CloudUploadOutlined className="text-white text-sm" />
+                                </div>
+                            </div>
+                            <label
+                                htmlFor="avatar-upload"
+                                className="cursor-pointer bg-white py-2 px-6 border-2 border-indigo-300 rounded-lg text-sm font-semibold text-indigo-600 hover:bg-indigo-50 transition-all"
+                            >
+                                Choose Profile Photo
+                            </label>
+                            <input
+                                id="avatar-upload"
+                                type="file"
+                                name="avatar"
+                                className='sr-only'
+                                accept='image/*'
+                                onChange={registerDataChange}
+                            />
+                        </div>
 
-                    <h2 className="text-4xl font-extrabold text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                        Sign Up
-                    </h2>
+                        {/* Username Input */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Full Name
+                            </label>
+                            <input
+                                type="text"
+                                placeholder='Enter your full name'
+                                name="name"
+                                className={theme.components.input.base}
+                                value={name}
+                                onChange={registerDataChange}
+                            />
+                        </div>
 
-                    {/* Username Input */}
-                    <div>
-                        <input
-                            type="text"
-                            placeholder='Username'
-                            name="name"
-                            className="rounded-md block w-full px-4 py-3 border border-gray-300 
-                        placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 
-                        focus:border-indigo-500 sm:text-sm"
-                            value={name}
-                            onChange={registerDataChange}
-                        />
-                    </div>
+                        {/* Email Input */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                placeholder='Enter your email'
+                                name="email"
+                                className={theme.components.input.base}
+                                value={email}
+                                onChange={registerDataChange}
+                            />
+                        </div>
 
-                    {/* Email Input */}
-                    <div>
-                        <input
-                            type="email"
-                            placeholder='Email'
-                            name="email"
-                            className="rounded-md block w-full px-4 py-3 border border-gray-300 
-                        placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 
-                        focus:border-indigo-500 sm:text-sm"
-                            value={email}
-                            onChange={registerDataChange}
-                        />
-                    </div>
+                        {/* Password Input */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Create a strong password"
+                                    name="password"
+                                    className={`${theme.components.input.base} pr-10`}
+                                    value={password}
+                                    onChange={registerDataChange}
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                                >
+                                    {showPassword ? <Visibility fontSize="small" /> : <VisibilityOff fontSize="small" />}
+                                </button>
+                            </div>
+                        </div>
 
-                    {/* Password Input */}
-                    <div className="relative">
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Password"
-                            name="password"
-                            className="rounded-md block w-full px-4 py-3 border border-gray-300 
-                        placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 
-                        focus:border-indigo-500 sm:text-sm pr-10"
-                            value={password}
-                            onChange={registerDataChange}
-                        />
-                        <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700"
-                        >
-                            {showPassword ? <Visibility /> : <VisibilityOff />}
-                        </button>
-                    </div>
-
-                    {/* Avatar Upload */}
-                    <div className="flex items-center space-x-4">
-                        <img
-                            src={avatarPreview}
-                            alt="Avatar Preview"
-                            className="w-16 h-16 rounded-full object-cover border border-gray-300 shadow-sm"
-                        />
-                        <label htmlFor="avatar-upload" className="cursor-pointer bg-white py-2 px-4 border border-gray-300 
-                        rounded-md shadow-sm text-sm font-medium text-gray-700 hover:bg-gray-50 focus:outline-none 
-                        focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500">
-                            Upload Photo
-                        </label>
-                        <input
-                            id="avatar-upload"
-                            type="file"
-                            name="avatar"
-                            className='sr-only'
-                            accept='image/*'
-                            onChange={registerDataChange}
-                        />
-                    </div>
-
-                    {/* Submit Button */}
-                    <div>
+                        {/* Submit Button */}
                         <button
                             type="submit"
                             disabled={loading}
-                            className={`group relative w-full flex justify-center py-3 px-4 border border-transparent 
-                            text-sm font-medium rounded-md text-white 
-                            focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500
-                            ${loading ? "bg-gray-400 cursor-not-allowed" : "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"}`}
+                            className={`w-full py-3 px-4 ${loading ? "bg-gray-400 cursor-not-allowed" : theme.components.button.primary}`}
                         >
-                            {loading ? "Creating... Account" : "Create Account"}
+                            {loading ? "Creating Account..." : "Create Account"}
                         </button>
-                    </div>
 
-                    {/* Sign In Link */}
-                    <p className='text-sm text-center text-gray-600'>
-                        Already have an account?{' '}
-                        <Link to="/login" className="font-medium text-indigo-600 hover:text-indigo-500">
-                            Sign in here
-                        </Link>
-                    </p>
-                </form>
+                        {/* Sign In Link */}
+                        <div className="text-center pt-4 border-t border-gray-200">
+                            <p className='text-sm text-gray-600'>
+                                Already have an account?{' '}
+                                <Link
+                                    to="/login"
+                                    className="font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+                                >
+                                    Sign In
+                                </Link>
+                            </p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     )

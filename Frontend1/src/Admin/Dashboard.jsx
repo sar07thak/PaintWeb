@@ -2,12 +2,11 @@ import React, { useEffect, useState } from "react";
 import Navbar from "../components/Navbar";
 import PageTitle from "../components/PageTitle";
 import { FaBox, FaShoppingCart, FaStar, FaRupeeSign, FaExclamationCircle, FaCheckCircle, FaShoppingBag, FaMoneyBillWave, FaBars, FaTimes } from "react-icons/fa";
-import { AiOutlineShoppingCart, AiFillShopping, AiFillStar, AiOutlineBarChart, AiFillWarning, AiFillCheckCircle } from "react-icons/ai";
-import { GiShoppingCart, GiConfirmed, GiCancel } from "react-icons/gi";
-import { FiPackage, FiShoppingBag, FiDollarSign, FiCheckCircle, FiAlertTriangle, FiBarChart2, FiShoppingCart } from "react-icons/fi";
+import { FiShoppingCart } from "react-icons/fi";
 import { Link, useLocation } from "react-router-dom";
 import { useDispatch, useSelector } from "react-redux";
 import { fetchAdminProducts, fetchOrders } from "../features/admin/adminSlice";
+import theme from "../styles/theme";
 
 const Dashboard = () => {
     const { products, orders, totalAmount } = useSelector((state) => state.admin);
@@ -48,7 +47,7 @@ const Dashboard = () => {
                 {/* Mobile Sidebar Toggle */}
                 <button
                     onClick={() => setSidebarOpen(!sidebarOpen)}
-                    className="lg:hidden fixed bottom-4 right-4 z-50 bg-gradient-to-r from-blue-600 to-indigo-600 text-white p-3 rounded-full shadow-lg hover:shadow-xl transition-all"
+                    className={`lg:hidden fixed bottom-4 right-4 z-50 ${theme.gradients.primary} text-white p-4 rounded-full ${theme.shadows.xl} hover:shadow-2xl transition-all`}
                 >
                     {sidebarOpen ? <FaTimes className="text-xl" /> : <FaBars className="text-xl" />}
                 </button>
@@ -68,11 +67,11 @@ const Dashboard = () => {
                     flex-shrink-0 shadow-xl transform transition-transform duration-300
                     ${sidebarOpen ? 'translate-x-0' : '-translate-x-full lg:translate-x-0'}
                 `}>
-                    <div className="p-4 sm:p-5 text-base sm:text-lg font-bold border-b border-gray-700 bg-gradient-to-r from-blue-600 to-indigo-600 flex items-center justify-between">
+                    <div className={`p-5 text-lg font-bold border-b border-gray-700 ${theme.gradients.primary} flex items-center justify-between`}>
                         <span>Admin Panel</span>
                         <button
                             onClick={() => setSidebarOpen(false)}
-                            className="lg:hidden text-white hover:bg-white/10 p-1 rounded"
+                            className="lg:hidden text-white hover:bg-white/10 p-2 rounded transition-colors"
                         >
                             <FaTimes />
                         </button>
@@ -85,7 +84,7 @@ const Dashboard = () => {
                                     <Link
                                         to="/admin/getallproduct"
                                         onClick={() => setSidebarOpen(false)}
-                                        className={`block py-2 px-3 rounded-lg transition text-sm ${isActive('/admin/getallproduct') ? 'bg-blue-600 text-white' : 'hover:bg-gray-700'}`}
+                                        className={`block py-2.5 px-4 rounded-lg ${theme.transitions.base} text-sm font-medium ${isActive('/admin/getallproduct') ? `${theme.gradients.primary} text-white ${theme.shadows.sm}` : 'hover:bg-gray-700'}`}
                                     >
                                         All Products
                                     </Link>
@@ -94,7 +93,7 @@ const Dashboard = () => {
                                     <Link
                                         to="/admin/createproduct"
                                         onClick={() => setSidebarOpen(false)}
-                                        className={`block py-2 px-3 rounded-lg transition text-sm ${isActive('/admin/createproduct') ? 'bg-blue-600 text-white' : 'hover:bg-gray-700'}`}
+                                        className={`block py-2.5 px-4 rounded-lg ${theme.transitions.base} text-sm font-medium ${isActive('/admin/createproduct') ? `${theme.gradients.primary} text-white ${theme.shadows.sm}` : 'hover:bg-gray-700'}`}
                                     >
                                         Create Product
                                     </Link>
@@ -109,7 +108,7 @@ const Dashboard = () => {
                                     <Link
                                         to="/admin/getallusers"
                                         onClick={() => setSidebarOpen(false)}
-                                        className={`block py-2 px-3 rounded-lg transition text-sm ${isActive('/admin/getallusers') ? 'bg-blue-600 text-white' : 'hover:bg-gray-700'}`}
+                                        className={`block py-2.5 px-4 rounded-lg ${theme.transitions.base} text-sm font-medium ${isActive('/admin/getallusers') ? `${theme.gradients.primary} text-white ${theme.shadows.sm}` : 'hover:bg-gray-700'}`}
                                     >
                                         All Users
                                     </Link>
@@ -124,7 +123,7 @@ const Dashboard = () => {
                                     <Link
                                         to="/admin/orders"
                                         onClick={() => setSidebarOpen(false)}
-                                        className={`block py-2 px-3 rounded-lg transition text-sm ${isActive('/admin/orders') ? 'bg-blue-600 text-white' : 'hover:bg-gray-700'}`}
+                                        className={`block py-2.5 px-4 rounded-lg ${theme.transitions.base} text-sm font-medium ${isActive('/admin/orders') ? `${theme.gradients.primary} text-white ${theme.shadows.sm}` : 'hover:bg-gray-700'}`}
                                     >
                                         All Orders
                                     </Link>
@@ -139,7 +138,7 @@ const Dashboard = () => {
                                     <Link
                                         to="/admin/review"
                                         onClick={() => setSidebarOpen(false)}
-                                        className={`block py-2 px-3 rounded-lg transition text-sm ${isActive('/admin/review') ? 'bg-blue-600 text-white' : 'hover:bg-gray-700'}`}
+                                        className={`block py-2.5 px-4 rounded-lg ${theme.transitions.base} text-sm font-medium ${isActive('/admin/review') ? `${theme.gradients.primary} text-white ${theme.shadows.sm}` : 'hover:bg-gray-700'}`}
                                     >
                                         All Reviews
                                     </Link>
@@ -150,15 +149,15 @@ const Dashboard = () => {
                 </div>
 
                 <main className="flex-1 p-4 sm:p-6 lg:p-8 w-full lg:w-auto">
-                    <div className="mb-6 sm:mb-8">
-                        <h1 className="text-xl sm:text-2xl font-bold text-gray-900">Dashboard Overview</h1>
-                        <p className="text-sm text-gray-600 mt-1">Welcome to your admin dashboard</p>
+                    <div className="mb-8">
+                        <h1 className={`${theme.typography.heading.h2} text-gray-900`}>Dashboard Overview</h1>
+                        <p className="text-gray-600 mt-2">Welcome to your admin dashboard</p>
                     </div>
-                    
+
                     {/* Stats Grid */}
-                    <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6 mb-8">
+                    <div className={`${theme.grid.stats} mb-8`}>
                         {/* Total Products */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Products</p>
@@ -178,7 +177,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* Total Orders */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Orders</p>
@@ -198,7 +197,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* Total Revenue */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Revenue</p>
@@ -218,7 +217,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* Total Reviews */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Total Reviews</p>
@@ -238,7 +237,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* Out of Stock */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">Out of Stock</p>
@@ -258,7 +257,7 @@ const Dashboard = () => {
                         </div>
 
                         {/* In Stock */}
-                        <div className="bg-white rounded-xl shadow-lg hover:shadow-xl transition-all duration-300 transform hover:-translate-y-1 p-6 border border-gray-100">
+                        <div className={theme.components.card.elevated + " p-6"}>
                             <div className="flex items-center justify-between mb-4">
                                 <div className="flex-1">
                                     <p className="text-sm font-medium text-gray-500 uppercase tracking-wide">In Stock</p>

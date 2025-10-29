@@ -22,6 +22,7 @@ import { getAllMyOrders } from '../features/order/orderSlice';
 import { removeErrors } from '../features/user/userSlice';
 import Loader from '../components/loader';
 import { toast } from 'react-toastify';
+import theme from '../styles/theme';
 
 
 
@@ -84,18 +85,23 @@ const MyOrders = () => {
 
             {
                 loading ? (<Loader />) : orders.length > 0 ? (
-                    <div className="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-                        <div className="max-w-7xl mx-auto">
+                    <div className={`${theme.layout.page} py-8`}>
+                        <div className={theme.layout.container}>
 
                             {/* Page Header */}
-                            <div className="mb-8">
-                                <div className="flex items-center gap-3 mb-2">
-                                    <ShoppingBag className="w-8 h-8 text-indigo-600" />
-                                    <h1 className="text-3xl font-bold text-gray-900">My Orders</h1>
+                            <div className={theme.components.pageHeader}>
+                                <div className="flex items-center gap-3 mb-3">
+                                    <div className="p-3 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-xl">
+                                        <ShoppingBag className="w-7 h-7 text-white" />
+                                    </div>
+                                    <div>
+                                        <h1 className={theme.typography.heading.h2 + " text-gray-900"}>My Orders</h1>
+                                        <p className="text-gray-600 text-sm mt-1">View and track all your orders</p>
+                                    </div>
                                 </div>
-                                <p className="text-gray-600">View and track all your orders in one place</p>
-                                <div className="mt-2 text-sm text-gray-500">
-                                    Total Orders: <span className="font-semibold text-indigo-600">{orders.length}</span>
+                                <div className={`${theme.components.badge.primary} inline-flex items-center gap-2`}>
+                                    <Receipt className="w-4 h-4" />
+                                    Total Orders: <span className="font-bold">{orders.length}</span>
                                 </div>
                             </div>
 
@@ -109,10 +115,10 @@ const MyOrders = () => {
                                     return (
                                         <div
                                             key={order._id}
-                                            className="bg-white rounded-lg shadow-md hover:shadow-lg transition-all duration-300 overflow-hidden border border-gray-200"
+                                            className={`${theme.components.card.elevated} overflow-hidden`}
                                         >
                                             {/* Order Header */}
-                                            <div className="bg-gradient-to-r from-indigo-600 to-blue-600 px-4 py-2.5">
+                                            <div className={`${theme.gradients.primary} px-4 py-3`}>
                                                 <div className="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2">
                                                     <div className="flex items-center gap-2">
                                                         <Receipt className="w-4 h-4 text-white" />
@@ -188,10 +194,10 @@ const MyOrders = () => {
                                                     {/* View Details Button */}
                                                     <Link
                                                         to={`/order/${order._id}`}
-                                                        className="flex-shrink-0 inline-flex items-center gap-1.5 bg-gradient-to-r from-indigo-600 to-blue-600 text-white px-4 py-2 rounded-md text-sm font-semibold hover:from-indigo-700 hover:to-blue-700 transition-all shadow-sm hover:shadow-md group"
+                                                        className={`flex-shrink-0 inline-flex items-center gap-2 ${theme.components.button.primary} px-5 py-2.5 text-sm group`}
                                                     >
                                                         View Details
-                                                        <ArrowForward className="w-3.5 h-3.5 group-hover:translate-x-1 transition-transform" />
+                                                        <ArrowForward className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
                                                     </Link>
                                                 </div>
                                             </div>
@@ -204,18 +210,20 @@ const MyOrders = () => {
                     </div>
                 ) : (
                     <>
-                        <div className="flex flex-col items-center justify-center text-center py-20 px-4 min-h-screen bg-gradient-to-br from-gray-50 to-gray-100">
-                            <div className="bg-white rounded-2xl shadow-xl p-12 max-w-md">
-                                <div className="bg-gray-100 w-24 h-24 rounded-full flex items-center justify-center mx-auto mb-6">
-                                    <ShoppingBag className="w-12 h-12 text-gray-400" />
+                        <div className={`${theme.layout.page} flex items-center justify-center px-4 py-20`}>
+                            <div className={`${theme.components.card.elevated} ${theme.spacing.responsive.lg} max-w-lg text-center`}>
+                                <div className="bg-gradient-to-br from-indigo-100 to-blue-100 w-28 h-28 rounded-full flex items-center justify-center mx-auto mb-6">
+                                    <ShoppingBag className="w-14 h-14 text-indigo-600" />
                                 </div>
-                                <h2 className="text-2xl font-bold text-gray-800 mb-3">No Orders Yet</h2>
-                                <p className="text-gray-500 mb-8">
+                                <h2 className={`${theme.typography.heading.h2} ${theme.gradients.textPrimary} mb-4`}>
+                                    No Orders Yet
+                                </h2>
+                                <p className="text-gray-600 mb-8 text-base">
                                     You haven't placed any orders with us yet. Start shopping to see your orders here!
                                 </p>
                                 <Link
                                     to="/products"
-                                    className="inline-flex items-center gap-2 bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-semibold py-3 px-8 rounded-lg hover:from-indigo-700 hover:to-blue-700 transition-all shadow-md hover:shadow-lg"
+                                    className={`inline-flex items-center gap-2 ${theme.components.button.primary} py-3 px-8 text-base`}
                                 >
                                     <ShoppingBag className="w-5 h-5" />
                                     Start Shopping

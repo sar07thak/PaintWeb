@@ -104,8 +104,6 @@ export const updatePassword = createAsyncThunk("user/updatePassword", async (use
 })
 //forgot password
 export const forgotPassword = createAsyncThunk("user/forgotPassword", async ({ email }, { rejectWithValue }) => {
-    console.log(email);
-
     try {
         const { data } = await axios.post("/api/v1/requestresetpassword", { email }, { headers: { "Content-Type": "application/json" } });
         return data;
@@ -120,11 +118,9 @@ export const forgotPassword = createAsyncThunk("user/forgotPassword", async ({ e
 //reset password
 export const resetPassword = createAsyncThunk("user/resetPassword", async ({ token, userData }, { rejectWithValue }) => {
     try {
-        console.log(token.userData);
         const { data } = await axios.post(`/api/v1/reset/${token}`, userData, { headers: { "Content-Type": "application/json" } });
         return data;
     } catch (error) {
-        console.error("Reset password error:", error.response?.data || error.message);
         return rejectWithValue(error.response?.data || "Failed to reset password. Try again")
 
     }

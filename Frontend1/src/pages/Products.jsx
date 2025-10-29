@@ -11,7 +11,8 @@ import Pagination from '@mui/material/Pagination';
 import Stack from '@mui/material/Stack';
 import Loader from '../components/loader';
 import Product from '../components/Product'
-import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Opacity, Foundation, Layers, RollerShades, Crop } from '@mui/icons-material';
+import { AutoFixHigh, Brush, FormatPaint, DesignServices, Texture, Wallpaper, Opacity, Foundation, Layers, RollerShades, Crop, FilterListOutlined } from '@mui/icons-material';
+import theme from '../styles/theme';
 
 const Products = () => {
     const { loading, error, products, limit, productCount } = useSelector((state) => state.product);
@@ -122,33 +123,36 @@ const Products = () => {
             <PageTitle title="All Products" />
             <Navbar />
             
-            {/* Modern Categories section */}
-            <div className="bg-gradient-to-b from-gray-50 to-white py-4 shadow-sm">
-                <div className="max-w-7xl mx-auto px-4">
-                    <div className="flex items-center justify-between mb-3">
-                        <h2 className="text-lg font-semibold text-gray-800">Filter by Category</h2>
+            {/* Categories Section */}
+            <div className="bg-gradient-to-b from-gray-50 to-white py-6 shadow-sm border-b border-gray-200">
+                <div className={theme.layout.container}>
+                    <div className="flex items-center justify-between mb-4">
+                        <div className="flex items-center gap-2">
+                            <FilterListOutlined className="text-indigo-600" />
+                            <h2 className="text-lg font-bold text-gray-900">Filter by Category</h2>
+                        </div>
                         {category && (
                             <button
                                 onClick={handleClearCategory}
-                                className="text-sm px-4 py-1.5 bg-red-50 text-red-600 rounded-full hover:bg-red-100 transition-colors font-medium"
+                                className={`text-sm px-4 py-2 ${theme.components.badge.error} hover:bg-red-200 transition-colors`}
                             >
                                 Clear Filter
                             </button>
                         )}
                     </div>
-                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-2 sm:gap-3">
+                    <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-4 lg:grid-cols-5 xl:grid-cols-6 gap-3">
                         {categories.map((categoryItem) => (
                             <button
                                 key={categoryItem.name}
-                                className={`flex items-center justify-center gap-2 px-3 py-2 rounded-full transition-all duration-200 ${
+                                className={`flex items-center justify-center gap-2 px-4 py-3 rounded-lg ${theme.transitions.base} ${
                                     categoryItem.name === searchParams.get("category")
-                                        ? 'bg-gradient-to-r from-blue-600 to-indigo-600 text-white shadow-md'
-                                        : 'bg-white text-gray-700 border border-gray-200 hover:border-blue-300 hover:shadow-sm'
+                                        ? `${theme.gradients.primary} text-white ${theme.shadows.md}`
+                                        : `${theme.components.card.flat}`
                                 }`}
                                 onClick={() => handleCategoryClick(categoryItem.name)}
                             >
-                                <span className="text-lg">{categoryItem.icon}</span>
-                                <span className="text-xs font-medium whitespace-nowrap">
+                                <span className="text-xl">{categoryItem.icon}</span>
+                                <span className="text-xs font-semibold whitespace-nowrap">
                                     {categoryItem.name}
                                 </span>
                             </button>
@@ -157,16 +161,19 @@ const Products = () => {
                 </div>
             </div>
 
-            <div className="max-w-7xl mx-auto px-4 py-6">
+            <div className={theme.layout.container + " py-8"}>
                 {/* Mobile filter toggle */}
-                <div className="lg:hidden mb-4">
+                <div className="lg:hidden mb-6">
                     <button
-                        className="w-full py-2.5 px-4 bg-white border border-gray-200 rounded-lg flex items-center justify-between shadow-sm hover:shadow-md transition-shadow"
+                        className={`w-full py-3 px-4 ${theme.components.card.flat} flex items-center justify-between`}
                         onClick={() => setShowFilters(!showFilters)}
                     >
-                        <span className="font-medium text-sm text-gray-700">Filters & Sort</span>
+                        <span className="font-semibold text-gray-800 flex items-center gap-2">
+                            <FilterListOutlined fontSize="small" />
+                            Filters & Sort
+                        </span>
                         <svg
-                            className={`w-4 h-4 transform transition-transform ${showFilters ? 'rotate-180' : ''}`}
+                            className={`w-5 h-5 transform ${theme.transitions.base} ${showFilters ? 'rotate-180' : ''}`}
                             fill="none"
                             stroke="currentColor"
                             viewBox="0 0 24 24"
@@ -176,27 +183,30 @@ const Products = () => {
                     </button>
                 </div>
 
-                <div className="flex flex-col lg:flex-row gap-5">
-                    {/* Compact Filters sidebar */}
-                    <div className={`${showFilters ? 'block' : 'hidden'} lg:block w-full lg:w-[220px] space-y-4`}>
-                        <div className="bg-white p-4 rounded-lg border border-gray-200 shadow-sm">
-                            <h3 className="text-gray-800 mb-3 text-sm font-bold uppercase tracking-wider">Sort by Price</h3>
+                <div className="flex flex-col lg:flex-row gap-6">
+                    {/* Filters sidebar */}
+                    <div className={`${showFilters ? 'block' : 'hidden'} lg:block w-full lg:w-[240px] space-y-4`}>
+                        <div className={`${theme.components.card.base} ${theme.spacing.md}`}>
+                            <h3 className="text-gray-900 mb-4 text-sm font-bold uppercase tracking-wider flex items-center gap-2">
+                                <FilterListOutlined fontSize="small" />
+                                Sort by Price
+                            </h3>
                             <div className="space-y-2">
                                 <button
-                                    className={`w-full text-left text-sm px-3 py-2 rounded-md transition-all ${
+                                    className={`w-full text-left text-sm px-4 py-2.5 rounded-lg ${theme.transitions.base} ${
                                         priceSort === 'lowprice'
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                                            ? `${theme.gradients.primary} text-white ${theme.shadows.sm}`
+                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200'
                                     }`}
                                     onClick={() => handlePriceSort('lowprice')}
                                 >
                                     Low to High
                                 </button>
                                 <button
-                                    className={`w-full text-left text-sm px-3 py-2 rounded-md transition-all ${
+                                    className={`w-full text-left text-sm px-4 py-2.5 rounded-lg ${theme.transitions.base} ${
                                         priceSort === 'highprice'
-                                            ? 'bg-blue-600 text-white'
-                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700'
+                                            ? `${theme.gradients.primary} text-white ${theme.shadows.sm}`
+                                            : 'bg-gray-50 hover:bg-gray-100 text-gray-700 border border-gray-200'
                                     }`}
                                     onClick={() => handlePriceSort('highprice')}
                                 >
@@ -204,10 +214,10 @@ const Products = () => {
                                 </button>
                                 {(priceSort === 'lowprice' || priceSort === 'highprice') && (
                                     <button
-                                        className="w-full text-left text-sm px-3 py-2 text-red-600 hover:bg-red-50 rounded-md transition-all"
+                                        className="w-full text-left text-sm px-4 py-2.5 text-red-600 hover:bg-red-50 rounded-lg transition-all border border-red-200"
                                         onClick={() => handlePriceSort('')}
                                     >
-                                        Clear
+                                        Clear Sort
                                     </button>
                                 )}
                             </div>
@@ -216,9 +226,19 @@ const Products = () => {
 
                     {/* Products grid */}
                     <div className="flex-1">
+                        {/* Products Count */}
+                        {products.length > 0 && (
+                            <div className="mb-6 flex items-center justify-between">
+                                <p className="text-gray-600">
+                                    Showing <span className="font-semibold text-gray-900">{products.length}</span> of{' '}
+                                    <span className="font-semibold text-gray-900">{productCount}</span> products
+                                </p>
+                            </div>
+                        )}
+
                         {
                             products.length > 0 ? (
-                                <div className="grid grid-cols-2 sm:grid-cols-3 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-3 sm:gap-4">
+                                <div className="grid grid-cols-2 sm:grid-cols-2 md:grid-cols-3 lg:grid-cols-4 xl:grid-cols-4 gap-4 sm:gap-5">
                                     {products.map((product, index) => (
                                         <Product key={index} product={product} />
                                     ))}
@@ -227,14 +247,23 @@ const Products = () => {
                         }
                         {/* Pagination */}
                         {productCount > limit && (
-                            <div className="flex justify-center mt-8">
+                            <div className="flex justify-center mt-10">
                                 <Stack spacing={2}>
                                     <Pagination
                                         count={Math.ceil(productCount / limit)}
                                         page={currentPage}
                                         onChange={(e, page) => handlePageChange(page)}
                                         color="primary"
-                                        size="medium"
+                                        size="large"
+                                        sx={{
+                                            '& .MuiPaginationItem-root': {
+                                                borderRadius: '8px',
+                                                fontWeight: 600,
+                                            },
+                                            '& .Mui-selected': {
+                                                background: 'linear-gradient(to right, #4f46e5, #2563eb)',
+                                            }
+                                        }}
                                     />
                                 </Stack>
                             </div>

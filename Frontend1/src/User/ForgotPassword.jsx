@@ -6,6 +6,8 @@ import { useNavigate } from 'react-router-dom';
 import { forgotPassword, removeErrors, removeSuccess } from '../features/user/userSlice';
 import { toast } from 'react-toastify';
 import Loader from '../components/loader';
+import { EmailOutlined, LockResetOutlined } from '@mui/icons-material';
+import theme from '../styles/theme';
 
 const ForgotPassword = () => {
 
@@ -49,46 +51,59 @@ const ForgotPassword = () => {
       <Navbar />
       {
         loading ? <Loader /> : (
-          <div className="flex flex-col min-h-screen bg-gray-50 font-sans">
-            <main className="flex-grow flex items-center justify-center">
-              <div className="w-full max-w-md p-8 space-y-8 bg-white rounded-lg shadow-lg mx-4">
+          <div className={theme.layout.page}>
+            <div className="min-h-screen flex items-center justify-center p-4">
+              <div className={`${theme.components.card.elevated} ${theme.spacing.responsive.md} w-full max-w-md`}>
 
-                {/* Title */}
-                <h2 className="text-3xl font-bold text-center" style={{ color: '#4a235a' }}>
-                  Forgot Password
-                </h2>
-
-                {/* Form */}
-                <form className="space-y-6" onSubmit={handleSubmit}>
-
-                  {/* Email Input */}
-                  <div>
-                    <input
-                      name="email"
-                      type="email"
-                      required
-                      className="w-full px-4 py-3 text-gray-800 bg-gray-100 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-purple-500 focus:border-transparent transition duration-300"
-                      placeholder="Enter your registered email"
-                      value={email}
-                      onChange={(e) => setEmail(e.target.value)}
-                    />
+                <div className="space-y-6">
+                  {/* Header with Icon */}
+                  <div className="text-center">
+                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-full mb-4">
+                      <LockResetOutlined className="text-white text-3xl" />
+                    </div>
+                    <h2 className={`${theme.typography.heading.h2} ${theme.gradients.textPrimary}`}>
+                      Forgot Password?
+                    </h2>
+                    <p className="text-gray-600 mt-2">Enter your email to receive a password reset link</p>
                   </div>
 
-                  {/* Submit Button */}
-                  <div>
+                  {/* Form */}
+                  <form className="space-y-6" onSubmit={handleSubmit}>
+                    {/* Email Input */}
+                    <div>
+                      <label className="block text-sm font-medium text-gray-700 mb-2">
+                        <EmailOutlined className="w-4 h-4 inline mr-1" />
+                        Email Address
+                      </label>
+                      <input
+                        name="email"
+                        type="email"
+                        required
+                        className={theme.components.input.base}
+                        placeholder="Enter your registered email"
+                        value={email}
+                        onChange={(e) => setEmail(e.target.value)}
+                      />
+                    </div>
+
+                    {/* Submit Button */}
                     <button
                       type="submit"
-                      className="w-full px-4 py-3 font-semibold text-white rounded-lg transition-colors duration-300 ease-in-out"
-                      style={{ backgroundColor: '#4a235a' }}
-                      onMouseOver={(e) => e.currentTarget.style.backgroundColor = '#5b2c6f'}
-                      onMouseOut={(e) => e.currentTarget.style.backgroundColor = '#4a235a'}
+                      className={`w-full py-3 px-4 ${theme.components.button.primary}`}
                     >
-                      Send
+                      Send Reset Link
                     </button>
-                  </div>
-                </form>
+
+                    {/* Info Box */}
+                    <div className="bg-blue-50 border border-blue-200 rounded-lg p-4">
+                      <p className="text-xs text-blue-800 text-center">
+                        Check your email inbox and spam folder for the password reset link
+                      </p>
+                    </div>
+                  </form>
+                </div>
               </div>
-            </main>
+            </div>
           </div>
         )
       }

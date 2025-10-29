@@ -15,6 +15,7 @@ import {
   ArrowForward,
   LocalOffer
 } from '@mui/icons-material';
+import theme from '../styles/theme';
 
 const Cart = () => {
 
@@ -52,35 +53,40 @@ const Cart = () => {
                 cartItems.length === 0 ? <CartEmpty /> : (
                     <>
                         {/* Main Content */}
-                        <div className="bg-gradient-to-br from-gray-50 to-gray-100 min-h-screen py-8 px-4 sm:px-6 lg:px-8">
-                            <div className="max-w-7xl mx-auto">
+                        <div className={`${theme.layout.page} py-8`}>
+                            <div className={theme.layout.container}>
 
                                 {/* Page Header */}
-                                <div className="mb-6">
-                                    <div className="flex items-center gap-3 mb-2">
-                                        <ShoppingCart className="w-8 h-8 text-indigo-600" />
-                                        <h1 className="text-3xl font-bold text-gray-900">Shopping Cart</h1>
+                                <div className={theme.components.pageHeader}>
+                                    <div className="flex items-center gap-3 mb-3">
+                                        <div className="p-3 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-xl">
+                                            <ShoppingCart className="w-7 h-7 text-white" />
+                                        </div>
+                                        <div>
+                                            <h1 className={theme.typography.heading.h2 + " text-gray-900"}>Shopping Cart</h1>
+                                            <p className="text-gray-600 text-sm mt-1">
+                                                {cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your cart
+                                            </p>
+                                        </div>
                                     </div>
-                                    <p className="text-gray-600">
-                                        {cartItems.length} {cartItems.length === 1 ? 'item' : 'items'} in your cart
-                                    </p>
                                 </div>
 
-                                <div className="flex flex-col lg:flex-row gap-6">
+                                <div className="flex flex-col lg:flex-row gap-8">
 
                                     {/* Left Column - Cart Items */}
                                     <div className="w-full lg:w-2/3">
-                                        <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200">
+                                        <div className={`${theme.components.card.elevated} overflow-hidden`}>
 
                                             {/* Cart Items Header */}
-                                            <div className="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-4">
-                                                <div className="hidden lg:flex text-white text-sm font-semibold">
+                                            <div className={`${theme.gradients.primary} px-6 py-4`}>
+                                                <div className="hidden lg:flex text-white text-sm font-bold">
                                                     <div className="w-2/5">Product Details</div>
                                                     <div className="w-1/5 text-center">Quantity</div>
                                                     <div className="w-1/5 text-center">Item Total</div>
                                                     <div className="w-1/5 text-center">Remove</div>
                                                 </div>
-                                                <div className="lg:hidden text-white text-sm font-semibold">
+                                                <div className="lg:hidden text-white font-bold flex items-center gap-2">
+                                                    <ShoppingCart fontSize="small" />
                                                     Cart Items
                                                 </div>
                                             </div>
@@ -97,12 +103,12 @@ const Cart = () => {
 
                                     {/* Right Column - Price Summary */}
                                     <div className="w-full lg:w-1/3">
-                                        <div className="bg-white rounded-xl shadow-md overflow-hidden border border-gray-200 sticky top-4">
+                                        <div className={`${theme.components.card.elevated} overflow-hidden sticky top-4`}>
 
                                             {/* Summary Header */}
-                                            <div className="bg-gradient-to-r from-indigo-600 to-blue-600 px-6 py-4">
+                                            <div className={`${theme.gradients.primary} px-6 py-4`}>
                                                 <h2 className="text-xl font-bold text-white flex items-center gap-2">
-                                                    <Receipt className="w-5 h-5" />
+                                                    <Receipt className="w-6 h-6" />
                                                     Order Summary
                                                 </h2>
                                             </div>
@@ -157,11 +163,11 @@ const Cart = () => {
                                                 {/* Checkout Button */}
                                                 <button
                                                     onClick={handlecheckout}
-                                                    className="w-full bg-gradient-to-r from-indigo-600 to-blue-600 text-white font-bold py-4 rounded-lg hover:from-indigo-700 hover:to-blue-700 transition-all shadow-md hover:shadow-lg flex items-center justify-center gap-2 group"
+                                                    className={`w-full ${theme.components.button.primary} py-4 flex items-center justify-center gap-2 group text-base`}
                                                 >
                                                     <Payment className="w-5 h-5" />
                                                     Proceed to Checkout
-                                                    <ArrowForward className="w-4 h-4 group-hover:translate-x-1 transition-transform" />
+                                                    <ArrowForward className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                                 </button>
 
                                                 {/* Security Info */}

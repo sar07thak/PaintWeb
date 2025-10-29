@@ -3,6 +3,7 @@ import { Link } from 'react-router-dom';
 import { useDispatch } from 'react-redux';
 import { addItemsToCart } from '../features/cart/cartSlice';
 import { toast } from 'react-toastify';
+import theme from '../styles/theme';
 
 const Product = ({ product }) => {
   const dispatch = useDispatch();
@@ -83,7 +84,7 @@ const Product = ({ product }) => {
   return (
     <Link
       to={`/product/${product._id}`}
-      className="group flex flex-col rounded-lg border border-gray-200 overflow-hidden bg-white shadow-sm hover:shadow-xl transition-all duration-300 hover:-translate-y-1 h-full"
+      className={`group flex flex-col ${theme.borderRadius.lg} overflow-hidden ${theme.components.card.elevated} h-full`}
     >
       {/* Image container - Compact size */}
       <div className="relative overflow-hidden bg-gray-50 aspect-square">
@@ -96,14 +97,14 @@ const Product = ({ product }) => {
         {/* Overlay on hover */}
         <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
-        {/* Compact Badge */}
+        {/* Badge */}
         {product.discount && (
-          <span className="absolute top-2 left-2 bg-red-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-md z-10">
+          <span className={`absolute top-2 left-2 ${theme.components.badge.error} text-[10px] ${theme.shadows.md} z-10`}>
             -{product.discount}%
           </span>
         )}
         {(!product.discount && product.new) && (
-          <span className="absolute top-2 left-2 bg-blue-500 text-white text-[10px] font-bold px-2 py-0.5 rounded shadow-md z-10">
+          <span className={`absolute top-2 left-2 ${theme.components.badge.info} text-[10px] ${theme.shadows.md} z-10`}>
             NEW
           </span>
         )}
@@ -112,7 +113,7 @@ const Product = ({ product }) => {
         <button
           type="button"
           onClick={handleToggleWishlist}
-          className={`absolute top-2 right-2 backdrop-blur-sm p-1.5 rounded-full shadow-md sm:opacity-0 sm:group-hover:opacity-100 transition-all duration-300 z-10 ${
+          className={`absolute top-2 right-2 backdrop-blur-sm p-2 ${theme.borderRadius.full} ${theme.shadows.md} sm:opacity-0 sm:group-hover:opacity-100 ${theme.transitions.base} z-10 ${
             isInWishlist
               ? 'bg-red-500 text-white hover:bg-red-600'
               : 'bg-white/90 text-gray-600 hover:text-red-500'
@@ -133,8 +134,8 @@ const Product = ({ product }) => {
 
       {/* Compact Information container */}
       <div className="p-3 flex flex-col gap-2">
-        {/* Product name - Compact */}
-        <h3 className="text-sm font-semibold text-gray-800 line-clamp-2 group-hover:text-blue-600 transition-colors leading-tight min-h-[2.5rem]">
+        {/* Product name */}
+        <h3 className={`text-sm font-semibold text-gray-800 line-clamp-2 group-hover:text-indigo-600 ${theme.transitions.base} leading-tight min-h-[2.5rem]`}>
           {product.name}
         </h3>
 
@@ -168,11 +169,11 @@ const Product = ({ product }) => {
           </div>
         )}
 
-        {/* Icon-only Cart button */}
+        {/* Cart button */}
         <button
           type="button"
           onClick={handleAddToCart}
-          className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white py-2 rounded-md hover:from-blue-700 hover:to-indigo-700 transition-all duration-200 focus:outline-none focus:ring-2 focus:ring-blue-500 focus:ring-opacity-50 active:scale-95 flex items-center justify-center"
+          className={`w-full ${theme.gradients.primary} ${theme.gradients.primaryHover} text-white py-2.5 ${theme.borderRadius.md} ${theme.transitions.base} focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:ring-opacity-50 active:scale-95 flex items-center justify-center`}
           title="Add to cart"
         >
           <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">

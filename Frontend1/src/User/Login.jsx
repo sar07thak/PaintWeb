@@ -4,7 +4,8 @@ import { Link, useNavigate } from 'react-router-dom';
 import { login, removeErrors, removeSuccess } from '../features/user/userSlice';
 import { toast } from 'react-toastify';
 import { loadCartForUser } from '../features/cart/cartSlice';
-import { Visibility, VisibilityOff } from '@mui/icons-material';
+import { Visibility, VisibilityOff, LoginOutlined } from '@mui/icons-material';
+import theme from '../styles/theme';
 
 function Login() {
     const [loginEmail, setLoginEmail] = useState("");
@@ -47,78 +48,96 @@ function Login() {
     });
 
     return (
-        // --- ✨ Main background container (Matches Register page) ---
-        <div className="min-h-screen flex items-center justify-center p-4 bg-gradient-to-br from-indigo-100 via-blue-50 to-purple-100">
+        <div className={theme.layout.page}>
+            <div className="min-h-screen flex items-center justify-center p-4">
+                {/* Card container */}
+                <div className={`${theme.components.card.elevated} ${theme.spacing.responsive.md} w-full max-w-md`}>
 
-            {/* --- ✨ Card container (Matches Register page) --- */}
-            <div className="bg-gradient-to-br from-white via-gray-50 to-gray-100 p-8 sm:p-10 rounded-2xl shadow-2xl w-full max-w-md border border-gray-200">
+                    <form className="space-y-6" onSubmit={loginSubmit}>
+                        {/* Header with Icon */}
+                        <div className="text-center">
+                            <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-full mb-4">
+                                <LoginOutlined className="text-white text-3xl" />
+                            </div>
+                            <h2 className={`${theme.typography.heading.h2} ${theme.gradients.textPrimary}`}>
+                                Welcome Back
+                            </h2>
+                            <p className="text-gray-600 mt-2">Sign in to your account</p>
+                        </div>
 
-                {/* The form element itself */}
-                <form className="space-y-6" onSubmit={loginSubmit}>
+                        {/* Email Input */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Email Address
+                            </label>
+                            <input
+                                type="email"
+                                placeholder="Enter your email"
+                                value={loginEmail}
+                                onChange={(e) => setLoginEmail(e.target.value)}
+                                className={theme.components.input.base}
+                                required
+                            />
+                        </div>
 
-                    {/* --- ✨ Form Header (Matches Register page) --- */}
-                    <h2 className="text-4xl font-extrabold text-center bg-gradient-to-r from-indigo-600 to-purple-600 bg-clip-text text-transparent">
-                        Sign In
-                    </h2>
+                        {/* Password Input */}
+                        <div>
+                            <label className="block text-sm font-medium text-gray-700 mb-2">
+                                Password
+                            </label>
+                            <div className="relative">
+                                <input
+                                    type={showPassword ? "text" : "password"}
+                                    placeholder="Enter your password"
+                                    name="password"
+                                    className={`${theme.components.input.base} pr-10`}
+                                    value={loginPassword}
+                                    onChange={(e) => setLoginPassword(e.target.value)}
+                                    required
+                                />
+                                <button
+                                    type="button"
+                                    onClick={() => setShowPassword(!showPassword)}
+                                    className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-indigo-600 transition-colors"
+                                >
+                                    {showPassword ? <Visibility fontSize="small" /> : <VisibilityOff fontSize="small" />}
+                                </button>
+                            </div>
+                        </div>
 
-                    {/* --- ✨ Email Input (Matches Register page) --- */}
-                    <div>
-                        <input
-                            type="email"
-                            placeholder="Email"
-                            value={loginEmail}
-                            onChange={(e) => setLoginEmail(e.target.value)}
-                            className="rounded-md block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm"
-                            required
-                        />
-                    </div>
+                        {/* Forgot Password Link */}
+                        <div className="flex justify-end">
+                            <Link
+                                to="/forgotpassword"
+                                className="text-sm font-medium text-indigo-600 hover:text-indigo-700 transition-colors"
+                            >
+                                Forgot Password?
+                            </Link>
+                        </div>
 
-                    {/* --- ✨ Password Input with Icon (Matches Register page) --- */}
-                    <div className="relative">
-                        <input
-                            type={showPassword ? "text" : "password"}
-                            placeholder="Password"
-                            name="password"
-                            className="rounded-md block w-full px-4 py-3 border border-gray-300 placeholder-gray-500 text-gray-900 focus:outline-none focus:ring-indigo-500 focus:border-indigo-500 sm:text-sm pr-10"
-                            value={loginPassword}
-                            onChange={(e) => setLoginPassword(e.target.value)}
-                            required
-                        />
-                        {/* Toggle Button */}
+                        {/* Submit Button */}
                         <button
-                            type="button"
-                            onClick={() => setShowPassword(!showPassword)}
-                            className="absolute inset-y-0 right-0 px-3 flex items-center text-gray-500 hover:text-gray-700"
+                            type="submit"
+                            disabled={loading}
+                            className={`w-full py-3 px-4 ${loading ? "bg-gray-400 cursor-not-allowed" : theme.components.button.primary}`}
                         >
-                            {showPassword ? <Visibility /> : <VisibilityOff />}
+                            {loading ? "Signing In..." : "Sign In"}
                         </button>
-                    </div>
 
-                    {/* --- ✨ Submit Button (Matches Register page) --- */}
-                    <button
-                        type="submit"
-                        disabled={loading}
-                        className={`group relative w-full flex justify-center py-3 px-4 border border-transparent text-sm font-medium rounded-md text-white focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-indigo-500 ${loading ? "bg-gray-400 cursor-not-allowed" : "bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-700 hover:to-purple-700"}`}
-                    >
-                        {loading ? "Signing In..." : "Sign In"}
-                    </button>
-
-                    {/* --- ✨ Links (Matches Register page styling) --- */}
-                    <div className="text-sm text-center text-gray-600 space-y-2">
-                        <p>
-                            Forgot your password?{' '}
-                            <Link to="/forgotpassword" className="font-medium text-indigo-600 hover:text-indigo-500">
-                                Reset Here
-                            </Link>
-                        </p>
-                        <p>
-                            Don't have an account?{' '}
-                            <Link to="/register" className="font-medium text-indigo-600 hover:text-indigo-500">
-                                Sign up here
-                            </Link>
-                        </p>
-                    </div>
-                </form>
+                        {/* Sign Up Link */}
+                        <div className="text-center pt-4 border-t border-gray-200">
+                            <p className="text-sm text-gray-600">
+                                Don't have an account?{' '}
+                                <Link
+                                    to="/register"
+                                    className="font-semibold text-indigo-600 hover:text-indigo-700 transition-colors"
+                                >
+                                    Create Account
+                                </Link>
+                            </p>
+                        </div>
+                    </form>
+                </div>
             </div>
         </div>
     );

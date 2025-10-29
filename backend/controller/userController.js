@@ -214,7 +214,7 @@ const requestresetPassword = async (req, res) => {
         await user.save({ validateBeforeSave: false });
 
         const resetPasswordURL = `${process.env.FRONTEND_URL}/reset/${resetToken}`;
-        const message = `Use the following link to reset your password: ${resetPasswordURL}.\n\nThis link will expire in 5 minutes.\n\nIf you did not request a password reset, please ignore this message`;
+        const message = `Use the following link to reset your password: ${resetPasswordURL}.\n\nThis link will expire in 30 minutes.\n\nIf you did not request a password reset, please ignore this message`;
 
         // Try sending the email
         try {
@@ -230,7 +230,12 @@ const requestresetPassword = async (req, res) => {
             });
         } catch (emailError) {
             // Clean up token if email fails
-            console.log(emailError);
+            console.error("Email sending error details:", {
+                error: emailError.message,
+                code: emailError.code,
+                command: emailError.command,
+                response: emailError.response
+            });
 
             user.resetPasswordToken = undefined;
             user.resetPasswordExpire = undefined;
@@ -238,7 +243,7 @@ const requestresetPassword = async (req, res) => {
 
             return res.status(500).json({
                 success: false,
-                message: "Failed to send email"
+                message: `Failed to send email: ${emailError.message || "Email service error"}`
             });
         }
 
