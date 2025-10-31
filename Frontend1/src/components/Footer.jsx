@@ -8,9 +8,13 @@ const Footer = () => {
         <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-6">
           {/* Brand Section */}
           <div>
-            <h3 className="text-lg font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent mb-3">
-              Tanmay Enterprises
-            </h3>
+            <div className="mb-4">
+              <img
+                src="/images/logo.png"
+                alt="Tanmay Enterprises Logo"
+                className="h-14 sm:h-16 w-auto"
+              />
+            </div>
             <p className="text-sm text-gray-400 leading-relaxed">
               Your trusted partner for quality paints and painting solutions since 2025.
             </p>
@@ -22,6 +26,7 @@ const Footer = () => {
             <ul className="space-y-2">
               <li><a href="/" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Home</a></li>
               <li><a href="/products" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Products</a></li>
+              <li><a href="/services" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Services</a></li>
               <li><a href="/aboutus" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">About Us</a></li>
               <li><a href="/contactus" className="text-sm text-gray-400 hover:text-blue-400 transition-colors">Contact</a></li>
             </ul>
@@ -63,7 +68,11 @@ const Footer = () => {
         </div>
 
         <div className="border-t border-gray-800 mt-8 pt-6 text-center">
-          <p className="text-xs text-gray-500">&copy; 2025 Tanmay Enterprises. All rights reserved.</p>
+          <div className="flex items-center justify-center gap-2">
+            <p className="text-xs text-gray-500">&copy; 2025</p>
+            <img src="/images/logo.png" alt="Logo" className="h-5 w-auto opacity-70" />
+            <p className="text-xs text-gray-500">All rights reserved.</p>
+          </div>
         </div>
       </div>
     </footer>

@@ -1,16 +1,71 @@
-import React from 'react';
+import React, { useState } from 'react';
 import Navbar from '../components/Navbar'; // Assuming you have these components
 import PageTitle from '../components/PageTitle';
 import Footer from '../components/Footer';
+import { toast } from 'react-toastify';
+import axios from 'axios';
 
 // --- Reusable Icon Components ---
 const PhoneIcon = () => <svg className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 5a2 2 0 012-2h3.28a1 1 0 01.948.684l1.498 4.493a1 1 0 01-.502 1.21l-2.257 1.13a11.042 11.042 0 005.516 5.516l1.13-2.257a1 1 0 011.21-.502l4.493 1.498a1 1 0 01.684.949V19a2 2 0 01-2 2h-1C9.716 21 3 14.284 3 6V5z"/></svg>;
 const EmailIcon = () => <svg className="h-6 w-6 text-indigo-600" fill="none" viewBox="0 0 24 24" stroke="currentColor"><path strokeLinecap="round" strokeLinejoin="round" strokeWidth="2" d="M3 8l7.89 5.26a2 2 0 002.22 0L21 8M5 19h14a2 2 0 002-2V7a2 2 0 00-2-2H5a2 2 0 00-2 2v10a2 2 0 002 2z"/></svg>;
 
 const ContactUs = () => {
-  const handleSubmit = (e) => {
+  const [formData, setFormData] = useState({
+    name: '',
+    email: '',
+    message: ''
+  });
+  const [isSubmitting, setIsSubmitting] = useState(false);
+
+  const handleInputChange = (e) => {
+    const { name, value } = e.target;
+    setFormData(prev => ({
+      ...prev,
+      [name]: value
+    }));
+  };
+
+  const handleSubmit = async (e) => {
     e.preventDefault();
-    alert('Form submitted');
+
+    // Validation
+    if (!formData.name || !formData.email || !formData.message) {
+      toast.error('Please fill in all fields', { autoClose: 2000 });
+      return;
+    }
+
+    setIsSubmitting(true);
+
+    try {
+      const response = await axios.post('/api/v1/contact', formData, {
+        headers: {
+          'Content-Type': 'application/json'
+        }
+      });
+
+      if (response.data.success) {
+        toast.success(response.data.message, {
+          autoClose: 3000
+        });
+
+        // Reset form
+        setFormData({
+          name: '',
+          email: '',
+          message: ''
+        });
+      } else {
+        toast.error(response.data.message || 'Failed to send message', { autoClose: 2000 });
+      }
+    } catch (error) {
+      console.error('Contact form error:', error);
+      toast.error(
+        error.response?.data?.message || 'Failed to send message. Please try again.',
+        { autoClose: 2000 }
+      );
+    } finally {
+      setIsSubmitting(false);
+    }
   };
 
   return (
@@ -23,6 +78,13 @@ const ContactUs = () => {
 
           {/* Header */}
           <div className="text-center mb-10">
+            <div className="flex justify-center mb-6">
+              <img
+                src="/images/logo.png"
+                alt="Tanmay Enterprises Logo"
+                className="h-24 sm:h-28 w-auto"
+              />
+            </div>
             <h1 className="text-3xl font-bold text-gray-900 mb-3">Get in Touch</h1>
             <p className="text-base text-gray-600 max-w-2xl mx-auto">
               Have a question or need assistance? We'd love to hear from you. Reach out using the form below or contact us directly.
@@ -41,6 +103,9 @@ const ContactUs = () => {
                   <input
                     type="text"
                     id="name"
+                    name="name"
+                    value={formData.name}
+                    onChange={handleInputChange}
                     required
                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                     placeholder="Your name"
@@ -51,6 +116,9 @@ const ContactUs = () => {
                   <input
                     type="email"
                     id="email"
+                    name="email"
+                    value={formData.email}
+                    onChange={handleInputChange}
                     required
                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm"
                     placeholder="your.email@example.com"
@@ -60,6 +128,9 @@ const ContactUs = () => {
                   <label htmlFor="message" className="block text-sm font-medium text-gray-700 mb-1">Message</label>
                   <textarea
                     id="message"
+                    name="message"
+                    value={formData.message}
+                    onChange={handleInputChange}
                     rows="5"
                     required
                     className="w-full px-4 py-2.5 border border-gray-300 rounded-lg focus:ring-2 focus:ring-blue-500 focus:border-transparent text-sm resize-none"
@@ -68,9 +139,12 @@ const ContactUs = () => {
                 </div>
                 <button
                   type="submit"
-                  className="w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg"
+                  disabled={isSubmitting}
+                  className={`w-full bg-gradient-to-r from-blue-600 to-indigo-600 text-white font-semibold py-3 rounded-lg hover:from-blue-700 hover:to-indigo-700 transition-all shadow-md hover:shadow-lg ${
+                    isSubmitting ? 'opacity-50 cursor-not-allowed' : ''
+                  }`}
                 >
-                  Send Message
+                  {isSubmitting ? 'Sending...' : 'Send Message'}
                 </button>
               </form>
             </div>

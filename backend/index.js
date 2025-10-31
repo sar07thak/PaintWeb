@@ -6,6 +6,7 @@ const mongoose = require("mongoose");
 const { main } = require("./config/db");
 const path = require("path");
 const cookieParser = require("cookie-parser");
+const os = require("os");
 
 if(process.env.NODE_ENV!="PRODUCTION"){
 dotenv.config();
@@ -33,7 +34,7 @@ app.use(cookieParser());  // parse cookies from the incoming HTTP requests, and 
 app.use(express.json()); // Parses incoming JSON request bodies and makes them available as req.body.
 app.use(fileUpload({
     useTempFiles: true,
-    tempFileDir: '/tmp/'
+    tempFileDir: os.tmpdir()
 }));
 app.use(express.urlencoded({extended: true })); // For parsing application/x-www-form-urlencoded
 
@@ -47,12 +48,14 @@ const authRouter=require("./route/userRoute");
 const productRouter=require("./route/productRoute");
 const orderRouter=require("./route/orderRoute");
 const paymentrouter=require("./route/paymentRoutes");
+const serviceRouter=require("./route/serviceRoute");
 
 // routes
 app.use("/api/v1",authRouter);
 app.use("/api/v1",productRouter);
 app.use("/api/v1",orderRouter);
 app.use("/api/v1",paymentrouter);
+app.use("/api/v1",serviceRouter);
 
 
 //serve static files

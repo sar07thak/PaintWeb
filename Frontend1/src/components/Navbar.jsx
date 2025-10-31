@@ -61,8 +61,12 @@ const Navbar = () => {
 
                     {/* Logo */}
                     <div className='flex-shrink-0 min-w-0'>
-                        <Link to="/" className="text-xs sm:text-sm md:text-base lg:text-lg font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent no-underline hover:from-blue-700 hover:to-indigo-700 transition-all duration-300 whitespace-nowrap overflow-hidden text-ellipsis block max-w-[120px] sm:max-w-none">
-                            Tanmay Enterprises
+                        <Link to="/" className="flex items-center hover:opacity-80 transition-all duration-300">
+                            <img
+                                src="/images/logo.png"
+                                alt="Tanmay Enterprises Logo"
+                                className="h-10 sm:h-12 md:h-14 w-auto"
+                            />
                         </Link>
                     </div>
 
@@ -70,6 +74,7 @@ const Navbar = () => {
                     <div className="hidden md:flex items-center gap-1">
                         <Link to="/" className="text-gray-700 font-medium hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 text-sm px-3 py-2 rounded-md">Home</Link>
                         <Link to="/products" className="text-gray-700 font-medium hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 text-sm px-3 py-2 rounded-md">Products</Link>
+                        <Link to="/services" className="text-gray-700 font-medium hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 text-sm px-3 py-2 rounded-md">Services</Link>
                         <Link to="/aboutus" className="text-gray-700 font-medium hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 text-sm px-3 py-2 rounded-md">About</Link>
                         <Link to="/contactus" className="text-gray-700 font-medium hover:text-blue-600 hover:bg-blue-50 transition-all duration-200 text-sm px-3 py-2 rounded-md">Contact</Link>
                     </div>
@@ -151,9 +156,11 @@ const Navbar = () => {
                         <div className="flex flex-col h-full">
                             {/* Header */}
                             <div className="flex items-center justify-between p-4 border-b border-white/10">
-                                <span className="text-lg font-bold bg-gradient-to-r from-blue-400 to-indigo-400 bg-clip-text text-transparent">
-                                    Menu
-                                </span>
+                                <img
+                                    src="/images/logo.png"
+                                    alt="Tanmay Enterprises Logo"
+                                    className="h-12 w-auto"
+                                />
                                 <button
                                     onClick={toggleMenu}
                                     className="text-white hover:bg-white/10 p-2 rounded-full transition-all"
@@ -183,6 +190,16 @@ const Navbar = () => {
                                         <path d="M3 1a1 1 0 000 2h1.22l.305 1.222a.997.997 0 00.01.042l1.358 5.43-.893.892C3.74 11.846 4.632 14 6.414 14H15a1 1 0 000-2H6.414l1-1H14a1 1 0 00.894-.553l3-6A1 1 0 0017 3H6.28l-.31-1.243A1 1 0 005 1H3zM16 16.5a1.5 1.5 0 11-3 0 1.5 1.5 0 013 0zM6.5 18a1.5 1.5 0 100-3 1.5 1.5 0 000 3z" />
                                     </svg>
                                     Products
+                                </Link>
+                                <Link
+                                    to="/services"
+                                    className="text-white text-lg font-medium hover:text-blue-400 transition-all py-3 px-4 rounded-lg hover:bg-white/10 flex items-center gap-3"
+                                    onClick={() => setIsMenuOpen(false)}
+                                >
+                                    <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+                                        <path fillRule="evenodd" d="M11.3 1.046A1 1 0 0112 2v5h4a1 1 0 01.82 1.573l-7 10A1 1 0 018 18v-5H4a1 1 0 01-.82-1.573l7-10a1 1 0 011.12-.38z" clipRule="evenodd" />
+                                    </svg>
+                                    Services
                                 </Link>
                                 <Link
                                     to="/aboutus"

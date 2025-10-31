@@ -20,11 +20,18 @@ const AboutUs = () => {
 
           {/* Header Section */}
           <div className="text-center mb-12">
+            <div className="flex justify-center mb-6">
+              <img
+                src="/images/logo.png"
+                alt="Tanmay Enterprises Logo"
+                className="h-24 sm:h-28 md:h-32 w-auto"
+              />
+            </div>
             <span className="inline-block px-4 py-1.5 bg-blue-100 text-blue-600 rounded-full text-xs font-semibold uppercase tracking-wider mb-4">
               Our Story
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              Welcome to Tanmay Enterprises
+              About Us
             </h1>
             <p className="max-w-2xl mx-auto text-base text-gray-600 leading-relaxed">
               Founded in 2025, we're dedicated to making quality paints and painting solutions accessible to everyone. We believe in delivering excellence through our products and services.

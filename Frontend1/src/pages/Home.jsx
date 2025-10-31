@@ -37,10 +37,8 @@ const Home = () => {
             <PageTitle title="Home-Shopping website" />
             <Navbar />
 
-            {/* Hero Section */}
-            <div className="w-full bg-gradient-to-b from-gray-50 to-white">
-                <ImageSlider />
-            </div>
+            {/* Hero Section - Carousel */}
+            <ImageSlider />
 
             {/* Featured Categories */}
             <div className="bg-white py-8 sm:py-12">

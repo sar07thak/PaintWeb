@@ -56,10 +56,14 @@ const ForgotPassword = () => {
               <div className={`${theme.components.card.elevated} ${theme.spacing.responsive.md} w-full max-w-md`}>
 
                 <div className="space-y-6">
-                  {/* Header with Icon */}
+                  {/* Header with Logo */}
                   <div className="text-center">
-                    <div className="inline-flex items-center justify-center w-16 h-16 bg-gradient-to-br from-indigo-500 to-blue-500 rounded-full mb-4">
-                      <LockResetOutlined className="text-white text-3xl" />
+                    <div className="inline-flex items-center justify-center mb-4">
+                      <img
+                        src="/images/logo.png"
+                        alt="Logo"
+                        className="h-20 sm:h-24 w-auto"
+                      />
                     </div>
                     <h2 className={`${theme.typography.heading.h2} ${theme.gradients.textPrimary}`}>
                       Forgot Password?

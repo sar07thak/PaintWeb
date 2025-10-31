@@ -11,7 +11,10 @@
       "Bash(netstat:*)",
       "Bash(findstr:*)",
       "Bash(taskkill:*)",
-      "Bash(cmd //c \"taskkill /PID 12860 /F\")"
+      "Bash(cmd //c \"taskkill /PID 12860 /F\")",
+      "Bash(dir .env 2)",
+      "Bash(NUL)",
+      "Bash(dir:*)"
     ],
     "deny": [],
     "ask": []
