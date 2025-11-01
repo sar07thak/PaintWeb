@@ -66,7 +66,7 @@ const Brands = () => {
         <div className="mt-12 sm:mt-16 pt-8 border-t border-gray-200">
           <div className="grid grid-cols-3 gap-6 sm:gap-8 max-w-3xl mx-auto">
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">500+</div>
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">120+</div>
               <div className="text-xs sm:text-sm md:text-base text-gray-600 mt-2 font-medium">Products</div>
             </div>
             <div className="text-center">
@@ -74,7 +74,7 @@ const Brands = () => {
               <div className="text-xs sm:text-sm md:text-base text-gray-600 mt-2 font-medium">Top Brands</div>
             </div>
             <div className="text-center">
-              <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">10K+</div>
+              <div className="text-2xl sm:text-3xl md:text-4xl font-bold bg-gradient-to-r from-blue-600 to-indigo-600 bg-clip-text text-transparent">200+</div>
               <div className="text-xs sm:text-sm md:text-base text-gray-600 mt-2 font-medium">Happy Customers</div>
             </div>
           </div>

@@ -31,51 +31,85 @@ const AboutUs = () => {
               Our Story
             </span>
             <h1 className="text-3xl sm:text-4xl font-bold text-gray-900 mb-4">
-              About Us
+              About Tanmay Enterprises
             </h1>
-            <p className="max-w-2xl mx-auto text-base text-gray-600 leading-relaxed">
-              Founded in 2025, we're dedicated to making quality paints and painting solutions accessible to everyone. We believe in delivering excellence through our products and services.
+            <p className="max-w-3xl mx-auto text-base text-gray-600 leading-relaxed">
+              Located in the heart of Powayan at Raja Market, Tanmay Enterprises has been serving the community with premium quality paints and professional painting services. We are your one-stop destination for all painting needs, offering a comprehensive range of products from leading brands and expert painting solutions for residential and commercial properties.
             </p>
           </div>
 
-          {/* Mission Section */}
+          {/* Mission & Vision Section */}
           <div className="mb-12 bg-white rounded-2xl p-8 sm:p-10 shadow-sm border border-gray-200">
-            <div className="max-w-3xl mx-auto text-center">
-              <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
-              <p className="text-base text-gray-600 leading-relaxed">
-                Our mission is to bring you a curated selection of the finest paints and painting products, backed by exceptional customer service. We are committed to quality, affordability, and providing a platform where you can shop with confidence.
-              </p>
+            <div className="max-w-3xl mx-auto">
+              <div className="text-center mb-8">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">Our Mission</h2>
+                <p className="text-base text-gray-600 leading-relaxed">
+                  To provide our customers with the highest quality paints and painting services at competitive prices, while ensuring exceptional customer satisfaction. We aim to beautify homes and businesses across Powayan and surrounding areas with our expertise in paint solutions and professional craftsmanship.
+                </p>
+              </div>
+              <div className="text-center">
+                <h2 className="text-2xl font-bold text-gray-900 mb-4">What We Offer</h2>
+                <p className="text-base text-gray-600 leading-relaxed mb-4">
+                  At Tanmay Enterprises, we specialize in providing a wide range of premium paints from trusted brands, professional interior and exterior painting services, expert color consultation, waterproofing solutions, and texture finishes. Whether you're looking to refresh a single room or complete a large-scale commercial project, our experienced team is here to help bring your vision to life.
+                </p>
+                <p className="text-base text-gray-600 leading-relaxed">
+                  We pride ourselves on using only the best quality materials and maintaining the highest standards of workmanship in every project we undertake.
+                </p>
+              </div>
             </div>
           </div>
 
           {/* Why Choose Us Section */}
+          <div className="mb-8">
+            <h2 className="text-2xl font-bold text-gray-900 text-center mb-6">Why Choose Tanmay Enterprises?</h2>
+          </div>
+
           <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
               <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
                 <QualityIcon />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Quality Guaranteed</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Premium Quality Products</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Every product is carefully selected and tested to ensure it meets our high standards of quality and durability.
+                We stock only genuine paints and materials from leading brands, ensuring superior coverage, durability, and finish for all your painting projects.
               </p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
               <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
                 <ShippingIcon />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Fast & Reliable Shipping</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Professional Service</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                We partner with top courier services to deliver your order quickly and safely to your doorstep.
+                Our skilled team of painters brings years of experience and expertise to every project, delivering flawless results on time and within budget.
               </p>
             </div>
             <div className="bg-white rounded-xl p-6 shadow-sm border border-gray-200 hover:shadow-md transition-shadow">
               <div className="w-12 h-12 rounded-full bg-blue-100 flex items-center justify-center mb-4">
                 <SupportIcon />
               </div>
-              <h3 className="text-lg font-bold text-gray-900 mb-2">Dedicated Support</h3>
+              <h3 className="text-lg font-bold text-gray-900 mb-2">Expert Consultation</h3>
               <p className="text-sm text-gray-600 leading-relaxed">
-                Our friendly customer support team is always here to assist you with any questions or concerns.
+                Get personalized color recommendations and technical advice from our knowledgeable staff to make the best choices for your space.
               </p>
+            </div>
+          </div>
+
+          {/* Additional Info Section */}
+          <div className="mt-12 bg-gradient-to-r from-blue-600 to-indigo-600 rounded-2xl p-8 text-white text-center">
+            <h2 className="text-2xl font-bold mb-4">Visit Our Store</h2>
+            <p className="text-base mb-6 max-w-2xl mx-auto leading-relaxed">
+              Come visit us at our location in Raja Market, Powayan. Our friendly staff is ready to help you choose the perfect colors and products for your project. We're conveniently located infront of Gurudwara near Post Office.
+            </p>
+            <div className="flex flex-col sm:flex-row gap-4 justify-center items-center">
+              <div>
+                <p className="font-semibold">Contact Us:</p>
+                <p className="text-sm">+91 8400557141 | +91 9415442536</p>
+              </div>
+              <div className="hidden sm:block">|</div>
+              <div>
+                <p className="font-semibold">Email:</p>
+                <p className="text-sm">gtanmay651@gmail.com</p>
+              </div>
             </div>
           </div>
 

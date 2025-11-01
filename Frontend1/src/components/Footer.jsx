@@ -1,5 +1,5 @@
 import React from 'react';
-import { Phone, Mail, GitHub, LinkedIn, Instagram } from "@mui/icons-material";
+import { Phone, Mail, Facebook, Instagram, LocationOn } from "@mui/icons-material";
 
 const Footer = () => {
   return (
@@ -36,13 +36,22 @@ const Footer = () => {
           <div>
             <h3 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider">Contact</h3>
             <div className="space-y-2">
-              <p className="text-sm text-gray-400 flex items-center gap-2">
-                <Phone className="text-base" />
-                <span>+7906997598</span>
+              <p className="text-sm text-gray-400 flex items-start gap-2">
+                <LocationOn className="text-base mt-0.5 flex-shrink-0" />
+                <span className="leading-relaxed">Tanmay Enterprises infront Gurudwara near Post Office, Raja Market Powayan 242401</span>
               </p>
+              <div className="space-y-1">
+                <p className="text-sm text-gray-400 flex items-center gap-2">
+                  <Phone className="text-base" />
+                  <span>+91 8400557141</span>
+                </p>
+                <p className="text-sm text-gray-400 flex items-center gap-2 pl-7">
+                  <span>+91 9415442536</span>
+                </p>
+              </div>
               <p className="text-sm text-gray-400 flex items-center gap-2">
                 <Mail className="text-base" />
-                <span className="break-all">sarthak75220@gmail.com</span>
+                <span className="break-all">gtanmay651@gmail.com</span>
               </p>
             </div>
           </div>
@@ -51,17 +60,13 @@ const Footer = () => {
           <div>
             <h3 className="text-sm font-semibold text-gray-300 mb-3 uppercase tracking-wider">Follow Us</h3>
             <div className="flex gap-3">
-              <a href="#" target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
-                <GitHub className="text-lg" />
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer"
-                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
-                <LinkedIn className="text-lg" />
-              </a>
-              <a href="#" target="_blank" rel="noopener noreferrer"
+              <a href="https://www.instagram.com/tanmay_1899" target="_blank" rel="noopener noreferrer"
                 className="w-9 h-9 rounded-full bg-gray-800 hover:bg-pink-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
                 <Instagram className="text-lg" />
+              </a>
+              <a href="https://www.facebook.com/profile.php?id=100063784228954" target="_blank" rel="noopener noreferrer"
+                className="w-9 h-9 rounded-full bg-gray-800 hover:bg-blue-600 flex items-center justify-center transition-all duration-200 hover:scale-110">
+                <Facebook className="text-lg" />
               </a>
             </div>
           </div>
