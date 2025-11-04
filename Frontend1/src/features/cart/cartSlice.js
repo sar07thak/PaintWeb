@@ -3,18 +3,34 @@ import axios from "axios";
 
 
 //get all product
-export const addItemsToCart = createAsyncThunk("cart/addItemsToCart", async ({ id, quantity }, { rejectWithValue }) => {
+export const addItemsToCart = createAsyncThunk("cart/addItemsToCart", async ({ id, quantity, variantId, size }, { rejectWithValue }) => {
     try {
 
         const { data } = await axios.get(`/api/v1/getsingleproduct/${id}`)
 
+        // Find the specific variant if variantId is provided
+        let selectedVariant = null;
+        if (variantId && data.product.variants) {
+            selectedVariant = data.product.variants.find(v => v._id === variantId);
+        }
+
+        // Use variant-specific data if available, otherwise use base product data
+        const itemPrice = selectedVariant ? selectedVariant.price : data.product.price;
+        const itemStock = selectedVariant ? selectedVariant.stock : data.product.stock;
+        const itemSize = selectedVariant ? selectedVariant.size : null;
+        const itemColor = selectedVariant ? selectedVariant.color : null;
+
         return {
             product_id: data.product._id,
+            variantId: variantId || null,
             name: data.product.name,
-            price: data.product.price,
+            price: itemPrice,
             image: data.product.image[0].url,
-            stock: data.product.stock,
-            quantity: quantity
+            stock: itemStock,
+            quantity: quantity,
+            size: itemSize,
+            color: itemColor,
+            category: data.product.category
         }
     } catch (error) {
         //error.response?.data =object send by backed inside of catch block
@@ -46,8 +62,19 @@ const cartSlice = createSlice({
             state.message = null;
         },
         removeItemFromCart: (state, action) => {
-            state.removingId = action.payload;
-            state.cartItems = state.cartItems.filter((item) => item.product_id != action.payload);
+            // action.payload can be either a product_id string or an object {product_id, variantId}
+            const payload = action.payload;
+            state.removingId = typeof payload === 'string' ? payload : payload.product_id;
+
+            if (typeof payload === 'object' && payload.variantId !== undefined) {
+                // Remove specific variant
+                state.cartItems = state.cartItems.filter((item) =>
+                    !(item.product_id === payload.product_id && (item.variantId || null) === (payload.variantId || null))
+                );
+            } else {
+                // Remove by product_id only (backward compatibility)
+                state.cartItems = state.cartItems.filter((item) => item.product_id != state.removingId);
+            }
 
             // Save cart per user directly
             const user = JSON.parse(localStorage.getItem("user")) || {};
@@ -82,14 +109,26 @@ const cartSlice = createSlice({
                 const item = action.payload;
                 console.log(item);
 
-                const existingItem = state.cartItems.find((i) => i.product_id === item.product_id);
+                // Check for existing item by both product_id and variantId
+                // This allows same product with different variants to be separate cart items
+                const existingItem = state.cartItems.find((i) =>
+                    i.product_id === item.product_id &&
+                    (i.variantId || null) === (item.variantId || null)
+                );
+
                 if (existingItem) {
+                    // Update existing item
                     existingItem.quantity = item.quantity;
-                    state.message = `Updated ${item.name} quantity in the cart`
+                    existingItem.price = item.price; // Update price in case it changed
+                    existingItem.stock = item.stock; // Update stock
+                    const variantInfo = item.size ? ` (${item.size})` : '';
+                    state.message = `Updated ${item.name}${variantInfo} quantity in the cart`
                 }
                 else {
+                    // Add new item
                     state.cartItems.push(item);
-                    state.message = `${item.name} is added to cart successfully`
+                    const variantInfo = item.size ? ` (${item.size})` : '';
+                    state.message = `${item.name}${variantInfo} is added to cart successfully`
                 }
                 state.loading = false;
                 state.error = null;

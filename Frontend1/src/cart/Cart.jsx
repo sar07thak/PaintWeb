@@ -22,11 +22,29 @@ const Cart = () => {
     const { cartItems } = useSelector((state) => state.cart);
     const { isAuthenticated,loading } = useSelector((state) => state.user);
     const navigate=useNavigate();
+
     //cart total
     const subTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
     const tax = subTotal * 0.10;
     const shipping = subTotal > 500 ? 0 : 50;
     const total = subTotal + tax + shipping;
+
+    // Group cart items by category
+    const groupedByCategory = cartItems.reduce((acc, item) => {
+        const category = item.category || 'Uncategorized';
+        if (!acc[category]) {
+            acc[category] = [];
+        }
+        acc[category].push(item);
+        return acc;
+    }, {});
+
+    // Get unique categories with their counts
+    const categoryStats = Object.entries(groupedByCategory).map(([category, items]) => ({
+        category,
+        count: items.length,
+        total: items.reduce((sum, item) => sum + (item.price * item.quantity), 0)
+    }));
 
     // Format number to 1 decimal place
     const formatPrice = (price) => {
@@ -71,6 +89,30 @@ const Cart = () => {
                                     </div>
                                 </div>
 
+                                {/* Category Summary */}
+                                {categoryStats.length > 0 && (
+                                    <div className="mb-6">
+                                        <h3 className="text-sm font-semibold text-gray-700 mb-3">Items by Category</h3>
+                                        <div className="flex flex-wrap gap-2">
+                                            {categoryStats.map(({ category, count, total }) => (
+                                                <div
+                                                    key={category}
+                                                    className="bg-gradient-to-br from-blue-50 to-indigo-50 border border-blue-200 rounded-lg px-4 py-2 flex items-center gap-2"
+                                                >
+                                                    <div className="flex items-center gap-2">
+                                                        <span className="text-sm font-semibold text-gray-800">{category}</span>
+                                                        <span className="bg-indigo-600 text-white text-xs font-bold rounded-full w-6 h-6 flex items-center justify-center">
+                                                            {count}
+                                                        </span>
+                                                    </div>
+                                                    <span className="text-xs text-gray-600">•</span>
+                                                    <span className="text-sm font-medium text-indigo-600">₹{formatPrice(total)}</span>
+                                                </div>
+                                            ))}
+                                        </div>
+                                    </div>
+                                )}
+
                                 <div className="flex flex-col lg:flex-row gap-8">
 
                                     {/* Left Column - Cart Items */}
@@ -93,9 +135,13 @@ const Cart = () => {
 
                                             {/* Cart Items */}
                                             <div className="divide-y divide-gray-200">
-                                                {cartItems.map((item, index) => (
-                                                    <CartItems key={item.product_id || index} item={item} />
-                                                ))}
+                                                {cartItems.map((item, index) => {
+                                                    // Create unique key combining product_id and variantId
+                                                    const uniqueKey = item.variantId
+                                                        ? `${item.product_id}-${item.variantId}`
+                                                        : item.product_id || index;
+                                                    return <CartItems key={uniqueKey} item={item} />;
+                                                })}
                                             </div>
 
                                         </div>

@@ -25,7 +25,7 @@ const UpdateProduct = () => {
     const [imagePreviews, setImagePreviews] = useState([]);
 
     const { updateId } = useParams();
-    const categories = ["GLASS", "SHIRT", "MOBILE", "DRESS", "TV", "RING", "SHOES", "WATCH", "BAG", "PANT", "T-SHIRT"];
+    const categories =["Paints", "Enamel", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"];
     const { product } = useSelector((state) => state.product);
     const { loading, error, updateSuccess } = useSelector((state) => state.admin);
     const dispatch = useDispatch();

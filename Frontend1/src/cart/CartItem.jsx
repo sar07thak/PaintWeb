@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react'
+import ReactDOM from 'react-dom'
 import { useDispatch, useSelector } from 'react-redux'
 import { toast } from 'react-toastify';
 import { addItemsToCart, removeErrors, removeItemFromCart, removeMessage } from '../features/cart/cartSlice';
@@ -15,17 +16,27 @@ const CartItems = ({ item }) => {
   useEffect(() => {
     if (quantity !== item.quantity) {
       const timeoutId = setTimeout(() => {
-        dispatch(addItemsToCart({ id: item.product_id, quantity: quantity }));
+        const cartData = {
+          id: item.product_id,
+          quantity: quantity,
+          ...(item.variantId && { variantId: item.variantId, size: item.size })
+        };
+        dispatch(addItemsToCart(cartData));
       }, 500); // Wait 500ms after user stops clicking
 
       return () => clearTimeout(timeoutId);
     }
-  }, [quantity, item.quantity, item.product_id, dispatch]);
+  }, [quantity, item.quantity, item.product_id, item.variantId, item.size, dispatch]);
 
   const handleUpdate = () => {
     if (loading) return;
     if (quantity != item.quantity) {
-      dispatch(addItemsToCart({ id: item.product_id, quantity: quantity }))
+      const cartData = {
+        id: item.product_id,
+        quantity: quantity,
+        ...(item.variantId && { variantId: item.variantId, size: item.size })
+      };
+      dispatch(addItemsToCart(cartData))
     }
   }
 
@@ -77,8 +88,11 @@ const CartItems = ({ item }) => {
       window.dispatchEvent(new Event('wishlistUpdated'));
     }
 
-    // Remove from cart
-    dispatch(removeItemFromCart(item.product_id));
+    // Remove from cart with proper variant handling
+    const removePayload = item.variantId
+      ? { product_id: item.product_id, variantId: item.variantId }
+      : item.product_id;
+    dispatch(removeItemFromCart(removePayload));
     toast.success("Item saved to wishlist!", { position: "top-center", autoClose: 1500 });
     setShowRemoveModal(false);
   }
@@ -86,7 +100,11 @@ const CartItems = ({ item }) => {
   // Just remove from cart
   const handleRemoveOnly = () => {
     if (loading) return;
-    dispatch(removeItemFromCart(item.product_id));
+    // Pass both product_id and variantId for proper removal
+    const removePayload = item.variantId
+      ? { product_id: item.product_id, variantId: item.variantId }
+      : item.product_id;
+    dispatch(removeItemFromCart(removePayload));
     toast.info("Item removed from cart", { position: "top-center", autoClose: 1000 });
     setShowRemoveModal(false);
   }
@@ -99,6 +117,77 @@ const CartItems = ({ item }) => {
 
     }
   }, [dispatch, success, message])
+
+  // Create modal component
+  const RemoveModal = () => (
+    <div className="fixed inset-0 bg-black/50 flex items-center justify-center p-4" style={{ zIndex: 9999 }}>
+      <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
+        {/* Modal Header */}
+        <div className="flex items-start gap-4 mb-4">
+          <div className="flex-shrink-0">
+            <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
+              <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+              </svg>
+            </div>
+          </div>
+          <div className="flex-1">
+            <h3 className="text-lg font-bold text-gray-900 mb-1">Remove from Cart?</h3>
+            <p className="text-sm text-gray-600">What would you like to do with this item?</p>
+          </div>
+          <button
+            onClick={() => setShowRemoveModal(false)}
+            className="text-gray-400 hover:text-gray-600 transition-colors"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
+              <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
+            </svg>
+          </button>
+        </div>
+
+        {/* Product Preview */}
+        <div className="bg-gray-50 rounded-lg p-3 mb-5 flex items-center gap-3">
+          <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded-md border border-gray-200" />
+          <div className="flex-1 min-w-0">
+            <p className="text-sm font-semibold text-gray-800 line-clamp-2">{item.name}</p>
+            <p className="text-sm text-gray-600 mt-1">₹{item.price} × {item.quantity}</p>
+          </div>
+        </div>
+
+        {/* Action Buttons */}
+        <div className="space-y-2">
+          <button
+            onClick={handleSaveToWishlist}
+            disabled={loading}
+            className="w-full bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
+              <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
+            </svg>
+            Save to Wishlist
+          </button>
+
+          <button
+            onClick={handleRemoveOnly}
+            disabled={loading}
+            className="w-full bg-white border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
+          >
+            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
+            </svg>
+            Remove Only
+          </button>
+
+          <button
+            onClick={() => setShowRemoveModal(false)}
+            className="w-full text-gray-600 hover:text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors text-sm"
+          >
+            Cancel
+          </button>
+        </div>
+      </div>
+    </div>
+  );
 
   return (
     <>
@@ -117,6 +206,38 @@ const CartItems = ({ item }) => {
           <div className="flex flex-col justify-between ml-4 flex-grow">
             <span className="font-semibold text-sm text-gray-900 line-clamp-2">{item.name}</span>
             <div className="mt-2 space-y-1">
+              {/* Show variant information if available */}
+              {item.size && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500">Size:</span>
+                  <span className="text-xs font-semibold text-blue-600 bg-blue-50 px-2 py-0.5 rounded">
+                    {item.size}
+                  </span>
+                </div>
+              )}
+              {item.color && item.color.name && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500">Color:</span>
+                  <div className="flex items-center gap-1">
+                    {item.color.hex && (
+                      <div
+                        className="w-4 h-4 rounded-full border-2 border-gray-300"
+                        style={{ backgroundColor: item.color.hex }}
+                      ></div>
+                    )}
+                    <span className="text-xs font-semibold text-gray-700">{item.color.name}</span>
+                  </div>
+                </div>
+              )}
+              {/* Show category if available */}
+              {item.category && (
+                <div className="flex items-center gap-2">
+                  <span className="text-xs text-gray-500">Category:</span>
+                  <span className="text-xs font-medium text-purple-600 bg-purple-50 px-2 py-0.5 rounded">
+                    {item.category}
+                  </span>
+                </div>
+              )}
               <div className="flex items-center gap-2">
                 <span className="text-xs text-gray-500">Price:</span>
                 <span className="text-sm font-bold text-indigo-600">₹{item.price.toFixed(1)}</span>
@@ -203,75 +324,10 @@ const CartItems = ({ item }) => {
       </div>
       {/* End Cart Item */}
 
-      {/* Remove Confirmation Modal */}
-      {showRemoveModal && (
-        <div className="fixed inset-0 bg-black/50 flex items-center justify-center z-50 p-4">
-          <div className="bg-white rounded-xl shadow-2xl max-w-md w-full p-6 animate-fade-in">
-            {/* Modal Header */}
-            <div className="flex items-start gap-4 mb-4">
-              <div className="flex-shrink-0">
-                <div className="w-12 h-12 bg-red-100 rounded-full flex items-center justify-center">
-                  <svg xmlns="http://www.w3.org/2000/svg" className="h-6 w-6 text-red-600" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                    <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                  </svg>
-                </div>
-              </div>
-              <div className="flex-1">
-                <h3 className="text-lg font-bold text-gray-900 mb-1">Remove from Cart?</h3>
-                <p className="text-sm text-gray-600">What would you like to do with this item?</p>
-              </div>
-              <button
-                onClick={() => setShowRemoveModal(false)}
-                className="text-gray-400 hover:text-gray-600 transition-colors"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" viewBox="0 0 20 20" fill="currentColor">
-                  <path fillRule="evenodd" d="M4.293 4.293a1 1 0 011.414 0L10 8.586l4.293-4.293a1 1 0 111.414 1.414L11.414 10l4.293 4.293a1 1 0 01-1.414 1.414L10 11.414l-4.293 4.293a1 1 0 01-1.414-1.414L8.586 10 4.293 5.707a1 1 0 010-1.414z" clipRule="evenodd" />
-                </svg>
-              </button>
-            </div>
-
-            {/* Product Preview */}
-            <div className="bg-gray-50 rounded-lg p-3 mb-5 flex items-center gap-3">
-              <img src={item.image} alt={item.name} className="w-16 h-16 object-cover rounded-md border border-gray-200" />
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-semibold text-gray-800 line-clamp-2">{item.name}</p>
-                <p className="text-sm text-gray-600 mt-1">₹{item.price} × {item.quantity}</p>
-              </div>
-            </div>
-
-            {/* Action Buttons */}
-            <div className="space-y-2">
-              <button
-                onClick={handleSaveToWishlist}
-                disabled={loading}
-                className="w-full bg-gradient-to-r from-red-500 to-pink-500 hover:from-red-600 hover:to-pink-600 text-white font-semibold py-3 px-4 rounded-lg transition-all shadow-md hover:shadow-lg disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="currentColor" viewBox="0 0 24 24">
-                  <path d="M4.318 6.318a4.5 4.5 0 000 6.364L12 20.364l7.682-7.682a4.5 4.5 0 00-6.364-6.364L12 7.636l-1.318-1.318a4.5 4.5 0 00-6.364 0z" />
-                </svg>
-                Save to Wishlist
-              </button>
-
-              <button
-                onClick={handleRemoveOnly}
-                disabled={loading}
-                className="w-full bg-white border-2 border-gray-300 hover:border-gray-400 hover:bg-gray-50 text-gray-700 font-semibold py-3 px-4 rounded-lg transition-all disabled:opacity-50 flex items-center justify-center gap-2"
-              >
-                <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M19 7l-.867 12.142A2 2 0 0116.138 21H7.862a2 2 0 01-1.995-1.858L5 7m5 4v6m4-6v6m1-10V4a1 1 0 00-1-1h-4a1 1 0 00-1 1v3M4 7h16" />
-                </svg>
-                Remove Only
-              </button>
-
-              <button
-                onClick={() => setShowRemoveModal(false)}
-                className="w-full text-gray-600 hover:text-gray-800 font-medium py-2 px-4 rounded-lg transition-colors text-sm"
-              >
-                Cancel
-              </button>
-            </div>
-          </div>
-        </div>
+      {/* Render modal using portal for better z-index handling */}
+      {showRemoveModal && ReactDOM.createPortal(
+        <RemoveModal />,
+        document.body
       )}
     </>
   )
