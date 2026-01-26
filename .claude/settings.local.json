@@ -14,7 +14,10 @@
       "Bash(cmd //c \"taskkill /PID 12860 /F\")",
       "Bash(dir .env 2)",
       "Bash(NUL)",
-      "Bash(dir:*)"
+      "Bash(dir:*)",
+      "Bash(npx:*)",
+      "Bash(mongosh \"mongodb+srv://coder09army:Sarthak2307@sarthakcluster.avxsiyb.mongodb.net/Paint?retryWrites=true&w=majority&appName=SARTHAKClusteR\" --eval \"db.getCollectionNames\\(\\)\" --quiet)",
+      "Bash(node -e:*)"
     ],
     "deny": [],
     "ask": []

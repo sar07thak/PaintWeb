@@ -81,7 +81,12 @@ const registerUser = async (req, res) => {
         })
         //sending token to browser
         const token = jwt.sign({ id: user._id }, process.env.SECRET_KEY, { expiresIn: "3d" });
-        res.cookie("token", token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 })
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            sameSite: process.env.NODE_ENV === "PRODUCTION" ? "none" : "lax",
+            secure: process.env.NODE_ENV === "PRODUCTION"
+        })
         return res.status(201).json({
             success: true,
             user,
@@ -112,11 +117,7 @@ const registerUser = async (req, res) => {
         })
 
     }
-
-
-
 }
-
 //Login
 const loginUser = async (req, res) => {
     try {
@@ -149,7 +150,12 @@ const loginUser = async (req, res) => {
 
         //send jwt token to the user
         const token = jwt.sign({ id: user._id }, process.env.SECRET_KEY, { expiresIn: "3d" });
-        res.cookie("token", token, { httpOnly: true, maxAge: 7 * 24 * 60 * 60 * 1000 })
+        res.cookie("token", token, {
+            httpOnly: true,
+            maxAge: 7 * 24 * 60 * 60 * 1000,
+            sameSite: process.env.NODE_ENV === "PRODUCTION" ? "none" : "lax",
+            secure: process.env.NODE_ENV === "PRODUCTION"
+        })
 
 
         return res.status(200).json({
@@ -167,15 +173,17 @@ const loginUser = async (req, res) => {
         })
 
     }
-
-
 }
 //logout
 const logout = async (req, res) => {
-
     try {
 
-        res.cookie("token", null, { maxAge: 0, httpOnly: true });
+        res.cookie("token", null, {
+            maxAge: 0,
+            httpOnly: true,
+            sameSite: process.env.NODE_ENV === "PRODUCTION" ? "none" : "lax",
+            secure: process.env.NODE_ENV === "PRODUCTION"
+        });
 
         return res.status(200).json({
             success: true,
@@ -192,8 +200,6 @@ const logout = async (req, res) => {
 
 
 }
-
-
 //requestresetpassword
 const requestresetPassword = async (req, res) => {
     // Generate reset token
@@ -251,7 +257,6 @@ const requestresetPassword = async (req, res) => {
         return res.status(500).json({ success: false, message: "Server error" });
     }
 };
-
 //resetpassword
 const resetPassword = async (req, res) => {
 
@@ -358,7 +363,7 @@ const updatePassword = async (req, res) => {
     }
 }
 
-
+        
 //updateprofile
 const updateProfile = async (req, res) => {
 

@@ -8,7 +8,7 @@ const Categories = () => {
   const categories = [
     {
       id: 1,
-      name: "Paints",
+      name: "Distemper",
       icon: <FormatPaint className="text-4xl text-blue-600" />,
       color: "from-blue-500 to-blue-700",
       count: "50+ Products"
@@ -22,62 +22,69 @@ const Categories = () => {
     },
     {
       id: 3,
+      name: "Emulsion",
+      icon: <Opacity className="text-4xl text-pink-500" />,
+      color: "from-pink-500 to-pink-700",
+      count: "40+ Products"
+    },
+    {
+      id: 4,
       name: "Putty",
       icon: <Texture className="text-4xl text-green-500" />,
       color: "from-green-500 to-green-700",
       count: "25+ Products"
     },
     {
-      id: 4,
+      id: 5,
       name: "Wood Polish",
       icon: <DesignServices className="text-4xl text-yellow-500" />,
       color: "from-yellow-500 to-yellow-700",
       count: "20+ Products"
     },
     {
-      id: 5,
+      id: 6,
       name: "Primer",
       icon: <Wallpaper className="text-4xl text-purple-500" />,
       color: "from-purple-500 to-purple-700",
       count: "35+ Products"
     },
     {
-      id: 6,
+      id: 7,
       name: "Roller",
       icon: <RollerShades className="text-4xl text-blue-600" />,
       color: "from-blue-600 to-blue-800",
       count: "25+ Products"
     },
     {
-      id: 7,
+      id: 8,
       name: "Stencils",
       icon: <Crop className="text-4xl text-purple-600" />,
       color: "from-purple-600 to-purple-800",
       count: "18+ Products"
     },
     {
-      id: 8,
+      id: 9,
       name: "Brushes",
       icon: <Brush className="text-4xl text-indigo-500" />,
       color: "from-indigo-500 to-indigo-700",
       count: "40+ Products"
     },
     {
-      id: 9,
+      id: 10,
       name: "Stainer",
       icon: <Opacity className="text-4xl text-orange-500" />,
       color: "from-orange-500 to-orange-700",
       count: "15+ Products"
     },
     {
-      id: 10,
+      id: 11,
       name: "Cement",
       icon: <Foundation className="text-4xl text-gray-600" />,
       color: "from-gray-500 to-gray-700",
       count: "20+ Products"
     },
     {
-      id: 11,
+      id: 12,
       name: "Plaster of Paris",
       icon: <Layers className="text-4xl text-teal-500" />,
       color: "from-teal-500 to-teal-700",

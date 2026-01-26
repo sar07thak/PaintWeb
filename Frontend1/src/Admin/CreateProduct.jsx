@@ -21,7 +21,7 @@ const CreateProduct =() => {
     const [useVariants, setUseVariants] = useState(false);
     const [variants, setVariants] = useState([]);
 
-    const categories =["Paints", "Enamel", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"];
+    const categories =["Distemper", "Enamel", "Emulsion", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"];
     const { createsuccess, loading, error } = useSelector((state) => state.admin);
     const dispatch = useDispatch();
 
@@ -56,9 +56,9 @@ const CreateProduct =() => {
 
     // Variant management functions
     const addVariant = () => {
-        const newVariant = { size: '', price: '', stock: '', isAvailable: true };
-        // Add color fields for Paint/Enamel products
-        if (category === 'Paints' || category === 'Enamel') {
+        const newVariant = { size: '', price: '', mrp: '', discount: '', stock: '', isAvailable: true };
+        // Add color fields for Enamel products
+        if (category === 'Enamel') {
             newVariant.colorName = '';
             newVariant.colorHex = '#FFFFFF';
         }
@@ -99,8 +99,16 @@ const CreateProduct =() => {
                     isAvailable: variant.isAvailable
                 };
 
-                // Include color if product is Paint/Enamel and color is provided
-                if ((category === 'Paints' || category === 'Enamel') && variant.colorName && variant.colorHex) {
+                // Include optional MRP if provided
+                if (variant.mrp && variant.mrp !== '') {
+                    variantData.mrp = parseFloat(variant.mrp);
+                }
+
+                // Include discount if provided (default to 0)
+                variantData.discount = variant.discount ? parseFloat(variant.discount) : 0;
+
+                // Include color if product is Enamel and color is provided
+                if (category === 'Enamel' && variant.colorName && variant.colorHex) {
                     variantData.color = {
                         name: variant.colorName.trim(),
                         hex: variant.colorHex.trim()
@@ -275,8 +283,8 @@ const CreateProduct =() => {
                                                         )}
                                                     </div>
 
-                                                    {/* Color fields for Paint/Enamel products */}
-                                                    {(category === 'Paints' || category === 'Enamel') && (
+                                                    {/* Color fields for Enamel products */}
+                                                    {category === 'Enamel' && (
                                                         <div className="grid grid-cols-1 md:grid-cols-3 gap-3 p-3 bg-purple-50 rounded-lg border border-purple-200">
                                                             <div className="md:col-span-2">
                                                                 <label className="block text-xs font-medium text-gray-700 mb-1">Color Name *</label>
@@ -344,6 +352,30 @@ const CreateProduct =() => {
                                                                 onChange={(e) => updateVariant(index, 'stock', e.target.value)}
                                                                 className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
                                                                 required
+                                                            />
+                                                        </div>
+                                                    </div>
+                                                    <div className="grid grid-cols-1 md:grid-cols-2 gap-3 mt-3">
+                                                        <div>
+                                                            <label className="block text-xs font-medium text-gray-700 mb-1">MRP (₹)</label>
+                                                            <input
+                                                                type="number"
+                                                                placeholder="Maximum Retail Price (optional)"
+                                                                value={variant.mrp}
+                                                                onChange={(e) => updateVariant(index, 'mrp', e.target.value)}
+                                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
+                                                            />
+                                                        </div>
+                                                        <div>
+                                                            <label className="block text-xs font-medium text-gray-700 mb-1">Discount (%)</label>
+                                                            <input
+                                                                type="number"
+                                                                placeholder="Discount percentage (optional)"
+                                                                value={variant.discount}
+                                                                min="0"
+                                                                max="100"
+                                                                onChange={(e) => updateVariant(index, 'discount', e.target.value)}
+                                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 text-sm"
                                                             />
                                                         </div>
                                                     </div>
@@ -418,7 +450,7 @@ const CreateProduct =() => {
 
                                     {/* Description */}
                                     <div className="md:col-span-2">
-                                        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">Description</label>
+                                        <label htmlFor="description" className="block text-sm font-medium text-gray-700 mb-1">Description (Optional)</label>
                                         <textarea
                                             id="description"
                                             placeholder="Enter product description"
@@ -426,7 +458,6 @@ const CreateProduct =() => {
                                             onChange={(e) => setDescription(e.target.value)}
                                             className="w-full px-4 py-3 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 focus:border-transparent transition"
                                             rows="4"
-                                            required
                                         ></textarea>
                                     </div>
 

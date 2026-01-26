@@ -31,6 +31,38 @@ const Product = ({ product }) => {
     return `₹${Number(product.price).toFixed(1)}`;
   };
 
+  // Get maximum discount from variants
+  const getMaxDiscount = () => {
+    if (product.variants && product.variants.length > 0) {
+      const discounts = product.variants.map(v => v.discount || 0).filter(d => d > 0);
+      if (discounts.length > 0) {
+        return Math.max(...discounts);
+      }
+    }
+    return 0;
+  };
+
+  // Get MRP display (show highest MRP if variants have different MRPs)
+  const getMrpDisplay = () => {
+    if (product.variants && product.variants.length > 0) {
+      const mrps = product.variants.map(v => v.mrp).filter(m => m && m > 0);
+      if (mrps.length > 0) {
+        const minMrp = Math.min(...mrps);
+        const maxMrp = Math.max(...mrps);
+        // Only show MRP if it's greater than the price
+        const prices = product.variants.map(v => v.price).filter(p => p > 0);
+        const minPrice = prices.length > 0 ? Math.min(...prices) : 0;
+        if (minMrp > minPrice) {
+          if (minMrp === maxMrp) {
+            return `₹${minMrp.toFixed(0)}`;
+          }
+          return `₹${minMrp.toFixed(0)} - ₹${maxMrp.toFixed(0)}`;
+        }
+      }
+    }
+    return null;
+  };
+
   // Check if product has stock (considering variants)
   const hasStock = () => {
     if (product.variants && product.variants.length > 0) {
@@ -98,12 +130,12 @@ const Product = ({ product }) => {
         <div className="absolute inset-0 bg-black/5 opacity-0 group-hover:opacity-100 transition-opacity duration-300"></div>
 
         {/* Badge */}
-        {product.discount && (
+        {getMaxDiscount() > 0 && (
           <span className={`absolute top-2 left-2 ${theme.components.badge.error} text-[10px] ${theme.shadows.md} z-10`}>
-            -{product.discount}%
+            -{getMaxDiscount()}% OFF
           </span>
         )}
-        {(!product.discount && product.new) && (
+        {(getMaxDiscount() === 0 && product.new) && (
           <span className={`absolute top-2 left-2 ${theme.components.badge.info} text-[10px] ${theme.shadows.md} z-10`}>
             NEW
           </span>
@@ -142,18 +174,25 @@ const Product = ({ product }) => {
         {/* Compact Price section */}
         <div className="flex items-center justify-between">
           <div className="flex flex-col gap-0.5">
-            <p className="text-lg font-bold text-gray-900">
-              {getPriceDisplay()}
-            </p>
+            <div className="flex items-center gap-2">
+              <p className="text-lg font-bold text-gray-900">
+                {getPriceDisplay()}
+              </p>
+              {getMrpDisplay() && (
+                <span className="text-xs text-gray-400 line-through">
+                  {getMrpDisplay()}
+                </span>
+              )}
+            </div>
             {product.variants && product.variants.length > 0 && (
               <span className="text-[10px] text-gray-500">
                 {product.variants.length} size{product.variants.length > 1 ? 's' : ''} available
               </span>
             )}
           </div>
-          {product.originalPrice && (
+          {getMaxDiscount() > 0 && (
             <span className="text-[10px] font-semibold text-green-600 bg-green-50 px-1.5 py-0.5 rounded">
-              {Math.round(((product.originalPrice - product.price) / product.originalPrice) * 100)}% OFF
+              Save up to {getMaxDiscount()}%
             </span>
           )}
         </div>

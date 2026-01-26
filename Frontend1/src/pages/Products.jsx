@@ -27,8 +27,9 @@ const Products = () => {
     const [currentPage, setCurrentPage] = useState(pageFromURL);
     //category filter
     const categories = [
-        { name: "Paints", icon: <FormatPaint className="text-2xl" style={{ color: '#1d4ed8' }} /> },
+        { name: "Distemper", icon: <FormatPaint className="text-2xl" style={{ color: '#1d4ed8' }} /> },
         { name: "Enamel", icon: <AutoFixHigh className="text-2xl" style={{ color: '#dc2626' }} /> },
+        { name: "Emulsion", icon: <Opacity className="text-2xl" style={{ color: '#ec4899' }} /> },
         { name: "Putty", icon: <Texture className="text-2xl" style={{ color: '#16a34a' }} /> },
         { name: "Wood Polish", icon: <DesignServices className="text-2xl" style={{ color: '#ca8a04' }} /> },
         { name: "Primer", icon: <Wallpaper className="text-2xl" style={{ color: '#7e22ce' }} /> },

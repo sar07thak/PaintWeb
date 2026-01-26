@@ -10,7 +10,7 @@ const productSchema = new Schema({
 
     description: {
         type: String,
-        required: [true, "Please enter product description"],
+        default: ""
     },
 
     brand: {
@@ -25,7 +25,7 @@ const productSchema = new Schema({
         require: [true, "Please enter product price"],
         maxLength: [7, "Price cannot exceed 7 digits"]
     },
-
+    
     image: [
         {
             public_id: {
@@ -43,7 +43,7 @@ const productSchema = new Schema({
         type: String,
         required: [true, "Please Enter product category"],
         enum: {
-            values: ["Paints", "Enamel", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"],
+            values: ["Distemper", "Enamel", "Emulsion", "Putty", "Wood Polish", "Primer", "Roller", "Stencils", "Brushes", "Stainer", "Cement", "Plaster of Paris"],
             message: "Please select a valid category"
         }
     },
@@ -72,6 +72,18 @@ const productSchema = new Schema({
                 type: Number,
                 required: [true, "Please enter variant price"],
                 maxLength: [7, "Price cannot exceed 7 digits"]
+            },
+            mrp: {
+                type: Number,
+                maxLength: [7, "MRP cannot exceed 7 digits"]
+                // Optional: Maximum Retail Price
+            },
+            discount: {
+                type: Number,
+                min: [0, "Discount cannot be negative"],
+                max: [100, "Discount cannot exceed 100%"],
+                default: 0
+                // Optional: Discount percentage
             },
             stock: {
                 type: Number,

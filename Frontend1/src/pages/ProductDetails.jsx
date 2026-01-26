@@ -149,6 +149,22 @@ const ProductDetails = () => {
         return product?.stock || 0;
     };
 
+    // Get current MRP based on variant selection
+    const getCurrentMrp = () => {
+        if (selectedVariant && selectedVariant.mrp && selectedVariant.mrp > selectedVariant.price) {
+            return selectedVariant.mrp;
+        }
+        return null;
+    };
+
+    // Get current discount based on variant selection
+    const getCurrentDiscount = () => {
+        if (selectedVariant && selectedVariant.discount && selectedVariant.discount > 0) {
+            return selectedVariant.discount;
+        }
+        return 0;
+    };
+
     // Handle variant selection
     const handleVariantSelect = (variant) => {
         setSelectedVariant(variant);
@@ -317,7 +333,17 @@ const ProductDetails = () => {
                                                     >
                                                         <div className="flex flex-col items-center">
                                                             <span>{size}</span>
-                                                            <span className="text-xs mt-0.5">₹{variant.price}</span>
+                                                            <div className="flex items-center gap-1 mt-0.5">
+                                                                <span className="text-xs">₹{variant.price}</span>
+                                                                {variant.mrp && variant.mrp > variant.price && (
+                                                                    <span className="text-[10px] text-gray-400 line-through">₹{variant.mrp}</span>
+                                                                )}
+                                                            </div>
+                                                            {variant.discount > 0 && (
+                                                                <span className="text-[10px] text-green-600 font-semibold">
+                                                                    {variant.discount}% OFF
+                                                                </span>
+                                                            )}
                                                             {variant.stock > 0 && variant.stock <= 5 && (
                                                                 <span className="text-[10px] text-orange-600 mt-0.5">
                                                                     Only {variant.stock} left
@@ -331,9 +357,24 @@ const ProductDetails = () => {
                                     );
                                 })()}
 
-                                <div className="flex items-baseline gap-3 mt-4">
-                                    <p className="text-3xl font-bold text-gray-900">₹{getCurrentPrice()}</p>
+                                <div className="mt-4">
+                                    <div className="flex items-center gap-3 flex-wrap">
+                                        <p className="text-3xl font-bold text-gray-900">₹{getCurrentPrice()}</p>
+                                        {getCurrentMrp() && (
+                                            <span className="text-lg text-gray-400 line-through">₹{getCurrentMrp()}</span>
+                                        )}
+                                        {getCurrentDiscount() > 0 && (
+                                            <span className="text-sm font-semibold text-green-600 bg-green-50 px-2 py-1 rounded-lg">
+                                                {getCurrentDiscount()}% OFF
+                                            </span>
+                                        )}
+                                    </div>
                                     <span className="text-sm text-gray-500">({product?.numOfReviews || 0} Reviews)</span>
+                                    {getCurrentMrp() && (
+                                        <p className="text-sm text-green-600 mt-1">
+                                            You save ₹{(getCurrentMrp() - getCurrentPrice()).toFixed(0)}
+                                        </p>
+                                    )}
                                 </div>
 
                                 <div className="mt-3 flex items-center justify-between">

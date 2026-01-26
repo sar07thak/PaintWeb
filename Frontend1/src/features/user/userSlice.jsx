@@ -9,7 +9,8 @@ export const register = createAsyncThunk("user/register", async (userData, { rej
         const config = {
             headers: {
                 "Content-Type": "multipart/form-data"
-            }
+            },
+            withCredentials: true
         }
         const { data } = await axios.post('/api/v1/register', userData, config);
         return data;
@@ -32,7 +33,8 @@ export const login = createAsyncThunk("user/login", async ({ email, password }, 
         const config = {
             headers: {
                 "Content-Type": "application/json"
-            }
+            },
+            withCredentials: true
         }
         const { data } = await axios.post('/api/v1/login', { email, password }, config);
         return data;
@@ -49,7 +51,7 @@ export const login = createAsyncThunk("user/login", async ({ email, password }, 
 export const loadUser = createAsyncThunk("user/loaduser", async (_, { rejectWithValue }) => {
 
     try {
-        const { data } = await axios.get("/api/v1/fetchprofile");
+        const { data } = await axios.get("/api/v1/fetchprofile", { withCredentials: true });
         return data;
     } catch (error) {
 
@@ -63,7 +65,7 @@ export const loadUser = createAsyncThunk("user/loaduser", async (_, { rejectWith
 export const logout = createAsyncThunk("user/logout", async (_, { rejectWithValue }) => {
 
     try {
-        const { data } = await axios.post("/api/v1/logout", { withCredentials: true });
+        const { data } = await axios.post("/api/v1/logout", {}, { withCredentials: true });
         return data;
     } catch (error) {
 
@@ -77,7 +79,7 @@ export const logout = createAsyncThunk("user/logout", async (_, { rejectWithValu
 export const updateProfile = createAsyncThunk("user/updateprofile", async (userData, { rejectWithValue }) => {
 
     try {
-        const { data } = await axios.put("/api/v1/updateprofile", userData, { headers: { "Content-Type": "multipart/form-data" } });
+        const { data } = await axios.put("/api/v1/updateprofile", userData, { headers: { "Content-Type": "multipart/form-data" }, withCredentials: true });
         return data;
     } catch (error) {
 
@@ -92,7 +94,7 @@ export const updateProfile = createAsyncThunk("user/updateprofile", async (userD
 export const updatePassword = createAsyncThunk("user/updatePassword", async (userData, { rejectWithValue }) => {
 
     try {
-        const { data } = await axios.put("/api/v1/updatepassword", userData, { headers: { "Content-Type": "application/json" } });
+        const { data } = await axios.put("/api/v1/updatepassword", userData, { headers: { "Content-Type": "application/json" }, withCredentials: true });
         return data;
     } catch (error) {
 
@@ -105,7 +107,7 @@ export const updatePassword = createAsyncThunk("user/updatePassword", async (use
 //forgot password
 export const forgotPassword = createAsyncThunk("user/forgotPassword", async ({ email }, { rejectWithValue }) => {
     try {
-        const { data } = await axios.post("/api/v1/requestresetpassword", { email }, { headers: { "Content-Type": "application/json" } });
+        const { data } = await axios.post("/api/v1/requestresetpassword", { email }, { headers: { "Content-Type": "application/json" }, withCredentials: true });
         return data;
     } catch (error) {
 
@@ -118,7 +120,7 @@ export const forgotPassword = createAsyncThunk("user/forgotPassword", async ({ e
 //reset password
 export const resetPassword = createAsyncThunk("user/resetPassword", async ({ token, userData }, { rejectWithValue }) => {
     try {
-        const { data } = await axios.post(`/api/v1/reset/${token}`, userData, { headers: { "Content-Type": "application/json" } });
+        const { data } = await axios.post(`/api/v1/reset/${token}`, userData, { headers: { "Content-Type": "application/json" }, withCredentials: true });
         return data;
     } catch (error) {
         return rejectWithValue(error.response?.data || "Failed to reset password. Try again")
