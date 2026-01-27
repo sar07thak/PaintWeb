@@ -257,10 +257,6 @@ const OrderDetails = () => {
                       <span className="text-gray-900 font-semibold">₹{formatPrice(order.itemPrice)}</span>
                     </div>
                     <div className="flex justify-between text-sm">
-                      <span className="text-gray-600">Tax (GST)</span>
-                      <span className="text-gray-900 font-semibold">₹{formatPrice(order.taxPrice)}</span>
-                    </div>
-                    <div className="flex justify-between text-sm">
                       <span className="text-gray-600">Shipping Price</span>
                       <span className="text-green-600 font-semibold">
                         {order.shippingPrice === 0 ? 'FREE' : `₹${formatPrice(order.shippingPrice)}`}

@@ -10,14 +10,12 @@ const Orderconfirm = () => {
     const {user}=useSelector((state)=>state.user);
     const navigate=useNavigate();
     const subTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const tax = subTotal * 0.10;
     const shipping = subTotal > 500 ? 0 : 50;
-    const total = subTotal + tax + shipping;
-   
+    const total = subTotal + shipping;
+
     const proceedtopayment=()=>{
         const data={
             subTotal,
-            tax,
             shipping,
             total
         }
@@ -98,7 +96,6 @@ const Orderconfirm = () => {
                 <tr>
                   <th scope="col" className="px-6 py-3 font-medium text-gray-600">Subtotal</th>
                   <th scope="col" className="px-6 py-3 font-medium text-gray-600">Shipping Charges</th>
-                  <th scope="col" className="px-6 py-3 font-medium text-gray-600">GST</th>
                   <th scope="col" className="px-6 py-3 font-medium text-gray-600 text-right">Total</th>
                 </tr>
               </thead>
@@ -106,7 +103,6 @@ const Orderconfirm = () => {
                 <tr className="bg-white">
                   <td className="px-6 py-4">₹{subTotal.toFixed(2)}</td>
                   <td className="px-6 py-4">₹{shipping.toFixed(2)}</td>
-                  <td className="px-6 py-4">₹{tax.toFixed(2)}</td>
                   <td className="px-6 py-4 text-right font-bold">₹{total.toFixed(2)}</td>
                 </tr>
               </tbody>

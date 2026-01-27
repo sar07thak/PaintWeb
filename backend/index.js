@@ -2,15 +2,15 @@ const express = require("express");
 const app = express();
 const cors = require("cors");
 const dotenv=require("dotenv");
+
+// Load environment variables first (before anything else uses them)
+dotenv.config();
+
 const mongoose = require("mongoose");
 const { main } = require("./config/db");
 const path = require("path");
 const cookieParser = require("cookie-parser");
 const os = require("os");
-
-if(process.env.NODE_ENV!="PRODUCTION"){
-dotenv.config();
-}
 
 
 

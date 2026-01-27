@@ -25,9 +25,8 @@ const Cart = () => {
 
     //cart total
     const subTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const tax = subTotal * 0.10;
     const shipping = subTotal > 500 ? 0 : 50;
-    const total = subTotal + tax + shipping;
+    const total = subTotal + shipping;
 
     // Group cart items by category
     const groupedByCategory = cartItems.reduce((acc, item) => {
@@ -169,14 +168,6 @@ const Cart = () => {
                                                             Subtotal
                                                         </span>
                                                         <span className="font-semibold text-gray-900">₹{formatPrice(subTotal)}</span>
-                                                    </div>
-
-                                                    <div className="flex justify-between items-center text-sm">
-                                                        <span className="text-gray-600 flex items-center gap-2">
-                                                            <Receipt className="w-4 h-4 text-gray-400" />
-                                                            Tax (10%)
-                                                        </span>
-                                                        <span className="font-semibold text-gray-900">₹{formatPrice(tax)}</span>
                                                     </div>
 
                                                     <div className="flex justify-between items-center text-sm">

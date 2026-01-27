@@ -48,7 +48,7 @@ const PaymentSuccess = () => {
                         status: "succeeded",
                     },
                     itemPrice: orderItem?.subTotal,
-                    taxPrice: orderItem?.tax,
+                    taxPrice: 0,
                     shippingPrice: orderItem?.shipping,
                     totalPrice: orderItem?.total,
 
