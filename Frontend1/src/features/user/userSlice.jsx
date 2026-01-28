@@ -130,6 +130,49 @@ export const resetPassword = createAsyncThunk("user/resetPassword", async ({ tok
 
 })
 
+// Get saved addresses
+export const getSavedAddresses = createAsyncThunk("user/getSavedAddresses", async (_, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.get("/api/v1/addresses", { withCredentials: true });
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data || "Failed to fetch addresses");
+    }
+});
+
+// Add new address
+export const addAddress = createAsyncThunk("user/addAddress", async (addressData, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.post("/api/v1/address", addressData, {
+            headers: { "Content-Type": "application/json" },
+            withCredentials: true
+        });
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data || "Failed to add address");
+    }
+});
+
+// Delete address
+export const deleteAddress = createAsyncThunk("user/deleteAddress", async (addressId, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.delete(`/api/v1/address/${addressId}`, { withCredentials: true });
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data || "Failed to delete address");
+    }
+});
+
+// Set default address
+export const setDefaultAddress = createAsyncThunk("user/setDefaultAddress", async (addressId, { rejectWithValue }) => {
+    try {
+        const { data } = await axios.put(`/api/v1/address/${addressId}/default`, {}, { withCredentials: true });
+        return data;
+    } catch (error) {
+        return rejectWithValue(error.response?.data || "Failed to set default address");
+    }
+})
+
 
 
 const userSlice = createSlice({
@@ -142,7 +185,9 @@ const userSlice = createSlice({
         isAuthenticated: localStorage.getItem("isAuthenticated") === "true",
         message: null,
         updateSuccess:null,
-        
+        savedAddresses: [],
+        addressLoading: false,
+        addressError: null,
     },
     reducers: {
         removeErrors: (state) => {
@@ -329,6 +374,52 @@ const userSlice = createSlice({
                 state.loading = false;
                 state.error = action.payload?.message || "Failed to reset password";
 
+            })
+        // Get saved addresses
+        builder
+            .addCase(getSavedAddresses.pending, (state) => {
+                state.addressLoading = true;
+                state.addressError = null;
+            })
+            .addCase(getSavedAddresses.fulfilled, (state, action) => {
+                state.addressLoading = false;
+                state.savedAddresses = action.payload?.addresses || [];
+            })
+            .addCase(getSavedAddresses.rejected, (state, action) => {
+                state.addressLoading = false;
+                state.addressError = action.payload?.message;
+            })
+        // Add address
+        builder
+            .addCase(addAddress.pending, (state) => {
+                state.addressLoading = true;
+                state.addressError = null;
+            })
+            .addCase(addAddress.fulfilled, (state, action) => {
+                state.addressLoading = false;
+                state.savedAddresses = action.payload?.addresses || [];
+            })
+            .addCase(addAddress.rejected, (state, action) => {
+                state.addressLoading = false;
+                state.addressError = action.payload?.message;
+            })
+        // Delete address
+        builder
+            .addCase(deleteAddress.pending, (state) => {
+                state.addressLoading = true;
+            })
+            .addCase(deleteAddress.fulfilled, (state, action) => {
+                state.addressLoading = false;
+                state.savedAddresses = action.payload?.addresses || [];
+            })
+            .addCase(deleteAddress.rejected, (state, action) => {
+                state.addressLoading = false;
+                state.addressError = action.payload?.message;
+            })
+        // Set default address
+        builder
+            .addCase(setDefaultAddress.fulfilled, (state, action) => {
+                state.savedAddresses = action.payload?.addresses || [];
             })
     }
 })

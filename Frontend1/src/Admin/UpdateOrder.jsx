@@ -59,8 +59,8 @@ const UpdateOrder = () => {
         dispatch(updateOrderStatus({ id, status }));
     };
 
-    const paymentStatus = order?.paymentInfo?.status === "succeeded" ? "Paid" : "Not Paid";
-    const finalOrderStatus = paymentStatus === "Not Paid" ? "Cancelled" : order?.orderStatus;
+    const paymentStatus = order?.paymentInfo?.method === "COD" ? "Cash on Delivery" : (order?.paymentInfo?.status === "succeeded" ? "Paid" : "Not Paid");
+    const finalOrderStatus = order?.orderStatus;
 
     // Show a loader while the order data is being fetched
     if (orderLoading) {
@@ -120,8 +120,8 @@ const UpdateOrder = () => {
                                     <div>
                                         <p className="text-sm text-gray-600">Payment Status</p>
                                         <div className="flex items-center mt-1">
-                                            <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                                ${paymentStatus === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}>
+                                            <span className={`px-3 py-1 inline-flex text-xs leading-5 font-semibold rounded-full
+                                                ${paymentStatus === 'Cash on Delivery' ? 'bg-blue-100 text-blue-800' : (paymentStatus === 'Paid' ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800')}`}>
                                                 {paymentStatus}
                                             </span>
                                         </div>

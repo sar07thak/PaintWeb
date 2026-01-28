@@ -120,14 +120,12 @@ export const fetchOrders = createAsyncThunk("user/fetchOrders ", async (_, { rej
     }
 })
 // delete order
-export const deleteOrder = createAsyncThunk("user/ deleteOrder", async (id, { rejectWithValue }) => {
+export const deleteOrder = createAsyncThunk("user/deleteOrder", async (id, { rejectWithValue }) => {
     try {
-
         const { data } = await axios.delete(`/api/v1/admin/order/${id}`);
-        return data;
+        return { ...data, deletedOrderId: id };
     } catch (error) {
         return rejectWithValue(error.response?.data || "Failed to delete order");
-
     }
 })
 // update order status
@@ -381,12 +379,11 @@ const adminSlice = createSlice({
             .addCase(deleteOrder.fulfilled, (state, action) => {
                 state.loading = false;
                 state.deletesuccess = action.payload.success;
-
+                state.orders = state.orders.filter((order) => order._id !== action.payload.deletedOrderId);
             })
             .addCase(deleteOrder.rejected, (state, action) => {
                 state.loading = false;
                 state.deleteError = action.payload?.message || "Failed to delete order";
-
             })
         //update orders
         builder.

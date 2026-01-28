@@ -516,9 +516,190 @@ const deleteUser = async (req, res) => {
 }
 
 
+// Get saved addresses
+const getSavedAddresses = async (req, res) => {
+    try {
+        const user = await User.findById(req.user._id);
+        res.status(200).json({
+            success: true,
+            addresses: user.savedAddresses || []
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to fetch addresses"
+        });
+    }
+};
+
+// Add new address
+const addAddress = async (req, res) => {
+    try {
+        const { label, address, city, state, country, pincode, phone, isDefault } = req.body;
+
+        if (!address || !city || !state || !country || !pincode || !phone) {
+            return res.status(400).json({
+                success: false,
+                message: "All fields are required"
+            });
+        }
+
+        const user = await User.findById(req.user._id);
+
+        // If this is set as default, remove default from other addresses
+        if (isDefault) {
+            user.savedAddresses.forEach(addr => {
+                addr.isDefault = false;
+            });
+        }
+
+        // If this is the first address, make it default
+        const makeDefault = user.savedAddresses.length === 0 ? true : isDefault;
+
+        user.savedAddresses.push({
+            label: label || "Home",
+            address,
+            city,
+            state,
+            country,
+            pincode,
+            phone,
+            isDefault: makeDefault
+        });
+
+        await user.save();
+
+        res.status(201).json({
+            success: true,
+            message: "Address added successfully",
+            addresses: user.savedAddresses
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to add address"
+        });
+    }
+};
+
+// Update address
+const updateAddress = async (req, res) => {
+    try {
+        const { addressId } = req.params;
+        const { label, address, city, state, country, pincode, phone, isDefault } = req.body;
+
+        const user = await User.findById(req.user._id);
+        const addressIndex = user.savedAddresses.findIndex(addr => addr._id.toString() === addressId);
+
+        if (addressIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                message: "Address not found"
+            });
+        }
+
+        // If this is set as default, remove default from other addresses
+        if (isDefault) {
+            user.savedAddresses.forEach(addr => {
+                addr.isDefault = false;
+            });
+        }
+
+        user.savedAddresses[addressIndex] = {
+            ...user.savedAddresses[addressIndex],
+            label: label || user.savedAddresses[addressIndex].label,
+            address: address || user.savedAddresses[addressIndex].address,
+            city: city || user.savedAddresses[addressIndex].city,
+            state: state || user.savedAddresses[addressIndex].state,
+            country: country || user.savedAddresses[addressIndex].country,
+            pincode: pincode || user.savedAddresses[addressIndex].pincode,
+            phone: phone || user.savedAddresses[addressIndex].phone,
+            isDefault: isDefault !== undefined ? isDefault : user.savedAddresses[addressIndex].isDefault
+        };
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Address updated successfully",
+            addresses: user.savedAddresses
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to update address"
+        });
+    }
+};
+
+// Delete address
+const deleteAddress = async (req, res) => {
+    try {
+        const { addressId } = req.params;
+
+        const user = await User.findById(req.user._id);
+        const addressIndex = user.savedAddresses.findIndex(addr => addr._id.toString() === addressId);
+
+        if (addressIndex === -1) {
+            return res.status(404).json({
+                success: false,
+                message: "Address not found"
+            });
+        }
+
+        const wasDefault = user.savedAddresses[addressIndex].isDefault;
+        user.savedAddresses.splice(addressIndex, 1);
+
+        // If deleted address was default, make the first one default
+        if (wasDefault && user.savedAddresses.length > 0) {
+            user.savedAddresses[0].isDefault = true;
+        }
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Address deleted successfully",
+            addresses: user.savedAddresses
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to delete address"
+        });
+    }
+};
+
+// Set default address
+const setDefaultAddress = async (req, res) => {
+    try {
+        const { addressId } = req.params;
+
+        const user = await User.findById(req.user._id);
+
+        user.savedAddresses.forEach(addr => {
+            addr.isDefault = addr._id.toString() === addressId;
+        });
+
+        await user.save();
+
+        res.status(200).json({
+            success: true,
+            message: "Default address updated",
+            addresses: user.savedAddresses
+        });
+    } catch (error) {
+        res.status(500).json({
+            success: false,
+            message: "Failed to set default address"
+        });
+    }
+};
+
 module.exports = {
     registerUser, loginUser,
     logout, requestresetPassword, resetPassword,
     fetchProfile, updatePassword, updateProfile,
-    getUsersList, getSingleUser, updateUserRole, deleteUser
+    getUsersList, getSingleUser, updateUserRole, deleteUser,
+    getSavedAddresses, addAddress, updateAddress, deleteAddress, setDefaultAddress
 };

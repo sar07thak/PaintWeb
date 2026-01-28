@@ -47,14 +47,12 @@ app.use(express.urlencoded({extended: true })); // For parsing application/x-www
 const authRouter=require("./route/userRoute");
 const productRouter=require("./route/productRoute");
 const orderRouter=require("./route/orderRoute");
-const paymentrouter=require("./route/paymentRoutes");
 const serviceRouter=require("./route/serviceRoute");
 
 // routes
 app.use("/api/v1",authRouter);
 app.use("/api/v1",productRouter);
 app.use("/api/v1",orderRouter);
-app.use("/api/v1",paymentrouter);
 app.use("/api/v1",serviceRouter);
 
 

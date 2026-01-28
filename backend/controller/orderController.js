@@ -1,12 +1,20 @@
 const { User } = require("../modals/userModel");
 const { Product } = require("../modals/productModel");
 const { Order } = require("../modals/orderModels");
+const sendEmail = require("../utils/sendEmail");
+const generateInvoice = require("../utils/generateInvoice");
+const {
+    customerOrderConfirmation,
+    customerOrderConfirmationText,
+    ownerOrderNotification,
+    ownerOrderNotificationText
+} = require("../utils/emailTemplates");
 
 
 //create new order(admin)
 const createNewOrder = async (req, res) => {
     try {
-        const { shippingInfo, orderItems, paymentInfo, itemPrice,
+        const { shippingInfo, orderItems, itemPrice,
             taxPrice, shippingPrice, totalPrice } = req.body;
 
         // Check stock availability before creating order
@@ -26,10 +34,20 @@ const createNewOrder = async (req, res) => {
             }
         }
 
-        // Create the order
+        // Create the order with COD payment info
         const order = await Order.create({
-            shippingInfo, orderItems, paymentInfo, itemPrice,
-            taxPrice, shippingPrice, totalPrice, paidAt: Date.now(), user: req.user._id
+            shippingInfo,
+            orderItems,
+            paymentInfo: {
+                id: "COD",
+                status: "Cash on Delivery",
+                method: "COD"
+            },
+            itemPrice,
+            taxPrice,
+            shippingPrice,
+            totalPrice,
+            user: req.user._id
         });
 
         console.log(`Order created: ${order._id}`);
@@ -46,6 +64,59 @@ const createNewOrder = async (req, res) => {
             console.error(`Error updating stock for order ${order._id}:`, stockError);
             // Order is created but stock update failed
             // You might want to handle this differently in production
+        }
+
+        // Send email confirmations with invoice
+        try {
+            // Get user details for email
+            const user = await User.findById(req.user._id);
+
+            // Generate PDF Invoice
+            console.log('Generating invoice PDF...');
+            const invoicePdf = await generateInvoice(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice);
+            console.log('Invoice PDF generated successfully');
+
+            const invoiceFilename = `Invoice-${order._id.toString().slice(-8)}.pdf`;
+
+            // Send professional HTML email to Customer with Invoice attachment
+            await sendEmail({
+                email: user.email,
+                subject: `Order Confirmed! Your Order #${order._id} has been placed - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
+                message: customerOrderConfirmationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                html: customerOrderConfirmation(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                attachments: [
+                    {
+                        filename: invoiceFilename,
+                        content: invoicePdf,
+                        contentType: 'application/pdf'
+                    }
+                ]
+            });
+            console.log(`Order confirmation email with invoice sent to customer: ${user.email}`);
+
+            // Send professional HTML email to Owner/Admin with Invoice attachment
+            if (process.env.OWNER_EMAIL) {
+                await sendEmail({
+                    email: process.env.OWNER_EMAIL,
+                    subject: `New Order #${order._id} - ₹${totalPrice.toFixed(2)} - ${user.name}`,
+                    message: ownerOrderNotificationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                    html: ownerOrderNotification(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                    attachments: [
+                        {
+                            filename: invoiceFilename,
+                            content: invoicePdf,
+                            contentType: 'application/pdf'
+                        }
+                    ]
+                });
+                console.log(`Order notification email with invoice sent to owner: ${process.env.OWNER_EMAIL}`);
+            } else {
+                console.log('OWNER_EMAIL not configured, skipping owner notification');
+            }
+
+        } catch (emailError) {
+            console.error('Error sending order confirmation emails:', emailError.message);
+            // Don't fail the order if email fails - order is still created
         }
 
         res.status(200).json({
@@ -202,32 +273,30 @@ async function updateQuantity(id, quantity) {
 }
 
 
-//deleteing order
+//deleting order
 const deleteOrder = async (req, res) => {
-    const order = await Order.findById(req.params.id);
-    if (!order) {
-        res.status(404).json({
-            success: false,
-            message: "No order found"
-        })
-    }
+    try {
+        const order = await Order.findById(req.params.id);
 
-    if (order.orderStatus !== "Delivered") {
+        if (!order) {
+            return res.status(404).json({
+                success: false,
+                message: "No order found"
+            });
+        }
 
-        res.status(404).json({
+        await Order.deleteOne({ _id: req.params.id });
+
+        return res.status(200).json({
             success: true,
-            message: "This order is under Processing and cannot deleted"
-        })
-
+            message: "Order deleted successfully"
+        });
+    } catch (error) {
+        return res.status(500).json({
+            success: false,
+            message: error.message || "Failed to delete order"
+        });
     }
-
-    await Order.deleteOne({ _id: req.params.id });
-
-    res.status(200).json({
-        success: true,
-        message: "Order deleted successfully"
-    })
-
 }
 
 

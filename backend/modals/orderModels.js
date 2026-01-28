@@ -66,16 +66,20 @@ const orderSchema=new Schema({
     paymentInfo:{
            id:{
             type:String,
-            required:true
+            default: "COD"
            },
            status:{
             type:String,
-            required:true
+            default: "Cash on Delivery"
+           },
+           method: {
+            type: String,
+            default: "COD"
            }
     },
     paidAt:{
-        type:String,
-        required:true
+        type: Date,
+        default: null
     },
     itemPrice:{
         type:Number,

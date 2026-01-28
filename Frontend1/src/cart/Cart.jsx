@@ -10,7 +10,7 @@ import CartEmpty from "./CartEmpty";
 import {
   ShoppingCart,
   LocalShipping,
-  Payment,
+  CreditCard,
   Receipt,
   ArrowForward,
   LocalOffer
@@ -25,7 +25,7 @@ const Cart = () => {
 
     //cart total
     const subTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const shipping = subTotal > 500 ? 0 : 50;
+    const shipping = subTotal >= 5000 ? 0 : 500;
     const total = subTotal + shipping;
 
     // Group cart items by category
@@ -180,10 +180,10 @@ const Cart = () => {
                                                         </span>
                                                     </div>
 
-                                                    {subTotal < 500 && (
+                                                    {subTotal < 5000 && (
                                                         <div className="bg-blue-50 border border-blue-200 rounded-lg p-3 mt-2">
                                                             <p className="text-xs text-blue-800">
-                                                                Add ₹{formatPrice(500 - subTotal)} more to get FREE shipping!
+                                                                Add ₹{formatPrice(5000 - subTotal)} more to get FREE shipping!
                                                             </p>
                                                         </div>
                                                     )}
@@ -202,7 +202,7 @@ const Cart = () => {
                                                     onClick={handlecheckout}
                                                     className={`w-full ${theme.components.button.primary} py-4 flex items-center justify-center gap-2 group text-base`}
                                                 >
-                                                    <Payment className="w-5 h-5" />
+                                                    <CreditCard className="w-5 h-5" />
                                                     Proceed to Checkout
                                                     <ArrowForward className="w-5 h-5 group-hover:translate-x-1 transition-transform" />
                                                 </button>

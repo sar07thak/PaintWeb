@@ -2,7 +2,8 @@ const express=require("express");
 const authRouter=express.Router();
 const {registerUser,loginUser,logout,requestresetPassword,
     resetPassword,fetchProfile,updatePassword,
-    updateProfile,getUsersList,getSingleUser,updateUserRole,deleteUser}=require("../controller/userController");
+    updateProfile,getUsersList,getSingleUser,updateUserRole,deleteUser,
+    getSavedAddresses, addAddress, updateAddress, deleteAddress, setDefaultAddress}=require("../controller/userController");
 const {verifyUserAuth, roleBasedAccess}=require("../middleware/userAuth");
 
 //register
@@ -29,4 +30,12 @@ authRouter.get("/admin/user/:id",verifyUserAuth,roleBasedAccess("admin"),getSing
 authRouter.put("/admin/user/:id",verifyUserAuth,roleBasedAccess("admin"),updateUserRole);
 //admin deleting the sue
 authRouter.delete("/admin/user/:id",verifyUserAuth,roleBasedAccess("admin"),deleteUser);
+
+// Address management routes
+authRouter.get("/addresses",verifyUserAuth,getSavedAddresses);
+authRouter.post("/address",verifyUserAuth,addAddress);
+authRouter.put("/address/:addressId",verifyUserAuth,updateAddress);
+authRouter.delete("/address/:addressId",verifyUserAuth,deleteAddress);
+authRouter.put("/address/:addressId/default",verifyUserAuth,setDefaultAddress);
+
 module.exports=authRouter;

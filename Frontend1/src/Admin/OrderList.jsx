@@ -113,6 +113,7 @@ const OrderList = () => {
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Sl No</th>
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Order ID</th>
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Status</th>
+                                        <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Payment</th>
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Total Price</th>
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Items</th>
                                         <th className="px-6 py-4 text-left text-xs font-medium uppercase tracking-wider">Actions</th>
@@ -128,30 +129,36 @@ const OrderList = () => {
                                                 <span className="bg-gray-100 px-2 py-1 rounded text-xs">{order._id.substring(0, 8)}...</span>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold">
-                                                <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full 
-                                                    ${order.orderStatus === 'Delivered' 
-                                                        ? 'bg-green-100 text-green-800' 
-                                                        : order.orderStatus === 'Processing' 
-                                                            ? 'bg-yellow-100 text-yellow-800' 
-                                                            : order.orderStatus === 'Shipped' 
-                                                                ? 'bg-blue-100 text-blue-800' 
+                                                <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                                                    ${order.orderStatus === 'Delivered'
+                                                        ? 'bg-green-100 text-green-800'
+                                                        : order.orderStatus === 'Processing'
+                                                            ? 'bg-yellow-100 text-yellow-800'
+                                                            : order.orderStatus === 'Shipped'
+                                                                ? 'bg-blue-100 text-blue-800'
                                                                 : 'bg-red-100 text-red-800'}`}>
                                                     {order.orderStatus}
+                                                </span>
+                                            </td>
+                                            <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold">
+                                                <span className={`px-2 inline-flex text-xs leading-5 font-semibold rounded-full
+                                                    ${order.paymentInfo?.method === "COD" ? 'bg-blue-100 text-blue-800' : (order.paymentInfo?.status === "succeeded" ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800')}`}>
+                                                    {order.paymentInfo?.method === "COD" ? "COD" : (order.paymentInfo?.status === "succeeded" ? "Paid" : "Unpaid")}
                                                 </span>
                                             </td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm font-semibold text-gray-900">₹{order.totalPrice}/-</td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm text-gray-500">{order.orderItems.length}</td>
                                             <td className="px-6 py-4 whitespace-nowrap text-sm font-medium">
                                                 <div className="flex items-center space-x-3">
-                                                    <Link 
-                                                        to={`/admin/order/${order._id}`} 
+                                                    <Link
+                                                        to={`/admin/order/${order._id}`}
                                                         className="p-2 text-indigo-600 hover:text-indigo-900 hover:bg-indigo-50 rounded-full transition"
                                                         title="Edit Order"
                                                     >
                                                         <Edit />
                                                     </Link>
-                                                    <button 
-                                                        onClick={() => handleDelete(order._id)} 
+                                                    <button
+                                                        onClick={() => handleDelete(order._id)}
                                                         className="p-2 text-red-600 hover:text-red-900 hover:bg-red-50 rounded-full transition"
                                                         title="Delete Order"
                                                     >

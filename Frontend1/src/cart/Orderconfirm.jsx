@@ -4,25 +4,57 @@ import Navbar from '../components/Navbar';
 import PageTitle from '../components/PageTitle';
 import Footer from '../components/Footer';
 import { Link, useNavigate } from 'react-router-dom';
+import { useDispatch } from 'react-redux';
+import { createOrder } from '../features/order/orderSlice';
+import { clearCart } from '../features/cart/cartSlice';
+import { toast } from 'react-toastify';
 
 const Orderconfirm = () => {
-    const {shippingInfo,cartItems}=useSelector((state)=>state.cart);
-    const {user}=useSelector((state)=>state.user);
-    const navigate=useNavigate();
+    const {shippingInfo,cartItems} = useSelector((state) => state.cart);
+    const {user} = useSelector((state) => state.user);
+    const navigate = useNavigate();
+    const dispatch = useDispatch();
+
     const subTotal = cartItems.reduce((acc, item) => acc + (item.price * item.quantity), 0);
-    const shipping = subTotal > 500 ? 0 : 50;
+    const shipping = subTotal >= 5000 ? 0 : 500;
     const total = subTotal + shipping;
 
-    const proceedtopayment=()=>{
-        const data={
-            subTotal,
-            shipping,
-            total
+    const placeOrder = async () => {
+        const orderData = {
+            shippingInfo: {
+                address: shippingInfo.address,
+                city: shippingInfo.selectedCity,
+                country: shippingInfo.selectedCountry,
+                phoneNo: shippingInfo.phone,
+                pincode: shippingInfo.pincode
+            },
+            orderItems: cartItems.map((item) => ({
+                name: item.name,
+                price: item.price,
+                quantity: item.quantity,
+                image: item.image,
+                product: item.product_id,
+            })),
+            itemPrice: subTotal,
+            taxPrice: 0,
+            shippingPrice: shipping,
+            totalPrice: total,
+        };
+
+        try {
+            const resultAction = await dispatch(createOrder(orderData));
+            if (createOrder.fulfilled.match(resultAction)) {
+                toast.success("Order Placed Successfully!", { autoClose: 1000, toastId: "orderplaced" });
+                dispatch(clearCart());
+                navigate('/orders/user'); // Redirect to user orders page
+            } else {
+                toast.error(resultAction.payload?.message || "Order creation failed", { autoClose: 1000, toastId: "order" });
+            }
+        } catch (error) {
+            toast.error(error.message || "Order creation failed", { autoClose: 1000, toastId: "order" });
         }
-        sessionStorage.setItem("orderItem",JSON.stringify(data));
-        navigate("/process/payment")
-    }
-    
+    };
+
   return (
     <>
     <Navbar/>
@@ -79,7 +111,7 @@ const Orderconfirm = () => {
                     <td className="px-6 py-4 font-medium">{item.name}</td>
                     <td className="px-6 py-4">₹{item.price.toFixed(2)}</td>
                     <td className="px-6 py-4">{item.quantity}</td>
-                    <td className="px-6 py-4 text-right">₹{item.quantity*item.price.toFixed(2)}</td>
+                    <td className="px-6 py-4 text-right">₹{(item.quantity * item.price).toFixed(2)}</td>
                   </tr>
                 ))}
               </tbody>
@@ -109,9 +141,9 @@ const Orderconfirm = () => {
             </table>
           </div>
         </div>
-        
-        {/* Proceed to Payment Button */}
-        <div className="flex   justify-between">
+
+        {/* Place Order Button instead of Payment */}
+        <div className="flex justify-between">
             <button
             type="button"
             className="bg-white text-gray-800 font-semibold py-3 px-8 rounded-lg border border-gray-300 hover:bg-gray-100 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-400 transition-colors duration-300"
@@ -121,8 +153,8 @@ const Orderconfirm = () => {
             <button
               type="button"
               className="bg-gray-800 text-white font-bold py-3 px-8 rounded-lg hover:bg-gray-900 focus:outline-none focus:ring-2 focus:ring-offset-2 focus:ring-gray-800 transition-colors duration-300"
-              onClick={proceedtopayment}>
-              Proceed to Payment
+              onClick={placeOrder}>
+              Place Order (Cash on Delivery)
             </button>
         </div>
       </div>

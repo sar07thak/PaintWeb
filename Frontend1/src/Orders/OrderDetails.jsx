@@ -28,8 +28,8 @@ const OrderDetails = () => {
     const dispatch=useDispatch();
     const {id}=useParams();
     const {order,loading,error}=useSelector((state)=>state.order);
-    const paymentStatus=order.paymentInfo?.status==="succeeded"?"Paid":"Not Paid"
-    const finalOrderStatus=order.paymentStatus==="Not Paid"?"Cancelled":order.orderStatus;
+    const paymentStatus=order.paymentInfo?.method === "COD" ? "Cash on Delivery" : (order.paymentInfo?.status==="succeeded"?"Paid":"Not Paid");
+    const finalOrderStatus=order.orderStatus;
 
      useEffect(() => {
         dispatch(getOrderDetails(id));
@@ -88,7 +88,13 @@ const OrderDetails = () => {
   };
 
   const orderStatusDisplay = getOrderStatusDisplay(finalOrderStatus);
-  const paymentStatusColor = paymentStatus === 'Paid' ? 'bg-green-100 text-green-800 border-green-200' : 'bg-red-100 text-red-800 border-red-200';
+
+  // Determine payment status color based on payment method
+  const paymentStatusColor = paymentStatus === 'Cash on Delivery'
+    ? 'bg-blue-100 text-blue-800 border-blue-200'
+    : (paymentStatus === 'Paid'
+      ? 'bg-green-100 text-green-800 border-green-200'
+      : 'bg-red-100 text-red-800 border-red-200');
 
   return (
     <>
@@ -242,12 +248,16 @@ const OrderDetails = () => {
 
                   {/* Payment Date */}
                   <div className="bg-blue-50 border border-blue-200 rounded-lg p-3">
-                    <p className="text-xs font-medium text-blue-600 mb-1">Payment Date</p>
+                    <p className="text-xs font-medium text-blue-600 mb-1">
+                      {paymentStatus === 'Cash on Delivery' ? 'Expected Payment Date' : 'Payment Date'}
+                    </p>
                     <p className="text-sm text-blue-900 font-semibold">
-                      {order?.paidAt ? new Date(order.paidAt).toLocaleString('en-IN', {
-                        dateStyle: 'medium',
-                        timeStyle: 'short'
-                      }) : 'N/A'}
+                      {order?.paidAt
+                        ? new Date(order.paidAt).toLocaleString('en-IN', {
+                            dateStyle: 'medium',
+                            timeStyle: 'short'
+                          })
+                        : (paymentStatus === 'Cash on Delivery' ? 'Upon Delivery' : 'N/A')}
                     </p>
                   </div>
 
@@ -276,7 +286,7 @@ const OrderDetails = () => {
                     <div className="flex items-center justify-between">
                       <span className="text-sm font-semibold">Payment Status</span>
                       <span className="text-sm font-bold flex items-center gap-1">
-                        {paymentStatus === 'Paid' && <CheckCircle className="w-4 h-4" />}
+                        {(paymentStatus === 'Paid' || paymentStatus === 'Cash on Delivery') && <CheckCircle className="w-4 h-4" />}
                         {paymentStatus}
                       </span>
                     </div>

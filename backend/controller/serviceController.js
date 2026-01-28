@@ -1,4 +1,14 @@
 const sendEmail = require("../utils/sendEmail");
+const {
+    customerServiceConfirmation,
+    customerServiceConfirmationText,
+    ownerServiceNotification,
+    ownerServiceNotificationText,
+    customerContactConfirmation,
+    customerContactConfirmationText,
+    ownerContactNotification,
+    ownerContactNotificationText
+} = require("../utils/emailTemplates");
 
 // Handle service booking
 const bookService = async (req, res) => {
@@ -23,70 +33,38 @@ const bookService = async (req, res) => {
 
         const serviceName = serviceNames[serviceType] || serviceType;
 
-        // Email content for customer
-        const customerEmailContent = `
-Dear ${name},
-
-Thank you for booking our ${serviceName} service!
-
-We have received your service request with the following details:
-
-Service Type: ${serviceName}
-${propertyType ? `Property Type: ${propertyType}` : ''}
-${area ? `Area: ${area} sq. ft.` : ''}
-${preferredDate ? `Preferred Start Date: ${new Date(preferredDate).toLocaleDateString()}` : ''}
-${address ? `Address: ${address}` : ''}
-${message ? `Additional Details: ${message}` : ''}
-
-Our team will contact you within 24 hours at ${phone} to discuss your requirements and provide a detailed quotation.
-
-Contact Information:
-Phone: ${phone}
-Email: ${email}
-
-Thank you for choosing our services!
-
-Best regards,
-Tanmay Enterprises
-Phone: +7906997598
-Email: sarthak75220@gmail.com
-        `;
-
-        // Email content for admin/company
-        const adminEmailContent = `
-New Service Booking Received!
-
-Customer Details:
-Name: ${name}
-Email: ${email}
-Phone: ${phone}
-${address ? `Address: ${address}` : ''}
-
-Service Details:
-Service Type: ${serviceName}
-${propertyType ? `Property Type: ${propertyType}` : ''}
-${area ? `Area: ${area} sq. ft.` : ''}
-${preferredDate ? `Preferred Start Date: ${new Date(preferredDate).toLocaleDateString()}` : ''}
-
-${message ? `Customer Message:\n${message}` : ''}
-
-Please contact the customer at the earliest to confirm the booking.
-        `;
+        // Booking data for templates
+        const bookingData = {
+            name,
+            email,
+            phone,
+            address,
+            serviceType,
+            serviceName,
+            propertyType,
+            area,
+            preferredDate,
+            message
+        };
 
         try {
-            // Send email to customer
+            // Send professional HTML email to customer
             await sendEmail({
                 email: email,
-                subject: `Service Booking Confirmation - ${serviceName}`,
-                message: customerEmailContent
+                subject: `Booking Confirmed! ${serviceName} - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
+                message: customerServiceConfirmationText(bookingData),
+                html: customerServiceConfirmation(bookingData)
             });
+            console.log(`Service booking confirmation sent to: ${email}`);
 
-            // Send notification to admin/company email
+            // Send professional HTML email to owner/admin
             await sendEmail({
-                email: process.env.ADMIN_EMAIL || "sarthak75220@gmail.com",
-                subject: `New Service Booking - ${serviceName}`,
-                message: adminEmailContent
+                email: process.env.OWNER_EMAIL || process.env.GMAIL_USER,
+                subject: `New Booking: ${serviceName} - ${name}`,
+                message: ownerServiceNotificationText(bookingData),
+                html: ownerServiceNotification(bookingData)
             });
+            console.log(`Service booking notification sent to owner`);
 
             return res.status(200).json({
                 success: true,
@@ -96,7 +74,6 @@ Please contact the customer at the earliest to confirm the booking.
         } catch (emailError) {
             console.error("Email sending error:", emailError);
 
-            // Still return success as the booking was registered
             return res.status(200).json({
                 success: true,
                 message: "Service booked successfully! However, we couldn't send the confirmation email. Our team will contact you shortly.",
@@ -126,53 +103,31 @@ const submitContactForm = async (req, res) => {
             });
         }
 
-        // Email content for customer
-        const customerEmailContent = `
-Dear ${name},
-
-Thank you for contacting us!
-
-We have received your message and our team will get back to you as soon as possible.
-
-Your Message:
-${message}
-
-We typically respond within 24 hours.
-
-Best regards,
-Tanmay Enterprises
-Phone: +7906997598
-Email: sarthak75220@gmail.com
-        `;
-
-        // Email content for admin/company
-        const adminEmailContent = `
-New Contact Form Submission!
-
-Customer Details:
-Name: ${name}
-Email: ${email}
-
-Message:
-${message}
-
-Please respond to the customer at the earliest.
-        `;
+        // Contact data for templates
+        const contactData = {
+            name,
+            email,
+            message
+        };
 
         try {
-            // Send email to customer
+            // Send professional HTML email to customer
             await sendEmail({
                 email: email,
-                subject: "Thank you for contacting us - Tanmay Enterprises",
-                message: customerEmailContent
+                subject: `Thank You for Contacting Us - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
+                message: customerContactConfirmationText(contactData),
+                html: customerContactConfirmation(contactData)
             });
+            console.log(`Contact confirmation sent to: ${email}`);
 
-            // Send notification to admin/company email
+            // Send professional HTML email to owner/admin
             await sendEmail({
-                email: process.env.ADMIN_EMAIL || "sarthak75220@gmail.com",
-                subject: `New Contact Form Submission from ${name}`,
-                message: adminEmailContent
+                email: process.env.OWNER_EMAIL || process.env.GMAIL_USER,
+                subject: `New Message from ${name}`,
+                message: ownerContactNotificationText(contactData),
+                html: ownerContactNotification(contactData)
             });
+            console.log(`Contact notification sent to owner`);
 
             return res.status(200).json({
                 success: true,

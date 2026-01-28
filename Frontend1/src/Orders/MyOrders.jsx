@@ -109,8 +109,12 @@ const MyOrders = () => {
                             <div className="space-y-4">
                                 {orders.map((order) => {
                                     const statusDisplay = getOrderStatusDisplay(order.orderStatus);
-                                    const paymentStatus = order.paymentInfo?.status === "succeeded" ? "Paid" : "Not Paid";
-                                    const paymentColor = paymentStatus === 'Paid' ? 'bg-green-100 text-green-800 border-green-200' : 'bg-red-100 text-red-800 border-red-200';
+                                    const paymentStatus = order.paymentInfo?.method === "COD" ? "Cash on Delivery" : (order.paymentInfo?.status === "succeeded" ? "Paid" : "Not Paid");
+                                    const paymentColor = paymentStatus === 'Cash on Delivery'
+                                        ? 'bg-blue-100 text-blue-800 border-blue-200'
+                                        : (paymentStatus === 'Paid'
+                                            ? 'bg-green-100 text-green-800 border-green-200'
+                                            : 'bg-red-100 text-red-800 border-red-200');
 
                                     return (
                                         <div
@@ -165,7 +169,7 @@ const MyOrders = () => {
 
                                                     {/* Payment Status */}
                                                     <span className={`px-2.5 py-1 rounded-md font-semibold text-xs flex items-center gap-1 border ${paymentColor}`}>
-                                                        {paymentStatus === 'Paid' && <CheckCircle className="w-3 h-3" />}
+                                                        {(paymentStatus === 'Paid' || paymentStatus === 'Cash on Delivery') && <CheckCircle className="w-3 h-3" />}
                                                         {paymentStatus}
                                                     </span>
 

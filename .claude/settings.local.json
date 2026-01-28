@@ -17,7 +17,8 @@
       "Bash(dir:*)",
       "Bash(npx:*)",
       "Bash(mongosh \"mongodb+srv://coder09army:Sarthak2307@sarthakcluster.avxsiyb.mongodb.net/Paint?retryWrites=true&w=majority&appName=SARTHAKClusteR\" --eval \"db.getCollectionNames\\(\\)\" --quiet)",
-      "Bash(node -e:*)"
+      "Bash(node -e:*)",
+      "Bash(npm install:*)"
     ],
     "deny": [],
     "ask": []
