@@ -27,7 +27,7 @@ cloudinary.config({
 
 //middleware
 app.use(cors({
-    origin: process.env.NODE_ENV === "PRODUCTION" ? null : "http://localhost:5173", // Allow requests from the frontend origin
+    origin: process.env.FRONTEND_URL || "http://localhost:5173", // Allow requests from the frontend origin
     credentials: true, // Allow cookies to be sent with requests
     optionsSuccessStatus: 200
 })); // Enable CORS with specific origin and credentials
