@@ -2,7 +2,6 @@ const { User } = require("../modals/userModel");
 const { Product } = require("../modals/productModel");
 const { Order } = require("../modals/orderModels");
 const sendEmail = require("../utils/sendEmail");
-const generateInvoice = require("../utils/generateInvoice");
 const {
     customerOrderConfirmation,
     customerOrderConfirmationText,
@@ -51,79 +50,56 @@ const createNewOrder = async (req, res) => {
         });
 
         console.log(`Order created: ${order._id}`);
-        console.log(`Updating stock for ${orderItems.length} items...`);
 
-        // Update stock immediately after order creation
-        try {
-            await Promise.all(orderItems.map(item => {
-                console.log(`Reducing stock for product ${item.product} by ${item.quantity}`);
-                return updateQuantity(item.product, item.quantity);
-            }));
-            console.log(`Stock update completed for order ${order._id}`);
-        } catch (stockError) {
-            console.error(`Error updating stock for order ${order._id}:`, stockError);
-            // Order is created but stock update failed
-            // You might want to handle this differently in production
-        }
-
-        // Send email confirmations with invoice
-        try {
-            // Get user details for email
-            const user = await User.findById(req.user._id);
-
-            // Generate PDF Invoice
-            console.log('Generating invoice PDF...');
-            const invoicePdf = await generateInvoice(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice);
-            console.log('Invoice PDF generated successfully');
-
-            const invoiceFilename = `Invoice-${order._id.toString().slice(-8)}.pdf`;
-
-            // Send professional HTML email to Customer with Invoice attachment
-            await sendEmail({
-                email: user.email,
-                subject: `Order Confirmed! Your Order #${order._id} has been placed - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
-                message: customerOrderConfirmationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
-                html: customerOrderConfirmation(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
-                attachments: [
-                    {
-                        filename: invoiceFilename,
-                        content: invoicePdf,
-                        contentType: 'application/pdf'
-                    }
-                ]
-            });
-            console.log(`Order confirmation email with invoice sent to customer: ${user.email}`);
-
-            // Send professional HTML email to Owner/Admin with Invoice attachment
-            if (process.env.OWNER_EMAIL) {
-                await sendEmail({
-                    email: process.env.OWNER_EMAIL,
-                    subject: `New Order #${order._id} - ₹${totalPrice.toFixed(2)} - ${user.name}`,
-                    message: ownerOrderNotificationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
-                    html: ownerOrderNotification(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
-                    attachments: [
-                        {
-                            filename: invoiceFilename,
-                            content: invoicePdf,
-                            contentType: 'application/pdf'
-                        }
-                    ]
-                });
-                console.log(`Order notification email with invoice sent to owner: ${process.env.OWNER_EMAIL}`);
-            } else {
-                console.log('OWNER_EMAIL not configured, skipping owner notification');
-            }
-
-        } catch (emailError) {
-            console.error('Error sending order confirmation emails:', emailError.message);
-            // Don't fail the order if email fails - order is still created
-        }
-
+        // Send response immediately - don't make user wait for emails
         res.status(200).json({
             success: true,
             message: "Order Created Successfully",
             order
-        })
+        });
+
+        // Do background tasks after response is sent
+        setImmediate(async () => {
+            // Update stock
+            try {
+                console.log(`Updating stock for ${orderItems.length} items...`);
+                await Promise.all(orderItems.map(item => {
+                    console.log(`Reducing stock for product ${item.product} by ${item.quantity}`);
+                    return updateQuantity(item.product, item.quantity);
+                }));
+                console.log(`Stock update completed for order ${order._id}`);
+            } catch (stockError) {
+                console.error(`Error updating stock for order ${order._id}:`, stockError);
+            }
+
+            // Send email confirmations (in background)
+            try {
+                const user = await User.findById(req.user._id);
+
+                // Send email to Customer
+                await sendEmail({
+                    email: user.email,
+                    subject: `Order Confirmed! Your Order #${order._id} has been placed - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
+                    message: customerOrderConfirmationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                    html: customerOrderConfirmation(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice)
+                });
+                console.log(`Order confirmation email sent to customer: ${user.email}`);
+
+                // Send email to Owner/Admin
+                if (process.env.OWNER_EMAIL) {
+                    await sendEmail({
+                        email: process.env.OWNER_EMAIL,
+                        subject: `New Order #${order._id} - ₹${totalPrice.toFixed(2)} - ${user.name}`,
+                        message: ownerOrderNotificationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
+                        html: ownerOrderNotification(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice)
+                    });
+                    console.log(`Order notification email sent to owner: ${process.env.OWNER_EMAIL}`);
+                }
+            } catch (emailError) {
+                console.error('Error sending order confirmation emails:', emailError.message);
+            }
+        });
+
     } catch (error) {
         res.status(500).json({
             success: false,
