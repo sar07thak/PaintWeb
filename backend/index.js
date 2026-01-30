@@ -12,7 +12,7 @@ const path = require("path");
 const cookieParser = require("cookie-parser");
 const os = require("os");
 
-
+const port = process.env.PORT || 8000 ;
 
 // setting cloudinary
 const cloudinary = require("cloudinary").v2;
@@ -64,22 +64,6 @@ app.get("*", (req, res) => {
 
 
 
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
 const InitializeConnection = async () => {
     try {
 
@@ -87,7 +71,7 @@ const InitializeConnection = async () => {
         console.log("connected to database");
 
         app.listen(process.env.PORT, () => {
-            console.log("server is runnning on " + process.env.PORT);
+            console.log("server is runnning on " +  port);
 
         })
 
