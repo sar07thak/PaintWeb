@@ -11,7 +11,6 @@ import Loader from '../components/loader';
 
 const ProductList = () => {
     const { products, loading, error, deletError, deletesuccess } = useSelector((state) => state.admin);
-    console.log(products);
 
     const dispatch = useDispatch();
 

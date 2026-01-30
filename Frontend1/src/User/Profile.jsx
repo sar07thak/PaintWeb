@@ -8,7 +8,6 @@ import PageTitle from '../components/PageTitle';
 function Profile() {
 
    const {loading,isAuthenticated,user}=useSelector((state)=>state.user);
-   console.log(user);
    const navigate=useNavigate();
    useEffect(()=>{
     if(isAuthenticated===false){

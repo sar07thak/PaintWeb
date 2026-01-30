@@ -11,7 +11,6 @@ import { toast } from 'react-toastify';
 
 const OrderList = () => {
     const { orders, loading, error, deleteError, deletesuccess } = useSelector((state) => state.admin);
-    console.log(orders);
 
     const dispatch = useDispatch();
     const { id } = useParams();

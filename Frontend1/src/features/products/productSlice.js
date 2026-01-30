@@ -18,9 +18,6 @@ export const getProduct = createAsyncThunk("product/getProduct", async ({keyword
         }
         const { data } = await axios.get(link);
         return data;
-        console.log(data);
-        
-
 
     } catch (error) {
         //error.response?.data =object send by backed inside of catch block
@@ -63,8 +60,6 @@ export const getProductDetails = createAsyncThunk("product/getProductDetails", a
     try {
         const link = `/api/v1/getsingleproduct/${id}`;
         const { data } = await axios.get(link);
-        console.log(data);
-        
         return data;
 
 

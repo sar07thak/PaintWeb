@@ -12,7 +12,6 @@ import Loader from '../components/loader';
 const UserList = () => {
     const { users, loading, deleteError, deletesuccess, error } = useSelector((state) => state.admin);
     const dispatch = useDispatch();
-    console.log(users);
 
     //api call
     useEffect(() => {

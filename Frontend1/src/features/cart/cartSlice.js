@@ -107,7 +107,6 @@ const cartSlice = createSlice({
             })
             .addCase(addItemsToCart.fulfilled, (state, action) => {
                 const item = action.payload;
-                console.log(item);
 
                 // Check for existing item by both product_id and variantId
                 // This allows same product with different variants to be separate cart items

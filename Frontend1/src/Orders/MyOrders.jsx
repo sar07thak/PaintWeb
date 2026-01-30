@@ -30,7 +30,6 @@ import theme from '../styles/theme';
 const MyOrders = () => {
 
     const { orders, loading, error } = useSelector((state) => state.order);
-    console.log(orders);
 
     const dispatch = useDispatch();
     useEffect(() => {
