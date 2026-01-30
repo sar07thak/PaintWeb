@@ -1,6 +1,6 @@
 import { Reviews } from "@mui/icons-material";
 import { createAsyncThunk, createSlice } from "@reduxjs/toolkit";
-import axios from "axios";
+import axios from "../../api/axios";
 
 
 //fetch all products

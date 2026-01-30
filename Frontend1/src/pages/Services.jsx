@@ -5,7 +5,7 @@ import PageTitle from '../components/PageTitle';
 import theme from '../styles/theme';
 import { CheckCircleOutline, HomeWork, Brush, ColorLens, Build } from '@mui/icons-material';
 import { toast } from 'react-toastify';
-import axios from 'axios';
+import axios from '../api/axios';
 
 const Services = () => {
   const [formData, setFormData] = useState({
