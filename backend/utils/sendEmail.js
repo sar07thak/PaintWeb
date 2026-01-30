@@ -1,7 +1,14 @@
 const { Resend } = require("resend");
 
 const sendEmail = async (options) => {
-  console.log(`[EMAIL] Sending to: ${options.email}`);
+  // In test mode (no verified domain), send all emails to owner
+  // Remove TEST_EMAIL_MODE env var after verifying your domain on Resend
+  const recipientEmail = process.env.TEST_EMAIL_MODE === "true"
+    ? process.env.OWNER_EMAIL
+    : options.email;
+
+  console.log(`[EMAIL] Sending to: ${recipientEmail}`);
+  console.log(`[EMAIL] Original recipient: ${options.email}`);
   console.log(`[EMAIL] Subject: ${options.subject}`);
 
   if (!process.env.RESEND_API_KEY) {
@@ -12,7 +19,7 @@ const sendEmail = async (options) => {
 
   const { data, error } = await resend.emails.send({
     from: `${process.env.STORE_NAME || "Store"} <onboarding@resend.dev>`,
-    to: [options.email],
+    to: [recipientEmail],
     subject: options.subject,
     html: options.html || options.message,
     text: options.message || "",
