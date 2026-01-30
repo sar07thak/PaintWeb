@@ -273,9 +273,9 @@ async function updateQuantity(id, quantity) {
             // The pre-save hook will automatically recalculate total stock from variants
             await product.save();
 
-            // Reload to get the updated stock
-            await product.reload();
-            console.log(`Stock updated for product ${id}: ${oldStock} -> ${product.stock} (reduced by ${quantity})`);
+            // Get updated product to see new stock
+            const updatedProduct = await Product.findById(id);
+            console.log(`Stock updated for product ${id}: ${oldStock} -> ${updatedProduct.stock} (reduced by ${quantity})`);
         } else {
             // No variants, update main stock directly
             product.stock = product.stock - quantity;

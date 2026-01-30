@@ -17,12 +17,18 @@ const sendEmail = async (options) => {
 
   console.log(`[SEND_EMAIL] Using Gmail account: ${process.env.GMAIL_USER}`);
 
+  // Use explicit SMTP settings for better compatibility with cloud platforms
   const transporter = nodemailer.createTransport({
-    service: "gmail",
+    host: "smtp.gmail.com",
+    port: 465,
+    secure: true, // use SSL
     auth: {
       user: process.env.GMAIL_USER,
       pass: process.env.GMAIL_APP_PASSWORD,
     },
+    connectionTimeout: 60000, // 60 seconds
+    greetingTimeout: 30000,
+    socketTimeout: 60000,
   });
 
   const mailOptions = {
