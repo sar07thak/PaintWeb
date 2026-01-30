@@ -26,8 +26,9 @@ cloudinary.config({
 
 
 //middleware
+const frontendUrl = (process.env.FRONTEND_URL || "http://localhost:5173").replace(/\/+$/, ""); // Remove trailing slashes
 app.use(cors({
-    origin: process.env.FRONTEND_URL || "http://localhost:5173", // Allow requests from the frontend origin
+    origin: frontendUrl,
     credentials: true, // Allow cookies to be sent with requests
     optionsSuccessStatus: 200
 })); // Enable CORS with specific origin and credentials
