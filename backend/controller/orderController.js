@@ -12,28 +12,45 @@ const {
 
 //create new order(admin)
 const createNewOrder = async (req, res) => {
+    const timestamp = new Date().toISOString();
+    console.log(`\n${'='.repeat(60)}`);
+    console.log(`[${timestamp}] NEW ORDER REQUEST RECEIVED`);
+    console.log(`${'='.repeat(60)}`);
+
     try {
         const { shippingInfo, orderItems, itemPrice,
             taxPrice, shippingPrice, totalPrice } = req.body;
 
+        // Log order details
+        console.log(`[ORDER] User ID: ${req.user._id}`);
+        console.log(`[ORDER] Items count: ${orderItems?.length || 0}`);
+        console.log(`[ORDER] Total Price: ₹${totalPrice}`);
+        console.log(`[ORDER] Shipping to: ${shippingInfo?.city}, ${shippingInfo?.state}, ${shippingInfo?.pincode}`);
+
         // Check stock availability before creating order
+        console.log(`[STOCK] Checking stock availability...`);
         for (const item of orderItems) {
             const product = await Product.findById(item.product);
             if (!product) {
+                console.log(`[STOCK ERROR] Product not found: ${item.name} (${item.product})`);
                 return res.status(404).json({
                     success: false,
                     message: `Product ${item.name} not found`
                 });
             }
             if (product.stock < item.quantity) {
+                console.log(`[STOCK ERROR] Insufficient stock for ${item.name}: requested ${item.quantity}, available ${product.stock}`);
                 return res.status(400).json({
                     success: false,
                     message: `Insufficient stock for ${item.name}. Only ${product.stock} items available.`
                 });
             }
+            console.log(`[STOCK] ✓ ${item.name}: ${item.quantity} requested, ${product.stock} available`);
         }
+        console.log(`[STOCK] All items in stock ✓`);
 
         // Create the order with COD payment info
+        console.log(`[ORDER] Creating order in database...`);
         const order = await Order.create({
             shippingInfo,
             orderItems,
@@ -49,58 +66,87 @@ const createNewOrder = async (req, res) => {
             user: req.user._id
         });
 
-        console.log(`Order created: ${order._id}`);
+        console.log(`[ORDER] ✓ Order created successfully!`);
+        console.log(`[ORDER] Order ID: ${order._id}`);
+        console.log(`[ORDER] Payment Method: COD`);
 
         // Send response immediately - don't make user wait for emails
+        console.log(`[RESPONSE] Sending success response to client...`);
         res.status(200).json({
             success: true,
             message: "Order Created Successfully",
             order
         });
+        console.log(`[RESPONSE] ✓ Response sent to client`);
 
         // Do background tasks after response is sent
         setImmediate(async () => {
+            console.log(`\n[BACKGROUND] Starting background tasks for order ${order._id}`);
+
             // Update stock
             try {
-                console.log(`Updating stock for ${orderItems.length} items...`);
-                await Promise.all(orderItems.map(item => {
-                    console.log(`Reducing stock for product ${item.product} by ${item.quantity}`);
-                    return updateQuantity(item.product, item.quantity);
+                console.log(`[STOCK UPDATE] Updating stock for ${orderItems.length} items...`);
+                await Promise.all(orderItems.map(async (item) => {
+                    console.log(`[STOCK UPDATE] Reducing stock for ${item.name} (${item.product}) by ${item.quantity}`);
+                    await updateQuantity(item.product, item.quantity);
                 }));
-                console.log(`Stock update completed for order ${order._id}`);
+                console.log(`[STOCK UPDATE] ✓ Stock update completed`);
             } catch (stockError) {
-                console.error(`Error updating stock for order ${order._id}:`, stockError);
+                console.error(`[STOCK UPDATE ERROR] Failed to update stock:`, stockError.message);
             }
 
             // Send email confirmations (in background)
+            console.log(`\n[EMAIL] Starting email notifications...`);
+            console.log(`[EMAIL] Checking email configuration...`);
+            console.log(`[EMAIL] GMAIL_USER: ${process.env.GMAIL_USER ? '✓ Set' : '✗ NOT SET'}`);
+            console.log(`[EMAIL] GMAIL_APP_PASSWORD: ${process.env.GMAIL_APP_PASSWORD ? '✓ Set (' + process.env.GMAIL_APP_PASSWORD.length + ' chars)' : '✗ NOT SET'}`);
+            console.log(`[EMAIL] OWNER_EMAIL: ${process.env.OWNER_EMAIL || 'NOT SET'}`);
+            console.log(`[EMAIL] STORE_NAME: ${process.env.STORE_NAME || 'NOT SET'}`);
+
             try {
                 const user = await User.findById(req.user._id);
+                console.log(`[EMAIL] Customer details - Name: ${user.name}, Email: ${user.email}`);
 
                 // Send email to Customer
+                console.log(`[EMAIL] Sending order confirmation to customer: ${user.email}...`);
                 await sendEmail({
                     email: user.email,
                     subject: `Order Confirmed! Your Order #${order._id} has been placed - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
                     message: customerOrderConfirmationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
                     html: customerOrderConfirmation(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice)
                 });
-                console.log(`Order confirmation email sent to customer: ${user.email}`);
+                console.log(`[EMAIL] ✓ Customer email sent successfully to: ${user.email}`);
 
                 // Send email to Owner/Admin
                 if (process.env.OWNER_EMAIL) {
+                    console.log(`[EMAIL] Sending order notification to owner: ${process.env.OWNER_EMAIL}...`);
                     await sendEmail({
                         email: process.env.OWNER_EMAIL,
                         subject: `New Order #${order._id} - ₹${totalPrice.toFixed(2)} - ${user.name}`,
                         message: ownerOrderNotificationText(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice),
                         html: ownerOrderNotification(order, user, orderItems, shippingInfo, itemPrice, shippingPrice, totalPrice)
                     });
-                    console.log(`Order notification email sent to owner: ${process.env.OWNER_EMAIL}`);
+                    console.log(`[EMAIL] ✓ Owner email sent successfully to: ${process.env.OWNER_EMAIL}`);
+                } else {
+                    console.log(`[EMAIL] ⚠ OWNER_EMAIL not set, skipping owner notification`);
                 }
+
+                console.log(`[EMAIL] ✓ All email notifications completed`);
             } catch (emailError) {
-                console.error('Error sending order confirmation emails:', emailError.message);
+                console.error(`[EMAIL ERROR] Failed to send emails:`);
+                console.error(`[EMAIL ERROR] Error name: ${emailError.name}`);
+                console.error(`[EMAIL ERROR] Error message: ${emailError.message}`);
+                console.error(`[EMAIL ERROR] Full error:`, emailError);
             }
+
+            console.log(`\n[BACKGROUND] ✓ All background tasks completed for order ${order._id}`);
+            console.log(`${'='.repeat(60)}\n`);
         });
 
     } catch (error) {
+        console.error(`[ORDER ERROR] Failed to create order:`);
+        console.error(`[ORDER ERROR] Error message: ${error.message}`);
+        console.error(`[ORDER ERROR] Full error:`, error);
         res.status(500).json({
             success: false,
             message: error.message || "Order Creation Failed"

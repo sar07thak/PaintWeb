@@ -92,16 +92,31 @@ const bookService = async (req, res) => {
 
 // Handle contact form submission
 const submitContactForm = async (req, res) => {
+    const timestamp = new Date().toISOString();
+    console.log(`\n${'='.repeat(60)}`);
+    console.log(`[${timestamp}] CONTACT FORM SUBMISSION`);
+    console.log(`${'='.repeat(60)}`);
+
     try {
         const { name, email, message } = req.body;
 
+        // Log contact details
+        console.log(`[CONTACT] Name: ${name}`);
+        console.log(`[CONTACT] Email: ${email}`);
+        console.log(`[CONTACT] Message length: ${message?.length || 0} characters`);
+
         // Validation
         if (!name || !email || !message) {
+            console.log(`[CONTACT ERROR] Missing required fields`);
+            console.log(`[CONTACT ERROR] Name: ${name ? '✓' : '✗ MISSING'}`);
+            console.log(`[CONTACT ERROR] Email: ${email ? '✓' : '✗ MISSING'}`);
+            console.log(`[CONTACT ERROR] Message: ${message ? '✓' : '✗ MISSING'}`);
             return res.status(400).json({
                 success: false,
                 message: "Please provide all required fields: name, email, and message"
             });
         }
+        console.log(`[CONTACT] ✓ All required fields present`);
 
         // Contact data for templates
         const contactData = {
@@ -110,24 +125,37 @@ const submitContactForm = async (req, res) => {
             message
         };
 
+        // Check email configuration
+        console.log(`\n[EMAIL CONFIG] Checking email configuration...`);
+        console.log(`[EMAIL CONFIG] GMAIL_USER: ${process.env.GMAIL_USER ? '✓ Set (' + process.env.GMAIL_USER + ')' : '✗ NOT SET'}`);
+        console.log(`[EMAIL CONFIG] GMAIL_APP_PASSWORD: ${process.env.GMAIL_APP_PASSWORD ? '✓ Set (' + process.env.GMAIL_APP_PASSWORD.length + ' chars)' : '✗ NOT SET'}`);
+        console.log(`[EMAIL CONFIG] OWNER_EMAIL: ${process.env.OWNER_EMAIL ? '✓ Set (' + process.env.OWNER_EMAIL + ')' : '✗ NOT SET'}`);
+        console.log(`[EMAIL CONFIG] STORE_NAME: ${process.env.STORE_NAME || 'NOT SET (using default)'}`);
+
         try {
             // Send professional HTML email to customer
+            console.log(`\n[EMAIL] Sending confirmation email to customer: ${email}...`);
             await sendEmail({
                 email: email,
                 subject: `Thank You for Contacting Us - ${process.env.STORE_NAME || 'TanmayEnterprises'}`,
                 message: customerContactConfirmationText(contactData),
                 html: customerContactConfirmation(contactData)
             });
-            console.log(`Contact confirmation sent to: ${email}`);
+            console.log(`[EMAIL] ✓ Customer confirmation email sent successfully`);
 
             // Send professional HTML email to owner/admin
+            const ownerEmail = process.env.OWNER_EMAIL || process.env.GMAIL_USER;
+            console.log(`[EMAIL] Sending notification email to owner: ${ownerEmail}...`);
             await sendEmail({
-                email: process.env.OWNER_EMAIL || process.env.GMAIL_USER,
+                email: ownerEmail,
                 subject: `New Message from ${name}`,
                 message: ownerContactNotificationText(contactData),
                 html: ownerContactNotification(contactData)
             });
-            console.log(`Contact notification sent to owner`);
+            console.log(`[EMAIL] ✓ Owner notification email sent successfully`);
+
+            console.log(`\n[CONTACT] ✓ Contact form processed successfully`);
+            console.log(`${'='.repeat(60)}\n`);
 
             return res.status(200).json({
                 success: true,
@@ -135,7 +163,12 @@ const submitContactForm = async (req, res) => {
             });
 
         } catch (emailError) {
-            console.error("Email sending error:", emailError);
+            console.error(`\n[EMAIL ERROR] Failed to send emails:`);
+            console.error(`[EMAIL ERROR] Error name: ${emailError.name}`);
+            console.error(`[EMAIL ERROR] Error message: ${emailError.message}`);
+            console.error(`[EMAIL ERROR] Error code: ${emailError.code || 'N/A'}`);
+            console.error(`[EMAIL ERROR] Full error:`, emailError);
+            console.log(`${'='.repeat(60)}\n`);
 
             return res.status(200).json({
                 success: true,
@@ -145,7 +178,11 @@ const submitContactForm = async (req, res) => {
         }
 
     } catch (error) {
-        console.error("Contact form error:", error);
+        console.error(`\n[CONTACT ERROR] Failed to process contact form:`);
+        console.error(`[CONTACT ERROR] Error message: ${error.message}`);
+        console.error(`[CONTACT ERROR] Full error:`, error);
+        console.log(`${'='.repeat(60)}\n`);
+
         return res.status(500).json({
             success: false,
             message: "Failed to submit your message. Please try again later."
