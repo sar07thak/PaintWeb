@@ -1,36 +1,43 @@
-const SibApiV3Sdk = require("sib-api-v3-sdk");
+const Mailjet = require("node-mailjet");
 
 const sendEmail = async (options) => {
   console.log(`[EMAIL] Sending to: ${options.email}`);
   console.log(`[EMAIL] Subject: ${options.subject}`);
 
-  if (!process.env.BREVO_API_KEY) {
-    throw new Error("BREVO_API_KEY is not set in environment variables");
+  if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
+    throw new Error("MAILJET_API_KEY or MAILJET_SECRET_KEY is not set");
   }
 
-  // Configure Brevo API
-  const defaultClient = SibApiV3Sdk.ApiClient.instance;
-  const apiKey = defaultClient.authentications["api-key"];
-  apiKey.apiKey = process.env.BREVO_API_KEY;
+  const mailjet = Mailjet.apiConnect(
+    process.env.MAILJET_API_KEY,
+    process.env.MAILJET_SECRET_KEY
+  );
 
-  const apiInstance = new SibApiV3Sdk.TransactionalEmailsApi();
+  const result = await mailjet.post("send", { version: "v3.1" }).request({
+    Messages: [
+      {
+        From: {
+          Email: process.env.MAILJET_SENDER_EMAIL,
+          Name: process.env.STORE_NAME || "Store",
+        },
+        To: [
+          {
+            Email: options.email,
+          },
+        ],
+        Subject: options.subject,
+        HTMLPart: options.html || options.message,
+        TextPart: options.message || "",
+      },
+    ],
+  });
 
-  const sendSmtpEmail = new SibApiV3Sdk.SendSmtpEmail();
-  sendSmtpEmail.subject = options.subject;
-  sendSmtpEmail.htmlContent = options.html || options.message;
-  sendSmtpEmail.sender = {
-    name: process.env.STORE_NAME || "Store",
-    email: process.env.BREVO_SENDER_EMAIL || process.env.GMAIL_USER,
-  };
-  sendSmtpEmail.to = [{ email: options.email }];
-
-  try {
-    const data = await apiInstance.sendTransacEmail(sendSmtpEmail);
-    console.log(`[EMAIL] ✓ Sent successfully! Message ID: ${data.messageId}`);
-    return data;
-  } catch (error) {
-    console.error(`[EMAIL ERROR]`, error.response?.body || error.message);
-    throw new Error(error.response?.body?.message || error.message);
+  const status = result.body.Messages[0].Status;
+  if (status === "success") {
+    console.log(`[EMAIL] ✓ Sent successfully! ID: ${result.body.Messages[0].To[0].MessageID}`);
+    return result.body;
+  } else {
+    throw new Error(`Email failed with status: ${status}`);
   }
 };
 
