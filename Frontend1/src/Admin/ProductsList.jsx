@@ -13,8 +13,16 @@ const ProductList = () => {
     const { products, loading, error, deletError, deletesuccess } = useSelector((state) => state.admin);
     const [searchParams, setSearchParams] = useSearchParams();
     const [stockFilter, setStockFilter] = useState(searchParams.get('stock') || 'all');
+    const [categoryFilter, setCategoryFilter] = useState(searchParams.get('category') || 'all');
 
     const dispatch = useDispatch();
+
+    // Get unique categories from products
+    const categories = useMemo(() => {
+        if (!products) return [];
+        const uniqueCategories = [...new Set(products.map(p => p.category))].filter(Boolean);
+        return uniqueCategories.sort();
+    }, [products]);
 
     // Fetch products on mount and when returning to page
     useEffect(() => {
@@ -62,22 +70,30 @@ const ProductList = () => {
         }
     }
     
-    // Filter products based on stock filter
+    // Filter products based on stock and category filters
     const filteredProducts = useMemo(() => {
         if (!products) return [];
-        if (stockFilter === 'outofstock') {
-            return products.filter(product => product.stock === 0);
-        }
-        if (stockFilter === 'instock') {
-            return products.filter(product => product.stock > 0);
-        }
-        if (stockFilter === 'lowstock') {
-            return products.filter(product => product.stock > 0 && product.stock <= 10);
-        }
-        return products;
-    }, [products, stockFilter]);
 
-    // Handle filter change
+        let filtered = [...products];
+
+        // Apply category filter
+        if (categoryFilter !== 'all') {
+            filtered = filtered.filter(product => product.category === categoryFilter);
+        }
+
+        // Apply stock filter
+        if (stockFilter === 'outofstock') {
+            filtered = filtered.filter(product => product.stock === 0);
+        } else if (stockFilter === 'instock') {
+            filtered = filtered.filter(product => product.stock > 0);
+        } else if (stockFilter === 'lowstock') {
+            filtered = filtered.filter(product => product.stock > 0 && product.stock <= 10);
+        }
+
+        return filtered;
+    }, [products, stockFilter, categoryFilter]);
+
+    // Handle stock filter change
     const handleFilterChange = (filter) => {
         setStockFilter(filter);
         if (filter === 'all') {
@@ -88,11 +104,26 @@ const ProductList = () => {
         setSearchParams(searchParams);
     };
 
-    // Sync filter from URL on mount
+    // Handle category filter change
+    const handleCategoryChange = (category) => {
+        setCategoryFilter(category);
+        if (category === 'all') {
+            searchParams.delete('category');
+        } else {
+            searchParams.set('category', category);
+        }
+        setSearchParams(searchParams);
+    };
+
+    // Sync filters from URL on mount
     useEffect(() => {
         const stockParam = searchParams.get('stock');
+        const categoryParam = searchParams.get('category');
         if (stockParam) {
             setStockFilter(stockParam);
+        }
+        if (categoryParam) {
+            setCategoryFilter(categoryParam);
         }
     }, [searchParams]);
 
@@ -150,79 +181,122 @@ const ProductList = () => {
                 loading ? (<Loader />) : (
                     <div className="min-h-screen bg-gray-50 py-8">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="mb-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
-                                <div>
-                                    <h1 className="text-2xl font-bold text-gray-900">Product Management</h1>
-                                    <p className="text-gray-600">View and manage all products in the store</p>
+                            <div className="mb-6 flex flex-col gap-4">
+                                <div className="flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
+                                    <div>
+                                        <h1 className="text-2xl font-bold text-gray-900">Product Management</h1>
+                                        <p className="text-gray-600">View and manage all products in the store</p>
+                                    </div>
+
+                                    <div className="flex space-x-3">
+                                        <Link
+                                            to="/admin/createproduct"
+                                            className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition flex items-center"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
+                                            </svg>
+                                            Add Product
+                                        </Link>
+                                        <Link
+                                            to="/admin/dashboard"
+                                            className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition flex items-center"
+                                        >
+                                            <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
+                                                <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
+                                            </svg>
+                                            Back to Dashboard
+                                        </Link>
+                                    </div>
                                 </div>
 
-                                {/* Stock Filter */}
-                                <div className="flex flex-wrap gap-2">
-                                    <button
-                                        onClick={() => handleFilterChange('all')}
-                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                                            stockFilter === 'all'
-                                                ? 'bg-indigo-600 text-white'
-                                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
-                                        }`}
-                                    >
-                                        All ({products?.length || 0})
-                                    </button>
-                                    <button
-                                        onClick={() => handleFilterChange('outofstock')}
-                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                                            stockFilter === 'outofstock'
-                                                ? 'bg-red-600 text-white'
-                                                : 'bg-red-100 text-red-700 hover:bg-red-200'
-                                        }`}
-                                    >
-                                        Out of Stock ({products?.filter(p => p.stock === 0).length || 0})
-                                    </button>
-                                    <button
-                                        onClick={() => handleFilterChange('lowstock')}
-                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                                            stockFilter === 'lowstock'
-                                                ? 'bg-yellow-600 text-white'
-                                                : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
-                                        }`}
-                                    >
-                                        Low Stock ({products?.filter(p => p.stock > 0 && p.stock <= 10).length || 0})
-                                    </button>
-                                    <button
-                                        onClick={() => handleFilterChange('instock')}
-                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
-                                            stockFilter === 'instock'
-                                                ? 'bg-green-600 text-white'
-                                                : 'bg-green-100 text-green-700 hover:bg-green-200'
-                                        }`}
-                                    >
-                                        In Stock ({products?.filter(p => p.stock > 0).length || 0})
-                                    </button>
-                                </div>
+                                {/* Filters Section */}
+                                <div className="bg-white p-4 rounded-lg shadow-sm border border-gray-200">
+                                    <div className="flex flex-col lg:flex-row gap-4">
+                                        {/* Stock Filter */}
+                                        <div className="flex-1">
+                                            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Stock Status</label>
+                                            <div className="flex flex-wrap gap-2">
+                                                <button
+                                                    onClick={() => handleFilterChange('all')}
+                                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                                        stockFilter === 'all'
+                                                            ? 'bg-indigo-600 text-white'
+                                                            : 'bg-gray-100 text-gray-700 hover:bg-gray-200'
+                                                    }`}
+                                                >
+                                                    All ({products?.length || 0})
+                                                </button>
+                                                <button
+                                                    onClick={() => handleFilterChange('outofstock')}
+                                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                                        stockFilter === 'outofstock'
+                                                            ? 'bg-red-600 text-white'
+                                                            : 'bg-red-50 text-red-700 hover:bg-red-100'
+                                                    }`}
+                                                >
+                                                    Out of Stock ({products?.filter(p => p.stock === 0).length || 0})
+                                                </button>
+                                                <button
+                                                    onClick={() => handleFilterChange('lowstock')}
+                                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                                        stockFilter === 'lowstock'
+                                                            ? 'bg-yellow-600 text-white'
+                                                            : 'bg-yellow-50 text-yellow-700 hover:bg-yellow-100'
+                                                    }`}
+                                                >
+                                                    Low Stock ({products?.filter(p => p.stock > 0 && p.stock <= 10).length || 0})
+                                                </button>
+                                                <button
+                                                    onClick={() => handleFilterChange('instock')}
+                                                    className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                                        stockFilter === 'instock'
+                                                            ? 'bg-green-600 text-white'
+                                                            : 'bg-green-50 text-green-700 hover:bg-green-100'
+                                                    }`}
+                                                >
+                                                    In Stock ({products?.filter(p => p.stock > 0).length || 0})
+                                                </button>
+                                            </div>
+                                        </div>
 
-                                <div className="flex space-x-3">
-                                    <Link
-                                        to="/admin/createproduct"
-                                        className="px-4 py-2 bg-indigo-600 text-white rounded-lg hover:bg-indigo-700 transition flex items-center"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fillRule="evenodd" d="M10 3a1 1 0 011 1v5h5a1 1 0 110 2h-5v5a1 1 0 11-2 0v-5H4a1 1 0 110-2h5V4a1 1 0 011-1z" clipRule="evenodd" />
-                                        </svg>
-                                        Add Product
-                                    </Link>
-                                    <Link
-                                        to="/admin/dashboard"
-                                        className="px-4 py-2 bg-gray-800 text-white rounded-lg hover:bg-gray-900 transition flex items-center"
-                                    >
-                                        <svg xmlns="http://www.w3.org/2000/svg" className="h-5 w-5 mr-1" viewBox="0 0 20 20" fill="currentColor">
-                                            <path fillRule="evenodd" d="M9.707 16.707a1 1 0 01-1.414 0l-6-6a1 1 0 010-1.414l6-6a1 1 0 011.414 1.414L5.414 9H17a1 1 0 110 2H5.414l4.293 4.293a1 1 0 010 1.414z" clipRule="evenodd" />
-                                        </svg>
-                                        Back to Dashboard
-                                    </Link>
+                                        {/* Category Filter */}
+                                        <div className="lg:w-64">
+                                            <label className="block text-xs font-medium text-gray-500 uppercase tracking-wide mb-2">Category</label>
+                                            <select
+                                                value={categoryFilter}
+                                                onChange={(e) => handleCategoryChange(e.target.value)}
+                                                className="w-full px-3 py-2 border border-gray-300 rounded-lg focus:outline-none focus:ring-2 focus:ring-indigo-500 bg-white text-sm"
+                                            >
+                                                <option value="all">All Categories ({products?.length || 0})</option>
+                                                {categories.map(cat => (
+                                                    <option key={cat} value={cat}>
+                                                        {cat} ({products?.filter(p => p.category === cat).length || 0})
+                                                    </option>
+                                                ))}
+                                            </select>
+                                        </div>
+
+                                        {/* Clear Filters */}
+                                        {(stockFilter !== 'all' || categoryFilter !== 'all') && (
+                                            <div className="flex items-end">
+                                                <button
+                                                    onClick={() => {
+                                                        setStockFilter('all');
+                                                        setCategoryFilter('all');
+                                                        setSearchParams({});
+                                                    }}
+                                                    className="px-3 py-2 text-sm font-medium text-gray-600 hover:text-gray-900 hover:bg-gray-100 rounded-lg transition"
+                                                >
+                                                    Clear Filters
+                                                </button>
+                                            </div>
+                                        )}
+                                    </div>
                                 </div>
                             </div>
 
-                            <div className="bg-white shadow-xl rounded-lg overflow-hidden">
+                                <div className="bg-white shadow-xl rounded-lg overflow-hidden">
                                 <div className="overflow-x-auto">
                                     <table className="min-w-full divide-y divide-gray-200">
                                         {/* Table Header */}
