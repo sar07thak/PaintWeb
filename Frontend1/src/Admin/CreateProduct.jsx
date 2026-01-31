@@ -14,8 +14,6 @@ const CreateProduct =() => {
     const [category, setCategory] = useState('');
     const [stock, setStock] = useState('');
     const [trending, setTrending] = useState(false);
-    const [mostLiked, setMostLiked] = useState(false);
-    const [featured, setFeatured] = useState(false);
     const [images, setImages] = useState([]);
     const [imagePreviews, setImagePreviews] = useState([]);
     const [useVariants, setUseVariants] = useState(false);
@@ -85,8 +83,6 @@ const CreateProduct =() => {
         myForm.set("description", description);
         myForm.set("category", category);
         myForm.set("trending", trending);
-        myForm.set("mostLiked", mostLiked);
-        myForm.set("featured", featured);
 
         // If using variants, send variants data; otherwise, use base price/stock
         if (useVariants && variants.length > 0) {
@@ -461,8 +457,8 @@ const CreateProduct =() => {
                                         ></textarea>
                                     </div>
 
-                                    {/* Product Status Checkboxes */}
-                                    <div className="md:col-span-2 grid grid-cols-1 sm:grid-cols-3 gap-4">
+                                    {/* Product Status Checkbox */}
+                                    <div className="md:col-span-2">
                                         <div className="flex items-center">
                                             <input
                                                 type="checkbox"
@@ -472,31 +468,7 @@ const CreateProduct =() => {
                                                 className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
                                             />
                                             <label htmlFor="trending" className="ml-2 block text-sm text-gray-700">
-                                                Trending
-                                            </label>
-                                        </div>
-                                        <div className="flex items-center">
-                                            <input
-                                                type="checkbox"
-                                                id="mostLiked"
-                                                checked={mostLiked}
-                                                onChange={(e) => setMostLiked(e.target.checked)}
-                                                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                                            />
-                                            <label htmlFor="mostLiked" className="ml-2 block text-sm text-gray-700">
-                                                Most Liked
-                                            </label>
-                                        </div>
-                                        <div className="flex items-center">
-                                            <input
-                                                type="checkbox"
-                                                id="featured"
-                                                checked={featured}
-                                                onChange={(e) => setFeatured(e.target.checked)}
-                                                className="h-4 w-4 text-indigo-600 focus:ring-indigo-500 border-gray-300 rounded"
-                                            />
-                                            <label htmlFor="featured" className="ml-2 block text-sm text-gray-700">
-                                                Featured
+                                                Mark as Trending (shows on homepage)
                                             </label>
                                         </div>
                                     </div>
