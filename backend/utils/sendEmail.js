@@ -1,44 +1,39 @@
-const Mailjet = require("node-mailjet");
-
 const sendEmail = async (options) => {
   console.log(`[EMAIL] Sending to: ${options.email}`);
   console.log(`[EMAIL] Subject: ${options.subject}`);
 
-  if (!process.env.MAILJET_API_KEY || !process.env.MAILJET_SECRET_KEY) {
-    throw new Error("MAILJET_API_KEY or MAILJET_SECRET_KEY is not set");
+  if (!process.env.ELASTICEMAIL_API_KEY) {
+    throw new Error("ELASTICEMAIL_API_KEY is not set");
   }
 
-  const mailjet = Mailjet.apiConnect(
-    process.env.MAILJET_API_KEY,
-    process.env.MAILJET_SECRET_KEY
-  );
-
-  const result = await mailjet.post("send", { version: "v3.1" }).request({
-    Messages: [
-      {
-        From: {
-          Email: process.env.MAILJET_SENDER_EMAIL,
-          Name: process.env.STORE_NAME || "Store",
-        },
-        To: [
-          {
-            Email: options.email,
-          },
-        ],
-        Subject: options.subject,
-        HTMLPart: options.html || options.message,
-        TextPart: options.message || "",
-      },
-    ],
+  const params = new URLSearchParams({
+    apikey: process.env.ELASTICEMAIL_API_KEY,
+    from: process.env.ELASTICEMAIL_SENDER || process.env.OWNER_EMAIL,
+    fromName: process.env.STORE_NAME || "Store",
+    to: options.email,
+    subject: options.subject,
+    bodyHtml: options.html || options.message,
+    bodyText: options.message || "",
   });
 
-  const status = result.body.Messages[0].Status;
-  if (status === "success") {
-    console.log(`[EMAIL] ✓ Sent successfully! ID: ${result.body.Messages[0].To[0].MessageID}`);
-    return result.body;
-  } else {
-    throw new Error(`Email failed with status: ${status}`);
+  const response = await fetch(
+    "https://api.elasticemail.com/v2/email/send",
+    {
+      method: "POST",
+      headers: { "Content-Type": "application/x-www-form-urlencoded" },
+      body: params.toString(),
+    }
+  );
+
+  const data = await response.json();
+
+  if (!data.success) {
+    console.error(`[EMAIL ERROR]`, data);
+    throw new Error(data.error || "Failed to send email");
   }
+
+  console.log(`[EMAIL] ✓ Sent successfully! Transaction ID: ${data.data.transactionid}`);
+  return data;
 };
 
 module.exports = sendEmail;
