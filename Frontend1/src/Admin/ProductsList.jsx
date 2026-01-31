@@ -1,5 +1,5 @@
-import React, { useEffect } from 'react';
-import { Link } from 'react-router-dom';
+import React, { useEffect, useState, useMemo } from 'react';
+import { Link, useSearchParams } from 'react-router-dom';
 import Navbar from '../components/Navbar';
 import PageTitle from '../components/PageTitle';
 import Footer from '../components/Footer';
@@ -11,6 +11,8 @@ import Loader from '../components/loader';
 
 const ProductList = () => {
     const { products, loading, error, deletError, deletesuccess } = useSelector((state) => state.admin);
+    const [searchParams, setSearchParams] = useSearchParams();
+    const [stockFilter, setStockFilter] = useState(searchParams.get('stock') || 'all');
 
     const dispatch = useDispatch();
 
@@ -60,6 +62,40 @@ const ProductList = () => {
         }
     }
     
+    // Filter products based on stock filter
+    const filteredProducts = useMemo(() => {
+        if (!products) return [];
+        if (stockFilter === 'outofstock') {
+            return products.filter(product => product.stock === 0);
+        }
+        if (stockFilter === 'instock') {
+            return products.filter(product => product.stock > 0);
+        }
+        if (stockFilter === 'lowstock') {
+            return products.filter(product => product.stock > 0 && product.stock <= 10);
+        }
+        return products;
+    }, [products, stockFilter]);
+
+    // Handle filter change
+    const handleFilterChange = (filter) => {
+        setStockFilter(filter);
+        if (filter === 'all') {
+            searchParams.delete('stock');
+        } else {
+            searchParams.set('stock', filter);
+        }
+        setSearchParams(searchParams);
+    };
+
+    // Sync filter from URL on mount
+    useEffect(() => {
+        const stockParam = searchParams.get('stock');
+        if (stockParam) {
+            setStockFilter(stockParam);
+        }
+    }, [searchParams]);
+
     //handle product status update
     const handleStatusUpdate = (productId, statusType, currentValue) => {
         // Optimistically update the UI before making the API call
@@ -114,11 +150,56 @@ const ProductList = () => {
                 loading ? (<Loader />) : (
                     <div className="min-h-screen bg-gray-50 py-8">
                         <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-                            <div className="mb-6 flex justify-between items-center">
+                            <div className="mb-6 flex flex-col lg:flex-row justify-between items-start lg:items-center gap-4">
                                 <div>
                                     <h1 className="text-2xl font-bold text-gray-900">Product Management</h1>
                                     <p className="text-gray-600">View and manage all products in the store</p>
                                 </div>
+
+                                {/* Stock Filter */}
+                                <div className="flex flex-wrap gap-2">
+                                    <button
+                                        onClick={() => handleFilterChange('all')}
+                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                            stockFilter === 'all'
+                                                ? 'bg-indigo-600 text-white'
+                                                : 'bg-gray-200 text-gray-700 hover:bg-gray-300'
+                                        }`}
+                                    >
+                                        All ({products?.length || 0})
+                                    </button>
+                                    <button
+                                        onClick={() => handleFilterChange('outofstock')}
+                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                            stockFilter === 'outofstock'
+                                                ? 'bg-red-600 text-white'
+                                                : 'bg-red-100 text-red-700 hover:bg-red-200'
+                                        }`}
+                                    >
+                                        Out of Stock ({products?.filter(p => p.stock === 0).length || 0})
+                                    </button>
+                                    <button
+                                        onClick={() => handleFilterChange('lowstock')}
+                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                            stockFilter === 'lowstock'
+                                                ? 'bg-yellow-600 text-white'
+                                                : 'bg-yellow-100 text-yellow-700 hover:bg-yellow-200'
+                                        }`}
+                                    >
+                                        Low Stock ({products?.filter(p => p.stock > 0 && p.stock <= 10).length || 0})
+                                    </button>
+                                    <button
+                                        onClick={() => handleFilterChange('instock')}
+                                        className={`px-3 py-1.5 rounded-lg text-sm font-medium transition ${
+                                            stockFilter === 'instock'
+                                                ? 'bg-green-600 text-white'
+                                                : 'bg-green-100 text-green-700 hover:bg-green-200'
+                                        }`}
+                                    >
+                                        In Stock ({products?.filter(p => p.stock > 0).length || 0})
+                                    </button>
+                                </div>
+
                                 <div className="flex space-x-3">
                                     <Link
                                         to="/admin/createproduct"
@@ -163,7 +244,7 @@ const ProductList = () => {
 
                                         {/* Table Body */}
                                         <tbody className="bg-white divide-y divide-gray-200">
-                                            {products.map((product, index) => (
+                                            {filteredProducts.map((product, index) => (
                                                 <tr key={product._id || product.id} className="hover:bg-gray-50 transition">
                                                     <td className="px-6 py-4 whitespace-nowrap text-sm font-medium text-gray-900">{index + 1}</td>
                                                     <td className="px-6 py-4 whitespace-nowrap">
@@ -275,7 +356,7 @@ const ProductList = () => {
                                 <div className="bg-gray-50 px-6 py-4 border-t border-gray-200">
                                     <div className="flex items-center justify-between">
                                         <div className="text-sm text-gray-500">
-                                            Showing <span className="font-medium">{products.length}</span> products
+                                            Showing <span className="font-medium">{filteredProducts.length}</span> of {products.length} products
                                         </div>
                                         <div className="flex space-x-2">
                                             <button className="px-3 py-1 rounded-md bg-gray-200 text-gray-700 disabled:opacity-50">Previous</button>

@@ -249,8 +249,8 @@ const Dashboard = () => {
                                 </div>
                             </div>
                             <div className="pt-4 border-t border-gray-100">
-                                <Link to="/admin/getallproduct" className="text-sm font-semibold text-red-600 hover:text-red-700 inline-flex items-center group">
-                                    Manage inventory
+                                <Link to="/admin/getallproduct?stock=outofstock" className="text-sm font-semibold text-red-600 hover:text-red-700 inline-flex items-center group">
+                                    View out of stock
                                     <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>
@@ -269,8 +269,8 @@ const Dashboard = () => {
                                 </div>
                             </div>
                             <div className="pt-4 border-t border-gray-100">
-                                <Link to="/admin/getallproduct" className="text-sm font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center group">
-                                    View stock items
+                                <Link to="/admin/getallproduct?stock=instock" className="text-sm font-semibold text-teal-600 hover:text-teal-700 inline-flex items-center group">
+                                    View in stock items
                                     <span className="ml-2 group-hover:translate-x-1 transition-transform">→</span>
                                 </Link>
                             </div>

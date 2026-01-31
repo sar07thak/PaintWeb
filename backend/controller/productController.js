@@ -290,6 +290,18 @@ const updateProduct = async (req, res) => {
         // Store user id in product data
         req.body.user = req.user._id;
 
+        // Parse variants if they exist in the request (sent as JSON string from FormData)
+        if (req.body.variants && typeof req.body.variants === 'string') {
+            try {
+                req.body.variants = JSON.parse(req.body.variants);
+            } catch (parseError) {
+                return res.status(400).json({
+                    success: false,
+                    message: "Invalid variants format"
+                });
+            }
+        }
+
         // Update product
         product = await Product.findByIdAndUpdate(id, req.body, {
             new: true,
