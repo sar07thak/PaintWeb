@@ -8,26 +8,39 @@ const sendEmail = async (options) => {
     throw new Error("GMAIL_USER or GMAIL_APP_PASSWORD is not set");
   }
 
-  const transporter = nodemailer.createTransport({
-    service: "gmail",
-    auth: {
-      user: process.env.GMAIL_USER,
-      pass: process.env.GMAIL_APP_PASSWORD,
-    },
-  });
+  try {
+    const transporter = nodemailer.createTransport({
+      service: "gmail",
+      auth: {
+        user: process.env.GMAIL_USER,
+        pass: process.env.GMAIL_APP_PASSWORD,
+      },
+    });
 
-  const mailOptions = {
-    from: `${process.env.STORE_NAME || "Store"} <${process.env.GMAIL_USER}>`,
-    to: options.email,
-    subject: options.subject,
-    text: options.message || "",
-    html: options.html || options.message,
-  };
+    // Verify connection
+    console.log(`[EMAIL] Verifying SMTP connection...`);
+    await transporter.verify();
+    console.log(`[EMAIL] ✓ SMTP connection verified`);
 
-  const info = await transporter.sendMail(mailOptions);
+    const mailOptions = {
+      from: `${process.env.STORE_NAME || "Store"} <${process.env.GMAIL_USER}>`,
+      to: options.email,
+      subject: options.subject,
+      text: options.message || "",
+      html: options.html || options.message,
+    };
 
-  console.log(`[EMAIL] ✓ Sent successfully! ID: ${info.messageId}`);
-  return info;
+    const info = await transporter.sendMail(mailOptions);
+
+    console.log(`[EMAIL] ✓ Sent successfully! ID: ${info.messageId}`);
+    return info;
+  } catch (error) {
+    console.error(`[EMAIL ERROR] Failed to send email:`);
+    console.error(`[EMAIL ERROR] Code: ${error.code}`);
+    console.error(`[EMAIL ERROR] Message: ${error.message}`);
+    console.error(`[EMAIL ERROR] Response: ${error.response}`);
+    throw error;
+  }
 };
 
 module.exports = sendEmail;
