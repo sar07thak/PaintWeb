@@ -48,6 +48,11 @@ const ContactUs = () => {
         toast.success(response.data.message, {
           autoClose: 3000
         });
+        toast.info("Please check your Spam/Junk folder for the confirmation email.", {
+          autoClose: 8000,
+          toastId: "spamnotice",
+          style: { background: '#fef3c7', color: '#92400e' }
+        });
 
         // Reset form
         setFormData({

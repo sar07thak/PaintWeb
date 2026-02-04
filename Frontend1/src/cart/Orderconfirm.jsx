@@ -44,7 +44,12 @@ const Orderconfirm = () => {
         try {
             const resultAction = await dispatch(createOrder(orderData));
             if (createOrder.fulfilled.match(resultAction)) {
-                toast.success("Order Placed Successfully!", { autoClose: 1000, toastId: "orderplaced" });
+                toast.success("Order Placed Successfully!", { autoClose: 2000, toastId: "orderplaced" });
+                toast.info("Please check your Spam/Junk folder for the order confirmation email.", {
+                    autoClose: 8000,
+                    toastId: "spamnotice",
+                    style: { background: '#fef3c7', color: '#92400e' }
+                });
                 dispatch(clearCart());
                 navigate('/orders/user'); // Redirect to user orders page
             } else {
